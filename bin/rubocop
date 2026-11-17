@@ -1,8 +1,5 @@
-#!/usr/bin/env ruby
-require "rubygems"
-require "bundler/setup"
+#!/bin/bash
 
-# Explicit RuboCop config increases performance slightly while avoiding config confusion.
-ARGV.unshift("--config", File.expand_path("../.rubocop.yml", __dir__))
+cd $(dirname $0)/..
 
-load Gem.bin_path("rubocop", "rubocop")
+bundle exec rubocop "$@"

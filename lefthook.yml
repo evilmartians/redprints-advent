@@ -1,0 +1,10 @@
+templates:
+  bundle: "bundle exec"
+
+pre-commit:
+  parallel: true
+  commands:
+    rubocop:
+      tags: ruby style
+      glob: "*.{rb,rake}"
+      run: "{bundle} rubocop --parallel --force-exclusion {staged_files}"

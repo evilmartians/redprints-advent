@@ -81,23 +81,12 @@ dip bash -c 'ls -al tmp/cache'
 dip bundle install
 
 # run tests
-# TIP: `dip rails test` is already auto prefixed with `RAILS_ENV=test`
-dip rails test
+dip rspec
 
 # shutdown all containers
 dip down
 ```
 
-### Development flow
+## Lefthook
 
-Another way is to run `dip <smth>` for every interaction. If you prefer this way and use ZSH, you can reduce the typing
-by integrating `dip` into your session:
-
-```sh
-$ dip console | source /dev/stdin
-# no `dip` prefix is required anymore!
-$ rails c
-Loading development environment (Rails 7.0.1)
-pry>
-```
-
+Copy the `.dockerdev/lefthook-local.yml` to the project's root to run Lefthook commands via Docker.

@@ -48,7 +48,22 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 
+  # Git hooks manager [https://github.com/evilmartians/lefthook]
+  gem "lefthook", require: false
+
   # Ruby LSP
   gem "ruby-lsp-rails", require: false
   gem "ruby-lsp-rspec", require: false
+end
+
+group :test do
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "faker"
+  gem "fuubar"
+  gem "test-prof"
+end
+
+group :development do
+  eval_gemfile "gemfiles/rubocop.gemfile"
 end
