@@ -1,9 +1,65 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Demo data for development: bin/rails db:seed (or db:reset).
+# It uses images from spec/fixtures/images.
+
+def fixture_file(name) = Rails.root.join("spec/fixtures/images", name).open
+
+if Question.exists?
+  warn "The database has data already, skip seeds. Run `bin/rails db:seed:replant` to start from scratch."
+  return
+end
+
+year = Date.current.year
+
+# Users
+alice = User.create!(name: "Alice Smith", email: "alice@example.com")
+bob = User.create!(name: "Bob Cat", email: "bob@example.com")
+carol = User.create!(name: "Carol Martian", email: "carol@example.com")
+
+# Questions (with Spanish translations, see AppConfig.content_locales)
+def translation(locale, **fields) = Translation.new(locale:, fields:)
+
+day_1_question = Question.create!(
+  title: "First pic of the year",
+  body: "Share your first photo of #{year} (and a few words about it)",
+  publish_date: Date.new(year, 12, 1),
+  translations: [
+    translation("es", title: "La primera foto del año", body: "Comparte tu primera foto de #{year} (y unas palabras sobre ella)")
+  ]
+)
+day_1_question.cover.attach(io: fixture_file("1.jpeg"), filename: "1.jpeg")
+
+day_2_question = Question.create!(
+  title: "Museumiality",
+  body: "What interesting museum or exhibition did you visit this year and would recommend to everyone?",
+  publish_date: Date.new(year, 12, 9),
+  translations: [
+    translation("es", title: "Museos", body: "¿Qué museo o exposición interesante visitaste este año y recomendarías a todos?")
+  ]
+)
+day_2_question.cover.attach(io: fixture_file("2.jpeg"), filename: "2.jpeg")
+
+day_3_question = Question.create!(
+  title: "Code theme",
+  body: "Which color theme did you use in your editor most of the time this year?",
+  publish_date: Date.new(year, 12, 15)
+)
+day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")
+
+# Replies
+Reply.create!(
+  body: "<p>Here is my first photo: breakfast on January 1st!</p><p>🍳</p>",
+  question: day_1_question,
+  user: alice
+)
+
+Reply.create!(
+  body: "I visited the <strong>Hermitage</strong>, highly recommend it",
+  question: day_2_question,
+  user: bob
+)
+
+Reply.create!(
+  body: "I have a tradition: I take no photos on the first day of the year 😁",
+  question: day_1_question,
+  user: carol
+)

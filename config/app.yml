@@ -1,0 +1,25 @@
+# Global app settings (see config/configs/app_config.rb).
+# You can override them with env vars: APP_CONTENT_LOCALES=en,es
+default: &default
+  # Content locales: the languages of questions, replies, and their translations.
+  # The first one is the default (the original language of questions).
+  # The UI language is a separate setting: the files in config/locales.
+  content_locales:
+    - en # English
+    - es # Spanish
+    - de # German
+    - it # Italian
+    - fr # French
+    - ru # Russian
+    - ja # Japanese
+    - pt # Portuguese
+    - zh # Chinese
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

@@ -20,6 +20,9 @@ Bundler.require(*Rails.groups)
 
 module RedprintsAdvent
   class Application < Rails::Application
+    # Configuration classes (config/configs) are available before initialization
+    config.anyway_config.autoload_static_config_path = "config/configs"
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.2
 
@@ -33,10 +36,19 @@ module RedprintsAdvent
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    config.time_zone = "UTC"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # Don't generate system test files.
-    config.generators.system_tests = nil
+    # UI locales come from the files in config/locales (English by default).
+    # Content locales (questions, replies) are a separate setting: AppConfig.content_locales.
+    config.i18n.default_locale = :en
+
+    # Rails generators configuration
+    config.generators do |g|
+      g.helper = false
+      g.system_tests = nil
+      g.test_framework :rspec, view_specs: false, routing_specs: false
+      g.fixture_replacement :factory_bot, dir: "spec/factories"
+    end
   end
 end

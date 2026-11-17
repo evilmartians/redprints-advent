@@ -40,3 +40,6 @@
 
 db/development
 db/test
+
+/config/*.local.yml
+/config/credentials/local.*

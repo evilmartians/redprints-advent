@@ -61,6 +61,9 @@ RSpec.configure do |config|
   config.include ActiveSupport::Testing::TimeHelpers
   config.include FactoryBot::Syntax::Methods
 
+  # Ad-hoc models for testing concerns: https://github.com/Casecommons/with_model
+  config.extend WithModel
+
   config.after do
     # Clear ActiveJob jobs
     if ActiveJob::QueueAdapters::TestAdapter === ActiveJob::Base.queue_adapter

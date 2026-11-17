@@ -25,6 +25,12 @@ gem "lightningcss"
 # Admin panel [https://docs.avohq.io/]
 gem "avo", "~> 4.4"
 
+# Configuration [https://github.com/palkan/anyway_config]
+gem "anyway_config"
+
+# JSON-backed models for Active Record attributes [https://github.com/DmitryTsepelev/store_model]
+gem "store_model"
+
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_queue"
 
@@ -72,6 +78,7 @@ group :test do
   gem "faker"
   gem "fuubar"
   gem "test-prof"
+  gem "with_model"
 end
 
 group :development do
