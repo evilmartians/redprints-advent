@@ -12,6 +12,10 @@ ReActionView.configure do |config|
   # A template can override it with `<%# herb:slots client %>`.
   config.slots = true
 
+  # Compile only the app templates with ReActionView. Gem templates (Avo, etc.) use the plain
+  # ERB handler
+  config.external_template_mode = :skip
+
   # Scoped styles: `<style scoped>` in a template styles only the markup of this template.
   # `:hoist` writes each block once per page (not once per render).
   # See https://herb-tools.dev/language/scoped-styles
