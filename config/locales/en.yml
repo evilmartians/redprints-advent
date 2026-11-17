@@ -28,4 +28,9 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  app:
+    name: "Martian Advent"
+  home:
+    show:
+      title: "Coming soon"
+      lead: "The advent calendar is on its way."

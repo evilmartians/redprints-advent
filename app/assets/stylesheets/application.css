@@ -1,10 +1,16 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
+ * The layout links every file in this folder (`stylesheet_link_tag :app`), in alphabetical order.
+ * Each file puts its rules into one of the cascade layers below. This file loads first,
+ * so it sets the order of the layers: a later layer wins over an earlier one.
  *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
+ * - reset.css      — browser defaults (layer `reset`)
+ * - theme.css      — the brand: colors, fonts, shape. Change this file to rebrand the app (layer `theme`)
+ * - tokens.css     — design tokens made from the theme (layer `theme`)
+ * - base.css       — element styles and the page layout (layer `base`)
+ * - utilities.css  — small helper classes (layer `utilities`)
  *
- * Consider organizing styles into separate files for maintainability.
+ * Components (partials) keep their styles in `<style scoped>` blocks, in the template
+ * (see `config/initializers/reactionview.rb`). Put the rules of a block in `@layer components { ... }`:
+ * unlayered rules win over all layers, utilities too.
  */
+@layer reset, theme, base, components, utilities;

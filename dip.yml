@@ -48,6 +48,18 @@ interaction:
     environment:
       RAILS_ENV: test
 
+  bun:
+    description: Run Bun (from the bundlebun gem)
+    service: rails
+    command: bin/bun
+    compose_run_options: [ no-deps ]
+
+  herb-lint:
+    description: Lint HTML+ERB templates with herb-lint
+    service: rails
+    command: bin/bun herb-lint
+    compose_run_options: [ no-deps ]
+
   rubocop:
     description: Run RuboCop
     service: rails
@@ -75,6 +87,7 @@ provision:
   - '[[ "$RESET_DOCKER" == "true" ]] && echo "Re-creating the Docker env from scratch..." && dip compose down --volumes || echo "Re-provisioning the Docker env..."'
   - (test -f .dockerdev/.claude.json) || (cp .dockerdev/.claude.json.example .dockerdev/.claude.json)
   - dip bundle check || dip bundle install
+  - dip bun install
   - dip rails db:prepare
   - dip rails db:test:prepare
   - echo "🚀 Ready to rock! Run 'dip rails s' to start a Rails web server or 'dip ' to run tests."

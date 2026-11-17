@@ -1,5 +1,6 @@
 templates:
   bundle: "bundle exec"
+  bun: "bin/bun"
 
 pre-commit:
   parallel: true
@@ -8,3 +9,7 @@ pre-commit:
       tags: ruby style
       glob: "*.{rb,rake}"
       run: "{bundle} rubocop --parallel --force-exclusion {staged_files}"
+    herb_lint:
+      tags: html style
+      glob: "*.erb"
+      run: "{bun} herb-lint {staged_files}"

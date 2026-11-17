@@ -1,0 +1,10 @@
+{
+  "name": "redprints-advent",
+  "private": true,
+  "scripts": {
+    "herb:lint": "herb-lint"
+  },
+  "devDependencies": {
+    "@herb-tools/linter": "0.11.2"
+  }
+}

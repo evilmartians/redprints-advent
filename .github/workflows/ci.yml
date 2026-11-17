@@ -50,6 +50,12 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+      - name: Install JS dev tools
+        run: bin/bun install --frozen-lockfile
+
+      - name: Lint HTML+ERB templates
+        run: bin/bun herb-lint --github
+
   test:
     runs-on: ubuntu-latest
 

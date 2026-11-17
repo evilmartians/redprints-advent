@@ -1,0 +1,46 @@
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+<style scoped>
+  @layer components {
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--color-border);
+      background-color: var(--color-surface-overlay);
+      backdrop-filter: blur(4px);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-2);
+
+      @media (width >= 40rem) {
+        padding-block: var(--space-4);
+      }
+    }
+
+    .logo {
+      font-size: var(--text-xl);
+      line-height: var(--text-xl-leading);
+      font-weight: 700;
+      color: var(--color-brand);
+      transition: var(--transition-colors);
+    }
+
+    a.logo:hover {
+      color: var(--color-brand-hover);
+    }
+  }
+</style>
+
+<header class="header">
+  <div class="container bar">
+    <% if current_page?(root_path) %>
+      <span class="logo"><%= t("app.name") %></span>
+    <% else %>
+      <%= link_to t("app.name"), root_path, class: "logo" %>
+    <% end %>
+  </div>
+</header>

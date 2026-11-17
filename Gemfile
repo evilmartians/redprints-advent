@@ -14,6 +14,10 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
+# Reactive HTML+ERB templates on top of Herb [https://reactionview.dev]
+gem "reactionview", "~> 0.6.1"
+# Required by Herb scoped styles (<style scoped>)
+gem "lightningcss"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -45,6 +49,9 @@ group :development, :test do
 end
 
 group :development do
+  # Bun for dev tools only (herb-lint) [https://github.com/yaroslav/bundlebun]
+  gem "bundlebun", "~> 0.5", require: false
+
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 

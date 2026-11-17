@@ -1,0 +1,116 @@
+/*
+ * Design tokens. They come from the values in theme.css; change theme.css first.
+ *
+ * Colors for the two modes use `light-dark()`. The mode follows the system setting,
+ * or `data-theme="light|dark"` on the <html> element.
+ */
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Brand palette */
+    --color-primary: oklch(50% var(--theme-primary-chroma) var(--theme-primary-hue));
+    --color-primary-hover: oklch(60% var(--theme-primary-chroma) var(--theme-primary-hue));
+    --color-festive: oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue));
+    --color-festive-hover: oklch(50% var(--theme-festive-chroma) var(--theme-festive-hue));
+    --color-gold: var(--theme-gold);
+    --color-silver: var(--theme-silver);
+    --color-white: oklch(100% 0 0);
+    --color-black: oklch(0% 0 0);
+
+    /* Gray scale of the light mode */
+    --color-neutral-50: oklch(98% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
+    --color-neutral-100: oklch(95% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
+    --color-neutral-200: oklch(88% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-300: oklch(78% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-400: oklch(65% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-500: oklch(55% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-600: oklch(45% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-700: oklch(35% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-800: oklch(25% var(--theme-neutral-chroma) var(--theme-neutral-hue));
+    --color-neutral-900: oklch(15% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
+    --color-neutral-950: oklch(10% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
+
+    /* Gray scale of the dark mode */
+    --color-dark-50: oklch(95% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-100: oklch(88% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-200: oklch(78% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-300: oklch(65% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-400: oklch(55% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-500: oklch(45% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-600: oklch(35% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-700: oklch(25% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-800: oklch(20% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-900: oklch(15% var(--theme-dark-chroma) var(--theme-dark-hue));
+    --color-dark-950: oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue));
+
+    /* Semantic colors: use these in components */
+    --color-brand: light-dark(var(--color-festive), var(--color-primary));
+    --color-brand-hover: light-dark(var(--color-festive-hover), var(--color-primary-hover));
+    --color-surface: light-dark(var(--color-white), var(--color-dark-800));
+    --color-surface-muted: light-dark(var(--color-neutral-50), oklch(18% 0.01 var(--theme-dark-hue)));
+    --color-surface-overlay: light-dark(oklch(100% 0 0 / 0.5), oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue) / 0.5));
+    --color-text: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+    --color-text-secondary: light-dark(var(--color-neutral-600), oklch(65% 0.01 var(--theme-dark-hue)));
+    --color-text-muted: light-dark(var(--color-neutral-500), oklch(58% 0.01 var(--theme-dark-hue)));
+    --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
+    --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
+    --color-error: oklch(65% 0.18 30);
+    --color-ring: oklch(from var(--color-primary) l c h / 0.2);
+    --color-ring-error: oklch(from var(--color-error) l c h / 0.2);
+
+    /* Fonts */
+    --font-sans: var(--theme-font-sans);
+    --font-mono: var(--theme-font-mono);
+
+    /* Text sizes (with line heights) */
+    --text-xs: 0.75rem;
+    --text-xs-leading: 1rem;
+    --text-sm: 0.875rem;
+    --text-sm-leading: 1.25rem;
+    --text-base: 1rem;
+    --text-base-leading: 1.5rem;
+    --text-lg: 1.125rem;
+    --text-lg-leading: 1.75rem;
+    --text-xl: 1.25rem;
+    --text-xl-leading: 1.75rem;
+    --text-2xl: 1.5rem;
+    --text-2xl-leading: 2rem;
+    --text-3xl: 1.875rem;
+    --text-3xl-leading: 2.25rem;
+    --text-4xl: 2.25rem;
+    --text-4xl-leading: 2.5rem;
+
+    /* Spacing: multiples of 0.25rem (4px), as in --space-4 = 1rem */
+    --space: 0.25rem;
+    --space-1: calc(var(--space) * 1);
+    --space-2: calc(var(--space) * 2);
+    --space-3: calc(var(--space) * 3);
+    --space-4: calc(var(--space) * 4);
+    --space-6: calc(var(--space) * 6);
+    --space-8: calc(var(--space) * 8);
+    --space-12: calc(var(--space) * 12);
+    --space-16: calc(var(--space) * 16);
+
+    /* Shape */
+    --radius: var(--theme-radius);
+    --radius-sm: calc(var(--theme-radius) / 2);
+    --radius-lg: calc(var(--theme-radius) * 1.5);
+    --radius-full: 9999px;
+
+    /* Layout */
+    --container-max: 80rem;
+    --container-padding: var(--space-4);
+
+    /* Motion */
+    --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

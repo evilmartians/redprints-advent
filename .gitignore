@@ -36,3 +36,7 @@
 *.override.yml
 *.local.md
 *local.yml
+/node_modules
+
+db/development
+db/test
