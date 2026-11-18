@@ -1,6 +1,32 @@
 require "rails_helper"
 
 describe Question do
+  describe ".december" do
+    let(:year) { AppConfig.advent_year }
+
+    specify do
+      _q0 = build(:question, publish_date: "#{year}-11-30").tap { it.save!(validate: false) }
+      q1 = create(:question, publish_date: "#{year}-12-01")
+      q2 = create(:question, publish_date: "#{year}-12-12")
+      q3 = create(:question, publish_date: "#{year}-12-31")
+      _q4 = build(:question, publish_date: "#{year.to_i + 1}-01-01").tap { it.save!(validate: false) }
+      _qn = create(:question, publish_date: "#{year.to_i + 1}-12-23")
+
+      expect(Question.december).to match_array([q1, q2, q3])
+    end
+
+    context "with a 24-day advent" do
+      around { |ex| AppConfig.with(advent_days: 24, &ex) }
+
+      specify do
+        q1 = create(:question, publish_date: "#{year}-12-24")
+        _q2 = build(:question, publish_date: "#{year}-12-25").tap { it.save!(validate: false) }
+
+        expect(Question.december).to match_array([q1])
+      end
+    end
+  end
+
   describe "#publish_date" do
     specify "ensures uniqueness" do
       create(:question, publish_day: "12")
@@ -16,6 +42,16 @@ describe Question do
       question = build_stubbed(:question, publish_date: "2024-11-20")
       expect(question).not_to be_valid
       expect(question.errors[:publish_date]).to include("must be published in December")
+    end
+
+    context "with a 24-day advent" do
+      around { |ex| AppConfig.with(advent_days: 24, &ex) }
+
+      specify "requires an advent day" do
+        question = build_stubbed(:question, publish_date: "2024-12-25")
+        expect(question).not_to be_valid
+        expect(question.errors[:publish_date]).to include("must be published from December 1 to December 24")
+      end
     end
   end
 end

@@ -6,10 +6,20 @@ en:
           attributes:
             publish_date:
               not_in_december: "must be published in December"
+              after_advent: "must be published from December 1 to December %{days}"
   app:
     name: "My Advent"
 
-  home:
+  time:
+    formats:
+      # Dec 3, 4:05 PM
+      reply: "%b %-d, %-l:%M %p"
+  layouts:
+    header:
+      toggle_theme: "Toggle theme"
+  questions:
+    index:
+      title: "December %{year}"
     show:
-      title: "Coming soon"
-      lead: "The advent calendar is on its way."
+      back: "Back to calendar"
+      answers: "Answers (%{count})"

@@ -1,20 +1,24 @@
-# Global app settings: config/app.yml, credentials, or env vars (APP_*).
-# See https://github.com/palkan/anyway_config
 class AppConfig < ApplicationConfig
-  # Content locales: the languages of questions, replies, and their translations.
-  # The UI language is separate (I18n, config/locales).
-  # Set as a comma-separated list in env vars: APP_CONTENT_LOCALES=en,es
-  attr_config content_locales: %w[en es de it fr ru ja pt zh]
+  ADVENT_DAYS = [24, 31].freeze
 
-  coerce_types content_locales: {type: :string, array: true}
+  attr_config :advent_year,
+    advent_days: 31,
+    content_locales: %w[en es de it fr ru ja pt zh]
+
+  coerce_types advent_year: :integer, advent_days: :integer,
+    content_locales: {type: :string, array: true}
 
   required :content_locales
 
   on_load do
+    raise_validation_error "advent_days must be one of: #{ADVENT_DAYS.join(", ")}" unless ADVENT_DAYS.include?(advent_days)
     raise_validation_error "content_locales must not be empty" if content_locales.empty?
   end
 
-  # The default content locale is the first one in the list
+  def advent_year = super || Date.current.year
+
+  def advent_dates = Date.new(advent_year, 12, 1)..Date.new(advent_year, 12, advent_days)
+
   def default_content_locale = content_locales.first
 
   def multiple_content_locales? = content_locales.size > 1

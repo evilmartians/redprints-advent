@@ -203,6 +203,7 @@ GEM
     herb (0.11.2-arm64-darwin)
     herb (0.11.2-x86_64-linux-gnu)
     herb (0.11.2-x86_64-linux-musl)
+    http_accept_language (2.1.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     image_processing (1.14.0)
@@ -503,6 +504,7 @@ PLATFORMS
 DEPENDENCIES
   anyway_config
   avo (~> 4.4)
+  avo-icons
   bootsnap
   brakeman
   bundlebun (~> 0.5)
@@ -511,6 +513,7 @@ DEPENDENCIES
   factory_bot_rails
   faker
   fuubar
+  http_accept_language
   image_processing (~> 1.2)
   importmap-rails
   kamal
@@ -607,6 +610,7 @@ CHECKSUMS
   herb (0.11.2-arm64-darwin) sha256=7a5e23818c3f784690384fc111eae50d6993723eb0c172a8a72d0be167281d78
   herb (0.11.2-x86_64-linux-gnu) sha256=2627fe909e7e6b0548926573d87a2e12b6d65bc85964832d34abf5ba165bfc37
   herb (0.11.2-x86_64-linux-musl) sha256=aa6e7aa38d44de757d3076e331234f55ed2f392c2bd0203a3aa4ceea0b6bdd3e
+  http_accept_language (2.1.1) sha256=0043f0d55a148cf45b604dbdd197cb36437133e990016c68c892d49dbea31634
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   image_processing (1.14.0) sha256=754cc169c9c262980889bec6bfd325ed1dafad34f85242b5a07b60af004742fb
   importmap-rails (2.2.3) sha256=7101be2a4dc97cf1558fb8f573a718404c5f6bcfe94f304bf1f39e444feeb16a

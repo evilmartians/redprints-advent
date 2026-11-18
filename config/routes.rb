@@ -12,6 +12,8 @@ Rails.application.routes.draw do
   # Admin panel (see config/initializers/avo.rb)
   mount_avo
 
+  resources :questions, only: [:show]
+
   # Defines the root path route ("/")
-  root "home#show"
+  root "questions#index"
 end

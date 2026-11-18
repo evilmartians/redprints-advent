@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_17_120502) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_17_160000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -76,6 +76,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_17_120502) do
     t.string "email", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "ui_settings", default: {}, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 

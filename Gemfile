@@ -24,9 +24,14 @@ gem "lightningcss"
 
 # Admin panel [https://docs.avohq.io/]
 gem "avo", "~> 4.4"
+# Icons (Tabler, Heroicons) with the `svg` helper; Avo uses it too [https://github.com/avo-hq/avo-icons]
+gem "avo-icons"
 
 # Configuration [https://github.com/palkan/anyway_config]
 gem "anyway_config"
+
+# Accept-Language header parsing [https://github.com/iain/http_accept_language]
+gem "http_accept_language"
 
 # JSON-backed models for Active Record attributes [https://github.com/DmitryTsepelev/store_model]
 gem "store_model"

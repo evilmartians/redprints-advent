@@ -24,6 +24,23 @@
     font-family: var(--font-mono);
   }
 
+  /* Icons from the `svg` helper (avo-icons). Scoped styles do not reach helper output,
+     so an icon takes its size from the font size and its color from the text color
+     of the element around it. */
+  svg.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+  }
+
+  /* The page content goes above the background decorations */
+  .main {
+    position: relative;
+    z-index: 10;
+  }
+
   /* The main column of the page */
   .container {
     width: 100%;

@@ -11,6 +11,8 @@
 
     <%= yield :head %>
 
+    <%= render "layouts/theme" %>
+
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -21,9 +23,10 @@
   </head>
 
   <body>
+    <%= render "layouts/decorations" %>
     <%= render "layouts/header" %>
 
-    <main class="container">
+    <main class="container main">
       <%= yield %>
     </main>
   </body>

@@ -56,6 +56,9 @@
     --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
     --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
     --color-error: oklch(65% 0.18 30);
+    --color-gradient-one: light-dark(oklch(95% 0.05 240), oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue)));
+    --color-gradient-two: light-dark(oklch(95% 0.05 300), oklch(52% var(--theme-festive-chroma) var(--theme-festive-hue)));
+    --color-gradient-three: light-dark(oklch(90% 0.08 85), oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-ring: oklch(from var(--color-primary) l c h / 0.2);
     --color-ring-error: oklch(from var(--color-error) l c h / 0.2);
 
@@ -81,14 +84,15 @@
     --text-4xl: 2.25rem;
     --text-4xl-leading: 2.5rem;
 
-    /* Spacing: multiples of 0.25rem (4px), as in --space-4 = 1rem */
-    --space: 0.25rem;
+    /* Spacing: multiples of --theme-space (0.25rem by default), as in --space-4 = 1rem */
+    --space: var(--theme-space);
     --space-1: calc(var(--space) * 1);
     --space-2: calc(var(--space) * 2);
     --space-3: calc(var(--space) * 3);
     --space-4: calc(var(--space) * 4);
     --space-6: calc(var(--space) * 6);
     --space-8: calc(var(--space) * 8);
+    --space-10: calc(var(--space) * 10);
     --space-12: calc(var(--space) * 12);
     --space-16: calc(var(--space) * 16);
 
@@ -98,19 +102,56 @@
     --radius-lg: calc(var(--theme-radius) * 1.5);
     --radius-full: 9999px;
 
+    /* Sizes */
+    --icon-sm: calc(var(--space) * 4);
+    --icon-md: calc(var(--space) * 5);
+    --icon-lg: calc(var(--space) * 6);
+    --badge-md: calc(var(--space) * 8);
+    --control-md: calc(var(--space) * 10);
+    --avatar-sm: calc(var(--space) * 6);
+    --avatar-md: calc(var(--space) * 8);
+    --media-card: calc(var(--space) * 40);
+    --media-hero: calc(var(--space) * 100);
+    --divider-width: calc(var(--space) * 32);
+    --divider-thickness: var(--space-1);
+
+    /* Lines and effects */
+    --border-thin: 1px;
+    --border-thick: 2px;
+    --blur-sm: 4px;
+    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.05);
+
     /* Layout */
     --container-max: 80rem;
+    --width-content: 56rem;
     --container-padding: var(--space-4);
 
     /* Motion */
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
   }
 
+  /* Show an element in one mode only: `display: var(--display-in-dark)` */
+  :root {
+    --display-in-light: flex;
+    --display-in-dark: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --display-in-light: none;
+      --display-in-dark: flex;
+    }
+  }
+
   :root[data-theme="light"] {
     color-scheme: light;
+    --display-in-light: flex;
+    --display-in-dark: none;
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark;
+    --display-in-light: none;
+    --display-in-dark: flex;
   }
 }

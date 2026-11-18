@@ -18,6 +18,10 @@ require "rails/test_unit/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# Set up inflections as early as possible to load configs correctly
+# See https://github.com/palkan/anyway_config/issues/81
+require_relative "initializers/inflections"
+
 module RedprintsAdvent
   class Application < Rails::Application
     # Configuration classes (config/configs) are available before initialization

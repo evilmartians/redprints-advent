@@ -1,0 +1,31 @@
+# Regional data from Unicode CLDR 49 (https://github.com/unicode-org/cldr-json), see app/lib/cldr_lite.rb.
+# The file is made by hand: to update it, repeat the steps with a newer CLDR release.
+#
+# week_start: the first day of the week.
+# - regions: supplemental/weekData.json (`firstDay`);
+# - languages: supplemental/likelySubtags.json, the likely region of a language, for a tag
+#   without a region (such as "pt" -> BR -> sunday).
+# Monday is the default (the CLDR world default, "001"), so only the other days are listed.
+# Not supported: Friday (MV, Maldives); it falls back to Monday.
+week_start:
+  default: monday
+
+  regions:
+    sunday: [
+      AG, AS, BD, BR, BS, BT, BW, BZ, CA, CO, DM, DO, ET, GT, GU, HK, HN, ID, IL, IN, IS, JM,
+      JP, KE, KH, KR, LA, MH, MM, MO, MT, MX, MZ, NI, NP, PA, PE, PH, PK, PR, PT, PY, SA, SG,
+      SV, TH, TT, TW, UM, US, VE, VI, WS, YE, ZA, ZW
+    ]
+    saturday: [
+      AF, BH, DJ, DZ, EG, IQ, IR, JO, KW, LY, OM, QA, SD, SY
+    ]
+
+  languages:
+    sunday: [
+      aa, af, am, as, bn, ch, cr, dz, en, gn, gu, he, hi, id, ik, in, is, iu, iw, ja, jv, jw,
+      ki, km, kn, ko, ks, lo, mh, ml, mr, mt, my, nd, ne, nr, nv, oj, om, or, pa, pt, qu, sa,
+      sd, sm, sn, ss, st, su, ta, te, th, ti, tl, tn, ts, ur, ve, xh, zu
+    ]
+    saturday: [
+      ae, ar, fa, ps
+    ]

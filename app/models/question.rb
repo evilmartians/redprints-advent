@@ -3,7 +3,10 @@ class Question < ApplicationRecord
 
   translates :title, :body
 
-  has_one_attached :cover
+  has_one_attached :cover do |attachable|
+    attachable.variant :thumb, resize_to_limit: [256, 256]
+    attachable.variant :large, resize_to_fit: [1024, 600]
+  end
 
   has_many :replies, dependent: :destroy
   has_many :latest_replies, -> { order(created_at: :desc).limit(3) }, class_name: "Reply", inverse_of: :question
@@ -12,11 +15,17 @@ class Question < ApplicationRecord
   validates :publish_date, uniqueness: true
   validate :publish_date_must_be_in_december
 
+  scope :december, -> { where(publish_date: AppConfig.advent_dates) }
+
   private
 
   def publish_date_must_be_in_december
     return unless publish_date
 
-    errors.add(:publish_date, :not_in_december) unless publish_date.month == 12
+    if publish_date.month != 12
+      errors.add(:publish_date, :not_in_december)
+    elsif publish_date.day > AppConfig.advent_days
+      errors.add(:publish_date, :after_advent, days: AppConfig.advent_days)
+    end
   end
 end

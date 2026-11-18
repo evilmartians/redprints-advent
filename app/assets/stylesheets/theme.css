@@ -35,5 +35,8 @@
 
     /* Shape: the corner radius of buttons, cards, and inputs */
     --theme-radius: 0.5rem;
+
+    /* Density: the base unit of spacing and component sizes (see tokens.css) */
+    --theme-space: 0.25rem;
   }
 }

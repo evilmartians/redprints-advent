@@ -1,0 +1,24 @@
+<%# locals: (user:, size: :md) -%>
+<style scoped>
+  @layer components {
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      border: var(--border-thick) solid var(--color-brand);
+      border-radius: var(--radius-full);
+      background-color: light-dark(var(--color-neutral-200), var(--color-dark-800));
+      color: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+      font-size: calc(var(--avatar-size) * 0.45);
+      font-weight: 500;
+      line-height: 1;
+    }
+  }
+</style>
+
+<span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)" title="<%= user.name %>">
+  <%= user.name.first.upcase %>
+</span>

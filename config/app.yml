@@ -1,6 +1,12 @@
 # Global app settings (see config/configs/app_config.rb).
 # You can override them with env vars: APP_CONTENT_LOCALES=en,es
 default: &default
+  # The year of the advent calendar (default: the current year)
+  # advent_year: 2026
+
+  # The number of days in the advent calendar: 24 (December 1–24) or 31 (December 1–31)
+  advent_days: 31
+
   # Content locales: the languages of questions, replies, and their translations.
   # The first one is the default (the original language of questions).
   # The UI language is a separate setting: the files in config/locales.
