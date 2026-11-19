@@ -61,6 +61,18 @@ services:
     command: bundle exec rails server -b 0.0.0.0 -p 3000
     ports:
       - '${RAILS_PORT:-3000}:3000'
+    environment:
+      <<: *backend_environment
+      HERB_DEV_SERVER_PORT: "${HERB_PORT:-8592}"
+    depends_on:
+      herb:
+        condition: service_started
+
+  herb:
+    <<: *backend
+    command: bundle exec herb dev
+    ports:
+      - '${HERB_PORT:-8592}:8592'
 
 volumes:
   bundle:

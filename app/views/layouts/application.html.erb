@@ -9,6 +9,8 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <meta name="herb-dev-server-port" content="<%= ENV.fetch("HERB_DEV_SERVER_PORT", "8592") %>">
+
     <%= yield :head %>
 
     <%= render "layouts/theme" %>

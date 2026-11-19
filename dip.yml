@@ -2,6 +2,7 @@ version: '7.1'
 
 environment:
   RAILS_PORT: 3000
+  HERB_PORT: 8599
 
 compose:
   files:
