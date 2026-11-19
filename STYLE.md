@@ -1,0 +1,120 @@
+# Style guide: UI and CSS
+
+This document describes how the app is styled. Read it before you change a template or a stylesheet. For the tokens and their values, read the CSS files.
+
+## Overview
+
+- The app uses plain CSS. There is no CSS framework and no build step: Propshaft serves the files as they are.
+- Global styles are in `app/assets/stylesheets/`. Each file puts its rules into a cascade layer.
+- A template (a page or a partial) keeps its own styles in a `<style scoped>` block.
+- Component CSS uses design tokens only.
+
+## Layers
+
+The layout links all files in `app/assets/stylesheets/` in alphabetical order. `application.css` loads first and sets the order of the layers. A later layer wins over an earlier one.
+
+| Layer | Where | Contents |
+|---|---|---|
+| `reset` | `reset.css` | A small reset of browser defaults |
+| `theme` | `theme.css`, `tokens.css` | The theme and the design tokens |
+| `base` | `base.css` | Element styles, icons, and the page layout |
+| `components` | `<style scoped>` in templates | Styles of one page or partial |
+| `utilities` | `utilities.css` | Small helper classes |
+
+Add a utility class only when a template uses it.
+
+## Theme and tokens
+
+- `theme.css` has only the values that a new brand changes (the "knobs", `--theme-*`). `tokens.css` makes all other tokens from them.
+- Templates use the tokens from `tokens.css`, never the `--theme-*` values.
+- Colors use OKLCH. The theme sets a hue and a chroma for each color. `tokens.css` sets the lightness of each tint, so a new hue gives a full set of light and dark colors. Pick values at https://oklch.com.
+- In components, use the semantic colors (brand, surface, text, border), not the palette tints.
+- `--theme-space` sets the density. Spacing and component sizes are multiples of it. Layout widths, hairlines, blur, and shadows do not scale.
+
+## Values
+
+- Component CSS has no absolute values (`1.5rem`, `12px`, `#fff`, `oklch(...)`). Only `theme.css` and `tokens.css` have them.
+- Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
+- Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
+- Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
+
+## Scoped styles
+
+Herb (`config/initializers/reactionview.rb`) adds a `data-herb-scope-*` attribute to each element that a template writes, and the same attribute to each selector of its `<style scoped>` block. Herb writes each block once per page, in `<head>`.
+
+### Rules
+
+1. Put one `<style scoped>` block at the top level of a template, after the strict locals.
+2. Put all rules of the block in `@layer components { ... }`. Rules outside a layer win over all layers, utilities too.
+3. Write static CSS. Herb does not scope a block with ERB in it.
+4. Use class selectors. CSS nesting is available (`&:hover`, `@media` inside a rule).
+
+### What a scope reaches
+
+Only the markup that the template writes. These do not get the scope attribute:
+
+- The markup of a rendered partial (it has its own scope).
+- Markup that a helper returns as a ready string, for example the `<svg>` from `svg`.
+- The output of `raw`, `html_safe`, and `yield`.
+
+Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute.
+
+Herb adds the attribute only to the last part of a selector (the element that you style). An ancestor in a selector can be outside the template.
+
+### Patterns
+
+**Style a child partial: use a wrapper.** You cannot style the root element of a rendered partial from the parent. Put a wrapper element around the render call, and style the wrapper.
+
+**React to the context: use `:is()`.** Write the condition in the component, not in the parent. For example, the logo changes its color in a hovered link:
+
+```css
+.logo:is(a:hover *) {
+  color: var(--color-brand-hover);
+}
+```
+
+Do not couple two templates with a custom property that one sets and the other reads.
+
+**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it.
+
+**Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
+
+```erb
+<%# locals: (user:, size: :md) -%>
+<span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)">
+```
+
+## Light and dark mode
+
+- Colors for the two modes use `light-dark()` in `tokens.css`. Components that use the semantic colors get both modes.
+- The mode follows the system setting, or `data-theme="light|dark"` on `<html>` (the theme toggle).
+- To show an element in one mode only, use `display: var(--display-in-dark)` or `display: var(--display-in-light)`.
+- Stop animations when the user asks for reduced motion (`prefers-reduced-motion`).
+
+## Templates
+
+- Every partial declares strict locals, also `<%# locals: () -%>` when it takes none.
+- Extract reusable markup into a partial (for example, `shared/_logo`). Do not use `capture`.
+- Keep the view logic in the view when nothing else uses it. Do not make a helper for one template.
+
+## Linting
+
+`bin/bun herb-lint` checks the templates (also on `pre-commit` and in CI). Our own rules in `.herb/rules/` enforce this guide:
+
+| Rule | Checks |
+|---|---|
+| `style-no-literal-values` | No color or length literals in `<style scoped>` |
+| `style-no-theme-variables` | No `var(--theme-*)` in templates |
+| `style-require-layer` | All rules of a `<style scoped>` block are in a layer |
+| `style-require-scoped` | No `<style>` without `scoped` in templates (except the mailer layout) |
+| `style-attribute-custom-properties-only` | A `style` attribute sets only custom properties |
+| `erb-no-capture` | No `capture` in templates |
+
+The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
+
+herb-lint 0.11.2 does not see the elements that `link_to` and `image_tag` make (https://github.com/marcoroth/herb/pull/2922). A template with selectors for such elements has a counted disable comment. Set the count to the number of such selectors. When the fix is released, the linter reports the comment as out of date; then remove it.
+
+```erb
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 2 %>
+```

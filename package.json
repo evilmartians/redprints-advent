@@ -5,6 +5,9 @@
     "herb:lint": "herb-lint"
   },
   "devDependencies": {
-    "@herb-tools/linter": "0.11.2"
+    "@herb-tools/core": "0.11.2",
+    "@herb-tools/linter": "0.11.2",
+    "postcss": "8.5.33",
+    "postcss-value-parser": "4.2.0"
   }
 }

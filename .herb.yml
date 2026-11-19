@@ -49,6 +49,17 @@ files:
 linter:
   enabled: true
 
+  rules:
+    erb-strict-locals-required:
+      enabled: true
+
+    actionview-strict-locals-first-line:
+      enabled: true
+
+    style-require-scoped:
+      exclude:
+        - app/views/layouts/mailer.html.erb
+
   # # Exit with error code when diagnostics of this severity or higher are present
   # # Valid values: error (default), warning, info, hint
   # failLevel: warning

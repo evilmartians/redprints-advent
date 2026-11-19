@@ -1,4 +1,5 @@
 <%# locals: (date:, question: nil) -%>
+
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 2 %>
 <style scoped>
@@ -29,7 +30,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: var(--space-3);
-      background: linear-gradient(to top, oklch(0% 0 0 / 0.8), oklch(0% 0 0 / 0.4), transparent);
+      background: var(--gradient-media-overlay);
       color: var(--color-white);
     }
 
@@ -97,12 +98,12 @@
 <% if question %>
   <%= link_to question_path(question), class: "day" do %>
     <% if question.cover.attached? %>
-      <%= image_tag url_for(question.cover.variant(:thumb)), alt: question.localized_title, class: "cover", loading: "lazy" %>
+      <%= image_tag url_for(question.cover.variant(:thumb)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
     <% end %>
     <div class="overlay">
       <span class="number"><%= date.day %></span>
       <div>
-        <h3 class="title"><%= question.localized_title %></h3>
+        <h3 class="title"><%= question.localized_title(current_ui.content_locale) %></h3>
         <% if question.replies_count.positive? %>
           <div class="repliers">
             <div class="avatars">

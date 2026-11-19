@@ -51,6 +51,17 @@ dip claude:update
 
 The CLI binaries live in the `claude_cli` volume, so the update persists between runs without rebuilding the image. Note that rebuilding the image doesn't update the CLI once the volume exists; use `dip claude:update` instead (or remove the volume).
 
+### Guidance for agents
+
+An agent that you start with `dip claude` runs inside the `rails` container. The container has the `DOCKER=true` environment variable.
+
+In the container:
+
+- Do not use `dip`. It is not installed in the container. Run the commands from `AGENTS.md` directly (for example, `bundle exec rspec`, not `dip rspec`).
+- The app's dependencies (gems, Bun, Chromium for system tests) and the SQLite databases are available. The volumes keep them between runs, so the changes are shared with your `dip` commands on the host.
+- `bin/rails s` starts a server that is available only inside the container (`curl http://localhost:3000`). The host gets port 3000 from `dip rails s` only.
+- Lefthook: `compose.yml` replaces the host's `lefthook-local.yml` (with the `dip` templates) with a file without them, so the hooks run the commands directly.
+
 ### Useful commands
 
 ```sh
@@ -89,4 +100,4 @@ dip down
 
 ## Lefthook
 
-Copy the `.dockerdev/lefthook-local.yml` to the project's root to run Lefthook commands via Docker.
+Copy the `.dockerdev/lefthook-local.example.yml` to the project's root as `lefthook-local.yml` to run Lefthook commands via Docker.

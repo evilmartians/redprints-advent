@@ -47,15 +47,5 @@ describe Localizable do
       expect(record.localized(:body, :es)).to eq("This is test")
       expect(record.localized(:body, :en)).to eq("This is test")
     end
-
-    it "uses the current content locale (not the UI locale) by default" do
-      expect(record.localized_body).to eq("This is test")
-
-      Current.set(content_locale: "ru") do
-        I18n.with_locale(:en) do
-          expect(record.localized_body).to eq("Это тест")
-        end
-      end
-    end
   end
 end

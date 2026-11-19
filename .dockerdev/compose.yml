@@ -36,6 +36,7 @@ x-backend: &backend
     # XDG data (Claude CLI versions, Chromium's NSS db, etc.) — shared by all checkouts
     - xdg_data:/usr/local/xdg
     - ./.bashrc:/root/.bashrc:ro
+    - ./lefthook-local.stub.yml:/${PWD}/lefthook-local.yml:ro
   environment: &backend_environment
     <<: *env
     MALLOC_ARENA_MAX: 2

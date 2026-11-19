@@ -9,7 +9,7 @@
 #   end
 #
 #   question.localized(:title, :es) #=> the Spanish title, or the original title if there is no translation
-#   question.localized_title          #=> the same, for the current content locale (Current.content_locale)
+#   question.localized_title(:es)     #=> the same
 module Localizable
   extend ActiveSupport::Concern
 
@@ -27,7 +27,7 @@ module Localizable
       self.translatable_attributes = names.map(&:to_s).freeze
 
       names.each do |name|
-        define_method(:"localized_#{name}") { |locale = Current.content_locale| localized(name, locale) }
+        define_method(:"localized_#{name}") { |locale| localized(name, locale) }
       end
     end
   end
@@ -40,7 +40,7 @@ module Localizable
     original_locale == locale.to_s || translation_for(locale).present?
   end
 
-  def localized(name, locale = Current.content_locale)
+  def localized(name, locale)
     original = public_send(name)
     return original if original_locale == locale.to_s
 

@@ -1,4 +1,4 @@
-<% content_for :title, @question.localized_title %>
+<% content_for :title, @question.localized_title(current_ui.content_locale) %>
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 2 %>
 <style scoped>
@@ -44,7 +44,7 @@
       display: flex;
       align-items: flex-end;
       padding: var(--space-8);
-      background: linear-gradient(to top, oklch(0% 0 0 / 0.8), oklch(0% 0 0 / 0.4), transparent);
+      background: var(--gradient-media-overlay);
     }
 
     .title {
@@ -82,14 +82,14 @@
 
   <div class="hero">
     <% if @question.cover.attached? %>
-      <%= image_tag url_for(@question.cover.variant(:large)), alt: @question.localized_title, class: "cover" %>
+      <%= image_tag url_for(@question.cover.variant(:large)), alt: @question.localized_title(current_ui.content_locale), class: "cover" %>
     <% end %>
     <div class="overlay">
-      <h1 class="title"><%= @question.localized_title %></h1>
+      <h1 class="title"><%= @question.localized_title(current_ui.content_locale) %></h1>
     </div>
   </div>
 
-  <p class="body"><%= @question.localized_body %></p>
+  <p class="body"><%= @question.localized_body(current_ui.content_locale) %></p>
 
   <section class="replies">
     <h2 class="answers"><%= t(".answers", count: @question.replies_count) %></h2>

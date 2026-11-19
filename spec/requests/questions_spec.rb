@@ -11,6 +11,14 @@ describe "/questions" do
       expect(response.body).to include("December #{AppConfig.advent_year}")
       expect(response.body).to include("First pic")
     end
+
+    it "shows content in the user's content locale" do
+      question.update!(translations: [{locale: "es", fields: {title: "Primera foto"}}])
+
+      get root_path, headers: {"Accept-Language" => "es"}
+
+      expect(response.body).to include("Primera foto")
+    end
   end
 
   describe "GET /questions/:id" do

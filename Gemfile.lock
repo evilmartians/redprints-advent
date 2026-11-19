@@ -112,6 +112,10 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     anyway_config (2.9.1)
       ruby-next-core (~> 1.0)
+    archspec (1.2.1)
+      herb (~> 0.11.0)
+      prism (>= 1.0, < 2)
+      rubydex (~> 0.4.0)
     ast (2.4.3)
     avo (4.4.5)
       actionview (>= 6.1)
@@ -153,6 +157,7 @@ GEM
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
+    bundler-hyperdrive (0.2.0)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
     crass (1.0.8)
@@ -197,6 +202,7 @@ GEM
       ruby-progressbar (~> 1.4)
     globalid (1.4.0)
       activesupport (>= 6.1)
+    hana (1.3.7)
     herb (0.11.2)
     herb (0.11.2-aarch64-linux-gnu)
     herb (0.11.2-aarch64-linux-musl)
@@ -223,6 +229,11 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     json (2.21.2)
+    json_schemer (2.5.0)
+      bigdecimal
+      hana (~> 1.3)
+      regexp_parser (~> 2.0)
+      simpleidn (~> 0.2)
     kamal (2.12.0)
       activesupport (>= 7.0)
       base64 (~> 0.2)
@@ -235,6 +246,7 @@ GEM
       thor (~> 1.3)
       zeitwerk (>= 2.6.18, < 3.0)
     language_server-protocol (3.17.0.6)
+    layered-rails-skills (3.1.0)
     lefthook (2.2.2)
     lightningcss (1.33.0.3)
     lightningcss (1.33.0.3-aarch64-linux-gnu)
@@ -254,6 +266,8 @@ GEM
       net-pop
       net-smtp
     marcel (2.1.0)
+    mcp (1.10.0)
+      json_schemer (>= 2.4)
     meta-tags (2.24.0)
       actionpack (>= 6.0.0)
     mini_magick (5.4.0)
@@ -336,6 +350,11 @@ GEM
     rails-html-sanitizer (1.7.2)
       loofah (~> 2.25, >= 2.25.3)
       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
+    rails-hyperdrive (0.10.1)
+      activerecord (>= 7.2)
+      bundler (>= 2.3)
+      mcp (>= 0.25)
+      railties (>= 7.2)
     rainbow (3.1.1)
     rake (13.4.2)
     rbs (4.2.0)
@@ -413,7 +432,12 @@ GEM
     ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
+    rubydex (0.4.4)
+    rubydex (0.4.4-x86_64-linux)
+    rubydex (0.4.4-aarch64-linux)
+    rubydex (0.4.4-arm64-darwin)
     securerandom (0.4.1)
+    simpleidn (0.3.0)
     solid_queue (1.7.2)
       activejob (>= 7.1)
       activerecord (>= 7.1)
@@ -503,12 +527,14 @@ PLATFORMS
 
 DEPENDENCIES
   anyway_config
+  archspec
   avo (~> 4.4)
   avo-icons
   bootsnap
   brakeman
   bundlebun (~> 0.5)
   bundler-audit
+  bundler-hyperdrive
   debug
   factory_bot_rails
   faker
@@ -517,11 +543,13 @@ DEPENDENCIES
   image_processing (~> 1.2)
   importmap-rails
   kamal
+  layered-rails-skills
   lefthook
   lightningcss
   propshaft
   puma (>= 5.0)
   rails!
+  rails-hyperdrive
   reactionview (~> 0.6.1)
   rspec-rails
   rubocop-rspec
@@ -539,6 +567,11 @@ DEPENDENCIES
   web-console
   with_model
 
+CONTENT ADDRESSES
+  rubydex (0.4.4-aarch64-linux) 987027c9 sha256=987027c90ff8bd01019c97d9fc10ca3889e026cfb1c145a4fd885b28c1ed59a6
+  rubydex (0.4.4-arm64-darwin) eb12dc89 sha256=eb12dc898630f83377141714a81f95e999d5d882f2e7563804eca6c5d78b9ee9
+  rubydex (0.4.4-x86_64-linux) 2628331c sha256=2628331c928743cb8d29e597aa33c16018dfd4bad861254e4fd7c9d1b048ca6e
+
 CHECKSUMS
   action_text-trix (2.1.19) sha256=7012f59421009cf284aa651294896414d653a61a2417c9b8714c8476d2f74009
   actioncable (8.2.0.alpha)
@@ -555,6 +588,7 @@ CHECKSUMS
   activesupport (8.2.0.alpha)
   addressable (2.9.2) sha256=9117c7e7d6ee07230e75ce41fb9401ae55354dc654fcd0e862ba41d539e9a610
   anyway_config (2.9.1) sha256=150b928af87c7a86d9b0776b8f0236c2876e6040478f3d9ca814aa7de958fec8
+  archspec (1.2.1) sha256=2b99e9131fec9b108fd5f68b4cea31d49bc370615422c6a0d710a71c95b3644b
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   avo (4.4.5) sha256=3d5e4097aa4716ca494f3882cf6fbcacb5a8dfcfea1e61cfa46dfd46fad17226
   avo-icons (1.1.0) sha256=9ef06f0e6f27840a8bce6972c4edd78c75b9ea4ec73d91fabb194c887114ec18
@@ -572,6 +606,7 @@ CHECKSUMS
   bundlebun (0.5.1.1.4.4-x86_64-linux-musl) sha256=9ae5cb4a76b753255d5ace5f4ace073577b82f5936467ce238893deceb26605b
   bundler (4.1.0.beta1) sha256=8a2dac8ca276ff4eff5efc2c6457b0044080fc1e431534ad7c5cc6187232b800
   bundler-audit (0.9.3) sha256=81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9
+  bundler-hyperdrive (0.2.0) sha256=f227866ea96f7c086f2e432fe63f8b31ce798123cc495c09908794ad9d0cc290
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
@@ -604,6 +639,7 @@ CHECKSUMS
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
   fuubar (2.5.1) sha256=b272a7804b282661c7fab583a3764f92543cb482c365ae39c685cd218fdd4880
   globalid (1.4.0) sha256=037f12fbf1d9d7a014d501c2d5c77356fd4ddd96d7a7991d6700bba96706f427
+  hana (1.3.7) sha256=5425db42d651fea08859811c29d20446f16af196308162894db208cac5ce9b0d
   herb (0.11.2) sha256=926f16b6c552a077755f686d30f795db049a5596814a0dfd8133cbe36be787ba
   herb (0.11.2-aarch64-linux-gnu) sha256=b8015cba548ff79f04c69dd9ccf92a8dc8900fca8a0fc23b000f92fdf7219842
   herb (0.11.2-aarch64-linux-musl) sha256=0b41e988a6c81cb05cacfb3a5444d729fb1c41970bfe594fbdc91319376ce8cc
@@ -618,8 +654,10 @@ CHECKSUMS
   io-console (0.9.5) sha256=83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
+  json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
   kamal (2.12.0) sha256=c51d1ab085e515470f98d0c0f043637122b5ebf76e8b610cb1fbbed0b7f9b8fa
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
+  layered-rails-skills (3.1.0) sha256=5bf2cdae8e0262e418e65016c35e391b58fbb1f5c41eae516d1d1cd14ed56736
   lefthook (2.2.2) sha256=c43405b5fd14cd6de0dad8bfb76895767e8f21bb342460f6434191b32c5be333
   lightningcss (1.33.0.3) sha256=43f1dc9307bea90828afcff642ce901c38cf073eca0d1086f4e1344a9a08c46c
   lightningcss (1.33.0.3-aarch64-linux-gnu) sha256=ac90f2f94163c62fdf04bb65d7c94c258e6d74e7e449187588836a1e10312d26
@@ -632,6 +670,7 @@ CHECKSUMS
   loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
   mail (2.9.1) sha256=06574eca475253d6c18145dd70af80d0eb970182d55053497c5f4d797ea160e8
   marcel (2.1.0) sha256=f8b0327111dc7e516331eeefe052e981ce50e2bd826c1042a53cdf047fcc3512
+  mcp (1.10.0) sha256=0ced6143750f865330fdf3e37fc82309a9bcb175d8e9ed435c89599967d35e60
   meta-tags (2.24.0) sha256=3a8a7a1059a3f223d08f5364b9ffac6dd2bbbbbe9cbaf1f466d234d4c43f8ab6
   mini_magick (5.4.0) sha256=f120af581d9ed4ec52c57f35a67a605d112bb1d8f582d1415b147fda42d11d78
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
@@ -674,6 +713,7 @@ CHECKSUMS
   rails (8.2.0.alpha)
   rails-dom-testing (2.3.0) sha256=8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d
   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
+  rails-hyperdrive (0.10.1) sha256=5e801e043915dc57f5724d4a5677c24030e614d1f1c1866c55e5176687d17fd5
   railties (8.2.0.alpha)
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
@@ -698,7 +738,12 @@ CHECKSUMS
   ruby-next-core (1.2.1) sha256=ddba3e986e127143299a26bde8bdbeedd4bc738a1a765e499f9634f361551f79
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   ruby-vips (2.3.0) sha256=e685ec02c13969912debbd98019e50492e12989282da5f37d05f5471442f5374
+  rubydex (0.4.4) sha256=f506bcc9f4ef4c55ac1312392410f95392ce919a4c0b0c36a18f243969bdd2ba
+  rubydex (0.4.4-aarch64-linux) sha256=3638b08b7d683f264eb3215e86974c0f2458c7d63e4aab0c772d625e9e0392ea
+  rubydex (0.4.4-arm64-darwin) sha256=e593b7a2b820e3d91ba3d6b7371916efe7c742b75d44f6eaa39cd04546211c09
+  rubydex (0.4.4-x86_64-linux) sha256=6c9144ac21ec4455850bc3b087f0bdce350af9358429675610c9d61fb8bfccfd
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
+  simpleidn (0.3.0) sha256=12ca730bed2f3db04d11e9bfd1bca3e11fb37f55b21eb2e9793fb5814bf54d03
   solid_queue (1.7.2) sha256=a22685e1d2ee14ce7b4e5d4592c9d8e837951884c51555609dee58679ed03325
   sqlite3 (2.10.2) sha256=f1ea68cd3287f8a49f39a088ac9e4bd0ef4e7f394c3d4a60dd4c7e44b0566964
   sqlite3 (2.10.2-aarch64-linux-gnu) sha256=e9aea2c2b3476fc875dd8a89313a9a2862818519c0186bfb5b56d6f57bb08d98

@@ -1,5 +1,7 @@
 source "https://rubygems.org"
 
+plugin "bundler-hyperdrive"
+
 # Use Rails 8.2 (Herb, Action Text w/ Lexxy, Action Cable next)
 gem "rails", github: "rails/rails"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -60,6 +62,9 @@ group :development, :test do
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
+
+  # Static architecture linter [https://archspecrb.dev]
+  gem "archspec", require: false
 end
 
 group :development do
@@ -71,6 +76,10 @@ group :development do
 
   # Git hooks manager [https://github.com/evilmartians/lefthook]
   gem "lefthook", require: false
+
+  # Stack-matched skills for AI coding agents [https://github.com/rails-hyperdrive/rails-hyperdrive]
+  gem "rails-hyperdrive"
+  gem "layered-rails-skills", require: false
 
   # Ruby LSP
   gem "ruby-lsp-rails", require: false

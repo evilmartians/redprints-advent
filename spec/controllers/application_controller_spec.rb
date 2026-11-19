@@ -4,7 +4,7 @@ describe ApplicationController do
   context "Personalized" do
     controller do
       def index
-        render json: {content_locale: Current.content_locale, week_start: current_ui.week_start}
+        render json: {content_locale: current_ui.content_locale, week_start: current_ui.week_start}
       end
     end
 

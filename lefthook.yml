@@ -13,3 +13,9 @@ pre-commit:
       tags: html style
       glob: "*.erb"
       run: "{bun} herb-lint {staged_files}"
+
+pre-push:
+  commands:
+    archspec:
+      tags: ruby architecture
+      run: "{bundle} archspec check"
