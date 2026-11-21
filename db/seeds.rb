@@ -11,9 +11,12 @@ end
 year = Date.current.year
 
 # Users
+# Sign in with the developer login (any of the emails); Carol is an admin (/admin)
 alice = User.create!(name: "Alice Smith", email: "alice@example.com")
+alice.avatar.attach(io: fixture_file("alien.jpeg"), filename: "alien.jpeg")
 bob = User.create!(name: "Bob Cat", email: "bob@example.com")
-carol = User.create!(name: "Carol Martian", email: "carol@example.com")
+bob.avatar.attach(io: fixture_file("cat.jpeg"), filename: "cat.jpeg")
+carol = User.create!(name: "Carol Martian", email: "carol@example.com", admin: true)
 
 # Questions (with Spanish translations, see AppConfig.content_locales)
 def translation(locale, **fields) = Translation.new(locale:, fields:)

@@ -12,6 +12,8 @@ module CLDRLite
       Date::DAYNAMES.index(day.capitalize)
     end
 
+    def language_name(code) = data.dig("language_names", code.to_s) || code.to_s
+
     private
 
     def parse(tag)

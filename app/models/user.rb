@@ -1,5 +1,12 @@
 class User < ApplicationRecord
+  has_secure_token :auth_token
+
   has_many :replies, dependent: :destroy
+  has_many :oauth_providers, dependent: :delete_all
+
+  has_one_attached :avatar do |attachable|
+    attachable.variant :thumb, resize_to_fill: [128, 128]
+  end
 
   attribute :ui_settings, User::UISettings.to_type
 

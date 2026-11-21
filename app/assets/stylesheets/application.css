@@ -7,6 +7,7 @@
  * - theme.css      — the brand: colors, fonts, shape. Change this file to rebrand the app (layer `theme`)
  * - tokens.css     — design tokens made from the theme (layer `theme`)
  * - base.css       — element styles and the page layout (layer `base`)
+ * - forms.css      — form controls and buttons (layer `base`)
  * - utilities.css  — small helper classes (layer `utilities`)
  *
  * Components (partials) keep their styles in `<style scoped>` blocks, in the template

@@ -1,9 +1,25 @@
 require "rails_helper"
 
-describe "Admin panel" do
-  it "is not found when not authenticated" do
-    get "/admin"
+describe "/admin" do
+  describe "GET /" do
+    let(:request) { get "/admin" }
 
-    expect(response).to have_http_status(:not_found)
+    it "is not found for regular users" do
+      is_expected.to have_http_status(:not_found)
+    end
+
+    context "when admin" do
+      let(:user) { create(:user, admin: true) }
+
+      it "is available" do
+        is_expected.to have_http_status(:redirect)
+        follow_redirect!
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    it "is not found when not authenticated", :noauth do
+      is_expected.to have_http_status(:not_found)
+    end
   end
 end

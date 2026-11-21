@@ -7,6 +7,8 @@
 #   without a region (such as "pt" -> BR -> sunday).
 # Monday is the default (the CLDR world default, "001"), so only the other days are listed.
 # Not supported: Friday (MV, Maldives); it falls back to Monday.
+#
+# language_names: the name of a language in this language (main/<language>/languages.json).
 week_start:
   default: monday
 
@@ -29,3 +31,26 @@ week_start:
     saturday: [
       ae, ar, fa, ps
     ]
+
+language_names:
+  ar: العربية
+  cs: čeština
+  da: dansk
+  de: Deutsch
+  en: English
+  es: español
+  fi: suomi
+  fr: français
+  he: עברית
+  hi: हिन्दी
+  it: italiano
+  ja: 日本語
+  ko: 한국어
+  nl: Nederlands
+  pl: polski
+  pt: português
+  ru: русский
+  sv: svenska
+  tr: Türkçe
+  uk: українська
+  zh: 中文

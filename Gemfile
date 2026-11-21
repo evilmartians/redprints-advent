@@ -29,6 +29,13 @@ gem "avo", "~> 4.4"
 # Icons (Tabler, Heroicons) with the `svg` helper; Avo uses it too [https://github.com/avo-hq/avo-icons]
 gem "avo-icons"
 
+# Authentication via OAuth providers [https://github.com/omniauth/omniauth]
+gem "omniauth"
+gem "omniauth-github"
+gem "omniauth-google-oauth2"
+# Provides a mitigation against CVE-2015-9284 [https://github.com/cookpad/omniauth-rails_csrf_protection]
+gem "omniauth-rails_csrf_protection"
+
 # Configuration [https://github.com/palkan/anyway_config]
 gem "anyway_config"
 
@@ -71,6 +78,9 @@ group :development do
   # Bun for dev tools only (herb-lint) [https://github.com/yaroslav/bundlebun]
   gem "bundlebun", "~> 0.5", require: false
 
+  # Preview emails in the browser at /dev/letters [https://github.com/fgrehm/letter_opener_web]
+  gem "letter_opener_web"
+
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 
@@ -93,6 +103,11 @@ group :test do
   gem "fuubar"
   gem "test-prof"
   gem "with_model"
+
+  # System tests
+  gem "capybara"
+  gem "capybara-email"
+  gem "cuprite"
 end
 
 group :development do

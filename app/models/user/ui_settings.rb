@@ -3,8 +3,8 @@ class User::UISettings
 
   WEEK_START_DAYS = [1, 0, 6].freeze
 
-  attribute :content_locale, :string
-  attribute :week_start, :integer
+  attribute :content_locale, :string, default: -> { AppConfig.default_content_locale }
+  attribute :week_start, :integer, default: 0
 
   validates :content_locale, inclusion: {in: -> { AppConfig.content_locales }}, allow_nil: true
   validates :week_start, inclusion: {in: WEEK_START_DAYS}, allow_nil: true

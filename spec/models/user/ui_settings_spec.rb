@@ -1,6 +1,12 @@
 require "rails_helper"
 
 describe User::UISettings do
+  it "defaults to the first content locale" do
+    AppConfig.with(content_locales: %w[de fr]) do
+      expect(described_class.new.content_locale).to eq("de")
+    end
+  end
+
   describe ".from_locale" do
     it "picks the content locale and the first day of the week" do
       settings = described_class.from_locale("es-MX")

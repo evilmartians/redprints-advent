@@ -1,0 +1,15 @@
+module Auth
+  class SessionsController < ApplicationController
+    skip_authentication only: %i[new]
+
+    def new
+      @magic_link_form = RequestMagicLinkForm.new
+    end
+
+    def destroy
+      logout_user!
+
+      redirect_to auth_sign_in_path
+    end
+  end
+end

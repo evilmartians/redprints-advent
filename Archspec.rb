@@ -9,6 +9,7 @@ architecture :layered, layers: {
     app/jobs/**/*.rb
   ],
   application: %w[
+    app/forms/**/*.rb
     app/mailers/**/*.rb
   ],
   domain: %w[
@@ -20,8 +21,10 @@ architecture :layered, layers: {
   ]
 }
 
-application.cannot_call :render, :redirect_to, :params, :session, :cookies, :flash,
+application.cannot_call :render, :redirect_to, :session, :cookies, :flash,
   receiver: :none
+component(:forms, in: "app/forms/**/*.rb")
+  .cannot_call(:params, receiver: :none, because: "controllers pass plain values; mailers use `params` for their arguments")
 domain.cannot_call :render, :redirect_to, :params, :session, :cookies, :flash,
   receiver: :none
 

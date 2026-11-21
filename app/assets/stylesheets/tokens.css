@@ -110,6 +110,7 @@
     --control-md: calc(var(--space) * 10);
     --avatar-sm: calc(var(--space) * 6);
     --avatar-md: calc(var(--space) * 8);
+    --avatar-lg: calc(var(--space) * 16);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
     --divider-width: calc(var(--space) * 32);
@@ -125,6 +126,7 @@
     /* Layout */
     --container-max: 80rem;
     --width-content: 56rem;
+    --width-form: 24rem;
     --container-padding: var(--space-4);
 
     /* Motion */

@@ -9,6 +9,29 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  namespace :auth do
+    get "sign_in", to: "sessions#new"
+    delete "sign_out", to: "sessions#destroy"
+
+    resources :magic_links, only: [:create, :show]
+    resources :registrations, only: [:new, :create]
+
+    get "failure", to: "omniauth#failure"
+    scope ":provider/callback", constraints: ->(req) { req.env.dig("omniauth.params", "intent") == "connect" } do
+      match "/", to: "/profiles/oauth_providers#create", via: [:get, :post]
+    end
+    get ":provider/callback", to: "omniauth#create", as: :oauth_callback
+    post ":provider/callback", to: "omniauth#create"
+    # Served by the OmniAuth middleware; declared to have a named route
+    post ":provider", to: ->(_env) { [404, {}, ["Not Found"]] }, as: :oauth
+  end
+
+  resource :profile, only: [:edit, :update] do
+    resources :oauth_providers, only: [:destroy], module: :profiles
+  end
+
+  draw :dev
+
   # Admin panel (see config/initializers/avo.rb)
   mount_avo
 

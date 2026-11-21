@@ -1,0 +1,16 @@
+<%# locals: (providers: OmniAuth.providers) -%>
+
+<style scoped>
+  @layer components {
+    .providers {
+      display: grid;
+      gap: var(--space-2);
+    }
+  }
+</style>
+
+<div class="providers">
+  <% providers.each do |provider| %>
+    <%= button_to t(".sign_in_with", provider: t("auth.providers.#{provider}")), auth_oauth_path(provider:), class: "button button-secondary button-block", form: {data: {turbo: false}} %>
+  <% end %>
+</div>

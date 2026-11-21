@@ -1,0 +1,36 @@
+<%# locals: () -%>
+
+<style scoped>
+  @layer components {
+    .flash {
+      display: grid;
+      gap: var(--space-2);
+      padding-block: var(--space-4);
+    }
+
+    .message {
+      padding: var(--space-3) var(--space-4);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface-muted);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm-leading);
+    }
+
+    .alert {
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+  }
+</style>
+
+<% if flash[:notice] || flash[:alert] %>
+  <div class="container flash" data-turbo-temporary>
+    <% if flash[:notice] %>
+      <p class="message" role="status"><%= flash[:notice] %></p>
+    <% end %>
+    <% if flash[:alert] %>
+      <p class="message alert" role="alert"><%= flash[:alert] %></p>
+    <% end %>
+  </div>
+<% end %>

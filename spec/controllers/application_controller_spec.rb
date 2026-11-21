@@ -3,6 +3,8 @@ require "rails_helper"
 describe ApplicationController do
   context "Personalized" do
     controller do
+      skip_authentication
+
       def index
         render json: {content_locale: current_ui.content_locale, week_start: current_ui.week_start}
       end
@@ -38,6 +40,20 @@ describe ApplicationController do
       get :index
 
       expect(preferences).to eq(content_locale: "en", week_start: 1)
+    end
+
+    context "when authenticated" do
+      let(:user) { create(:user, ui_settings: {content_locale: "de"}) }
+
+      before { cookies.signed[:session_token] = user.auth_token }
+
+      it "uses the user settings" do
+        request.headers["Accept-Language"] = "es-MX"
+
+        get :index
+
+        expect(preferences).to eq(content_locale: "de", week_start: 0)
+      end
     end
   end
 end

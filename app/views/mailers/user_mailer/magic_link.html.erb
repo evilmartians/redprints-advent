@@ -1,0 +1,7 @@
+<h1><%= t(".title") %></h1>
+
+<p><%= t(".greeting", name: user.name) %></p>
+
+<p><%= t(".body", minutes: AppConfig.magic_link_ttl) %></p>
+
+<p><%= link_to t(".link"), auth_magic_link_url(id: @token) %></p>

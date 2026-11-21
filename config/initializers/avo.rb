@@ -4,10 +4,10 @@ Avo.configure do |config|
   config.root_path = "/admin"
 
   ## == Authentication ==
-  # Temporary: the app has no sign-in yet, so the admin panel is open in development only.
-  # When authentication is added, check `current_user&.admin?` here instead.
+  config.current_user_method = :current_user
+
   config.authenticate_with do
-    raise ActionController::RoutingError.new("Not Found") unless Rails.env.development?
+    raise ActionController::RoutingError.new("Not Found") unless current_user&.admin?
   end
 
   ## == Authorization ==
@@ -33,4 +33,8 @@ Avo.configure do |config|
     logomark: "/icon.png",
     favicon: "/icon.png"
   }
+end
+
+Rails.configuration.to_prepare do
+  Avo::ApplicationController.include Authenticated
 end

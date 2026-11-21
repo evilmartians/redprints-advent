@@ -16,6 +16,13 @@ ReActionView.configure do |config|
   # ERB handler
   config.external_template_mode = :skip
 
+  # Silence warnings in tests to reduce noise
+  if Rails.env.test?
+    Herb::Visitor::Experimental.prepend(Module.new do
+      def warn(...) = nil
+    end)
+  end
+
   # Scoped styles: `<style scoped>` in a template styles only the markup of this template.
   # `:hoist` writes each block once per page (not once per render).
   # See https://herb-tools.dev/language/scoped-styles

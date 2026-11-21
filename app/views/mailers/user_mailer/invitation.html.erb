@@ -1,0 +1,5 @@
+<h1><%= t(".title", app: t("app.name")) %></h1>
+
+<p><%= t(".body", days: AppConfig.invitation_ttl) %></p>
+
+<p><%= link_to t(".link"), new_auth_registration_url(token: @token) %></p>

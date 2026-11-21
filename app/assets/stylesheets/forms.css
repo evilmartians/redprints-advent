@@ -1,0 +1,81 @@
+/* Form controls and buttons: shared by all forms */
+@layer base {
+  label {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-leading);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  input:is([type="text"], [type="email"]),
+  select {
+    width: 100%;
+    min-height: var(--control-md);
+    padding-inline: var(--space-3);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--text-base);
+
+    &:focus-visible {
+      outline-color: var(--color-ring);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+  }
+
+  select {
+    --chevron-size: calc(var(--space-1) * 1.5);
+
+    appearance: none;
+    padding-inline-end: calc(var(--space-3) + var(--chevron-size) * 3);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      right calc(var(--space-3) + var(--chevron-size)) center,
+      right var(--space-3) center;
+    background-size: var(--chevron-size) var(--chevron-size);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-md);
+    padding-inline: var(--space-4);
+    border: var(--border-thin) solid transparent;
+    border-radius: var(--radius);
+    background-color: var(--color-brand);
+    color: var(--color-white);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &:hover {
+      background-color: var(--color-brand-hover);
+    }
+  }
+
+  .button-block {
+    width: 100%;
+  }
+
+  .button-secondary {
+    border-color: var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+}

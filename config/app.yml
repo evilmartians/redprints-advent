@@ -21,6 +21,21 @@ default: &default
     - pt # Portuguese
     - zh # Chinese
 
+  # Who can create an account via OAuth (GitHub, Google):
+  #   open: anyone
+  #   domains: only emails from oauth_registration_domains
+  #   closed: nobody; new users come with invitations only
+  # Existing users and connected accounts can always sign in.
+  oauth_registration: open
+  # oauth_registration_domains:
+  #   - example.com
+
+  # How long a sign-in link is valid (in minutes)
+  magic_link_ttl: 60
+
+  # How long an invitation link is valid (in days)
+  invitation_ttl: 7
+
 development:
   <<: *default
 

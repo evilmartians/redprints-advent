@@ -19,8 +19,9 @@ Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`.
 
 ## Dev URLs
 
-- App: http://localhost:3000
-- Avo admin: `/admin`
+- App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `carol@example.com`, an admin).
+- Avo admin: `/admin` (admins only)
+- Email inbox (letter_opener_web): `/dev/letters`
 
 ## Architecture principles
 
@@ -29,7 +30,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 | Layer | Folders |
 |---|---|
 | Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/jobs` |
-| Application | `app/mailers` |
+| Application | `app/forms`, `app/mailers` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
 
@@ -44,11 +45,14 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 | Code that is not a model (data lookups, wrappers) | `app/lib/`, with a general name | `CLDRLite` |
 | Static reference data | A YAML file in `config/` | `config/cldr.yml` |
 | Typed config | An `ApplicationConfig` subclass in `config/configs/` | `AppConfig` |
+| A write that is more than one model update (sign-in, registration) | An `ApplicationForm` subclass in `app/forms/` | `Auth::OAuthForm` |
 
 **Anti-patterns to avoid:**
 
 - Models do not read `Current` and do not get the `request` or `params`. The controller extracts plain values from the request and passes them as explicit arguments (`User::UISettings.from_locale(locale)`, `question.localized_title(current_ui.content_locale)`).
 - Do not put business logic in controllers. Controllers are HTTP glue.
+- Do not invent methods on existing classes when Rails has a convention for it (attribute defaults, `normalizes`, model validations, `find_or_create_by`). Inline a private method that only one caller uses.
+- A form object does one operation and follows the reference form objects (MA, CFP, anycable-saaqs). It does not answer questions for controllers (no `registered?`) and does not switch between operations (no `connecting?`). A different operation gets its own form or its own controller action, or a plain model call when one model update is enough (connect an OAuth account: `current_user.oauth_providers.find_or_create_by`).
 - Models keep data, not presentation. Store raw values (for example, a day number, not a day name).
 - Fix an archspec violation in the code. Do not suppress it.
 
@@ -61,7 +65,15 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 - **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. The first one is the default. The `Localizable` concern (`translates`, `localized_<field>(locale)`) keeps the original text in the model attributes and the translations in a `translations` JSON column (`Translation`). Always pass the locale explicitly.
 - **UI locales**: Rails I18n and the files in `config/locales`.
 
-**User settings.** `User#ui_settings` (`User::UISettings`) keeps the content locale and the first day of the week (`Date#wday`). The `Personalized` concern gives views the `current_ui` helper, with defaults from the `Accept-Language` header (`http_accept_language`, `CLDRLite.week_start_for`).
+**User settings.** `User#ui_settings` (`User::UISettings`) keeps the content locale and the first day of the week (`Date#wday`). The `Personalized` concern gives views the `current_ui` helper: the settings of the current user, or, for guests, the settings from the `Accept-Language` header (`http_accept_language`, `CLDRLite.week_start_for`). A new user gets the settings from the request. The attribute defaults of `User::UISettings` fill the missing values (the content locale default is `AppConfig.default_content_locale`).
+
+**Authentication.** The `Authenticated` concern requires a login for every page; auth controllers call `skip_authentication`. The session is a signed `session_token` cookie with `User#auth_token`. Users sign in with:
+
+- OAuth (GitHub, Google; each one is on only when its config has credentials) and the developer login outside production. `AppConfig.oauth_registration` sets who can create an account via OAuth.
+- Magic links (`Auth::MagicLink`), for existing users.
+- Invitations (`Auth::InvitationToken`, the Avo action "Invite user"): the token has the email; the user is created when they enter their name. When an account with the email exists, the link goes to the sign-in page.
+
+A logged-in user can connect and disconnect OAuth accounts on the profile page, also with another email. The Connect button starts OmniAuth with `intent=connect`; a route constraint on `omniauth.params` sends that callback to `Profiles::OAuthProvidersController#create` (one callback URL for each provider).
 
 **Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
 
@@ -95,7 +107,32 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 - Use FactoryBot factories (`spec/factories/`). Prefer `let_it_be` over `let!` when you create records.
 - Do not add pending examples.
 - A spec other than a request spec has the class under test as the top-level `describe` argument and groups examples by method name (`describe ".december"`, `describe "#localized_title"`).
-- Request specs use the path as the top-level `describe` argument (`describe "/questions"`).
+- Request specs use the path as the top-level `describe` argument (`describe "/questions"`), and one `describe` for each action (`describe "GET /"`). A shared context signs in `user` for each request spec; tag a spec with `:noauth` to run it as a guest.
+  - `let(:request)` is always the request under test. The subject is the response: use `is_expected` and `expect { request }`.
+  - Put the query params in `let(:params)`. A context or an example changes them (`params[:filter] = "active"`, `specify "?filter=active"`).
+  - For a request with a payload, put the form fields in `let(:form_params)`, and wrap them in `let(:params) { {cable: form_params} }`. A context or an example changes `form_params`.
+
+  ```ruby
+  describe "POST /" do
+    let(:form_params) { {name: "My Cable"} }
+    let(:params) { {cable: form_params} }
+
+    let(:request) { post "/cables", params: }
+
+    specify do
+      expect { request }.to change(user.cables, :count).by(1)
+      is_expected.to have_http_status(:created)
+    end
+
+    specify "without name" do
+      form_params[:name] = ""
+
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+  end
+  ```
+
+- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Do not test Avo itself in the browser. Use `sign_in_as(user)` to skip the sign-in steps.
 - Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
 - Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
 - To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`. Do not add custom spec helpers for config.

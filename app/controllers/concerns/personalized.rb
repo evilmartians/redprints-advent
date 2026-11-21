@@ -8,7 +8,7 @@ module Personalized
   private
 
   def current_ui
-    @current_ui ||= User::UISettings.from_locale(preferred_locale)
+    @current_ui ||= current_user ? current_user.ui_settings : User::UISettings.from_locale(preferred_locale)
   end
 
   def preferred_locale
