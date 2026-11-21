@@ -145,7 +145,7 @@ GEM
     bindex (0.8.1)
     bootsnap (1.26.1)
       msgpack (~> 1.5)
-    brakeman (8.1.0)
+    brakeman (8.1.1)
       racc
     builder (3.3.0)
     bundlebun (0.5.1.1.4.4-aarch64-linux-gnu)
@@ -520,9 +520,9 @@ GEM
       ffi (~> 1.12)
       logger
     rubydex (0.4.4)
-    rubydex (0.4.4-x86_64-linux)
     rubydex (0.4.4-aarch64-linux)
     rubydex (0.4.4-arm64-darwin)
+    rubydex (0.4.4-x86_64-linux)
     securerandom (0.4.1)
     simpleidn (0.3.0)
     snaky_hash (2.0.9)
@@ -669,9 +669,9 @@ DEPENDENCIES
   with_model
 
 CONTENT ADDRESSES
-  rubydex (0.4.4-aarch64-linux) 987027c9 sha256=987027c90ff8bd01019c97d9fc10ca3889e026cfb1c145a4fd885b28c1ed59a6
-  rubydex (0.4.4-arm64-darwin) eb12dc89 sha256=eb12dc898630f83377141714a81f95e999d5d882f2e7563804eca6c5d78b9ee9
-  rubydex (0.4.4-x86_64-linux) 2628331c sha256=2628331c928743cb8d29e597aa33c16018dfd4bad861254e4fd7c9d1b048ca6e
+  rubydex (0.4.4-aarch64-linux) 987027c9 abi=4.0 sha256=987027c90ff8bd01019c97d9fc10ca3889e026cfb1c145a4fd885b28c1ed59a6
+  rubydex (0.4.4-arm64-darwin) eb12dc89 abi=4.0 sha256=eb12dc898630f83377141714a81f95e999d5d882f2e7563804eca6c5d78b9ee9
+  rubydex (0.4.4-x86_64-linux) 2628331c abi=4.0 sha256=2628331c928743cb8d29e597aa33c16018dfd4bad861254e4fd7c9d1b048ca6e
 
 CHECKSUMS
   action_text-trix (2.1.19) sha256=7012f59421009cf284aa651294896414d653a61a2417c9b8714c8476d2f74009
@@ -700,14 +700,14 @@ CHECKSUMS
   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
   bootsnap (1.26.1) sha256=5b5bd90f8f13ea338627c1d56ffbe2ea25e743ac48c2afec1a9bea3a06a264e2
-  brakeman (8.1.0) sha256=cfa9e5214e4925842f4bc849a64f8a7e6c5d0425fe98eac8d7b7bc60fdc17e07
+  brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
   bundlebun (0.5.1.1.4.4-aarch64-linux-gnu) sha256=1df458fd49d34ed6a33680616e143af2ecfc73149e511d8b4c6267538149877e
   bundlebun (0.5.1.1.4.4-aarch64-linux-musl) sha256=28e22d31e42b3f14ca04ab794c644ceedce1cbc3e44be3b54bfce3d4a49ae2a9
   bundlebun (0.5.1.1.4.4-arm64-darwin) sha256=e381796e17a06ec7ec66521eaf9f925b60099f0f551f7bba6fd9b2a66a5a663b
   bundlebun (0.5.1.1.4.4-x86_64-linux-gnu) sha256=1bcd25794e4ed9f0a85dbe86460be1edae452dae62765090caa706b05165c52e
   bundlebun (0.5.1.1.4.4-x86_64-linux-musl) sha256=9ae5cb4a76b753255d5ace5f4ace073577b82f5936467ce238893deceb26605b
-  bundler (4.1.0.beta1) sha256=8a2dac8ca276ff4eff5efc2c6457b0044080fc1e431534ad7c5cc6187232b800
+  bundler (4.1.0) sha256=d7b7a797b988e544a0677a9c6ed78146f2f63d05ae1af8bc7d9426cf88b46377
   bundler-audit (0.9.3) sha256=81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9
   bundler-hyperdrive (0.2.0) sha256=f227866ea96f7c086f2e432fe63f8b31ce798123cc495c09908794ad9d0cc290
   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
@@ -912,5 +912,8 @@ CHECKSUMS
   yaml (0.4.0) sha256=240e69d1e6ce3584d6085978719a0faa6218ae426e034d8f9b02fb54d3471942
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
 
+RUBY ABIS
+  4.0
+
 BUNDLED WITH
-  4.1.0.beta1
+  4.1.0
