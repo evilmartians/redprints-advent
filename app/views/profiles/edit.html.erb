@@ -38,21 +38,6 @@
       font-weight: 600;
     }
 
-    .form {
-      display: grid;
-      gap: var(--space-4);
-    }
-
-    .field {
-      display: grid;
-      gap: var(--space-1);
-    }
-
-    .error {
-      color: var(--color-error);
-      font-size: var(--text-sm);
-    }
-
     .accounts {
       display: grid;
       gap: var(--space-2);
@@ -87,30 +72,28 @@
   <div class="section">
     <h2 class="section-title"><%= t(".settings") %></h2>
 
-    <%= form_with model: current_user, url: profile_path, method: :patch do |f| %>
-      <div class="form">
+    <%= form_with model: current_user, url: profile_path, method: :patch, class: "form" do |f| %>
+      <div class="field">
+        <%= f.label :name, t(".name") %>
+        <%= f.text_field :name, required: true, autocomplete: "name", "aria-invalid": current_user.errors.include?(:name) %>
+        <% current_user.errors.full_messages_for(:name).each do |message| %>
+          <p class="field-error"><%= message %></p>
+        <% end %>
+      </div>
+
+      <%= f.fields_for :ui_settings, current_ui do |s| %>
         <div class="field">
-          <%= f.label :name, t(".name") %>
-          <%= f.text_field :name, required: true, autocomplete: "name", "aria-invalid": current_user.errors.include?(:name) %>
-          <% current_user.errors.full_messages_for(:name).each do |message| %>
-            <p class="error"><%= message %></p>
-          <% end %>
+          <%= s.label :content_locale, t(".content_locale") %>
+          <%= s.select :content_locale, AppConfig.content_locales.map { [CLDRLite.language_name(it), it] } %>
         </div>
 
-        <%= f.fields_for :ui_settings, current_ui do |s| %>
-          <div class="field">
-            <%= s.label :content_locale, t(".content_locale") %>
-            <%= s.select :content_locale, AppConfig.content_locales.map { [CLDRLite.language_name(it), it] } %>
-          </div>
+        <div class="field">
+          <%= s.label :week_start, t(".week_start") %>
+          <%= s.select :week_start, User::UISettings::WEEK_START_DAYS.map { [t("date.day_names")[it], it] } %>
+        </div>
+      <% end %>
 
-          <div class="field">
-            <%= s.label :week_start, t(".week_start") %>
-            <%= s.select :week_start, User::UISettings::WEEK_START_DAYS.map { [t("date.day_names")[it], it] } %>
-          </div>
-        <% end %>
-
-        <%= f.submit t(".save"), class: "button" %>
-      </div>
+      <%= f.submit t(".save"), class: "button" %>
     <% end %>
   </div>
 

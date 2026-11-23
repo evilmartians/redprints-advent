@@ -59,6 +59,11 @@ linter:
     style-require-scoped:
       exclude:
         - app/views/layouts/mailer.html.erb
+        - lookbook/app/views/layouts/lookbook/mailer_preview.html.erb
+
+    style-no-literal-values:
+      exclude:
+        - lookbook/app/views/layouts/lookbook/mailer_preview.html.erb
 
   # # Exit with error code when diagnostics of this severity or higher are present
   # # Valid values: error (default), warning, info, hint

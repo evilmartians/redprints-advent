@@ -1,0 +1,48 @@
+# @hidden
+class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
+  self.abstract_class = true
+
+  layout "lookbook/preview_layout"
+
+  private
+
+  def build_user(name: "Alice", email: "alice@example.com", avatar: nil)
+    User.new(name:, email:).tap do |user|
+      user.avatar.attach(fixture_blob(avatar)) if avatar
+    end
+  end
+
+  def build_question(day: 1, title: "Show us your workplace", cover: nil, repliers: [])
+    question = Question.new(
+      id: day,
+      title:,
+      body: "Take a photo of the place where you work.",
+      publish_date: Date.new(AppConfig.advent_year, 12, day),
+      replies_count: repliers.size,
+      latest_replies: repliers.first(3).map { Reply.new(user: it) }
+    )
+    question.cover.attach(fixture_blob(cover)) if cover
+    question.define_singleton_method(:persisted?) { true }
+    question
+  end
+
+  def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.")
+    Reply.new(user:, body:, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5))
+  end
+
+  def build_repliers
+    [
+      build_user(name: "Alice", avatar: "alien.jpeg"),
+      build_user(name: "Bob", avatar: "cat.jpeg"),
+      build_user(name: "Carol"),
+      build_user(name: "Dave")
+    ]
+  end
+
+  def fixture_blob(filename)
+    key = "lookbook/#{filename}"
+
+    ActiveStorage::Blob.find_by(key:) ||
+      ActiveStorage::Blob.create_and_upload!(io: Rails.root.join("spec/fixtures/images", filename).open, filename:, key:)
+  end
+end

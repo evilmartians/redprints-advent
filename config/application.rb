@@ -54,5 +54,17 @@ module RedprintsAdvent
       g.test_framework :rspec, view_specs: false, routing_specs: false
       g.fixture_replacement :factory_bot, dir: "spec/factories"
     end
+
+    config.lookbook_enabled = Rails.env.development? || ENV["LOOKBOOK_ENABLED"] == "true"
+    if config.lookbook_enabled
+      require "lookbook"
+
+      config.autoload_paths << Rails.root.join("lookbook/previews")
+      config.paths["app/views"] << Rails.root.join("lookbook/app/views")
+      config.paths["app/controllers"] << Rails.root.join("lookbook/app/controllers")
+      config.view_component.previews.paths << Rails.root.join("lookbook/previews")
+      config.lookbook.preview_controller = "LookbookController"
+      config.lookbook.preview_display_options = {theme: %w[light dark]}
+    end
   end
 end

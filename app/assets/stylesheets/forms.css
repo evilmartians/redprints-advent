@@ -8,7 +8,8 @@
   }
 
   input:is([type="text"], [type="email"]),
-  select {
+  select,
+  textarea {
     width: 100%;
     min-height: var(--control-md);
     padding-inline: var(--space-3);
@@ -26,6 +27,55 @@
     &[aria-invalid="true"] {
       border-color: var(--color-error);
     }
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    min-height: calc(var(--control-md) * 3);
+    padding-block: var(--space-2);
+    line-height: var(--text-base-leading);
+    resize: vertical;
+  }
+
+  input:is([type="checkbox"], [type="radio"]) {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    accent-color: var(--color-brand);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .field-error {
+    color: var(--color-error);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-leading);
+  }
+
+  .checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--text-base);
+    font-weight: 400;
   }
 
   select {
@@ -65,6 +115,15 @@
     }
   }
 
+  .button:is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--opacity-disabled);
+    pointer-events: none;
+  }
+
+  .button > .icon {
+    font-size: var(--icon-sm);
+  }
+
   .button-block {
     width: 100%;
   }
@@ -76,6 +135,25 @@
 
     &:hover {
       background-color: var(--color-surface-muted);
+    }
+  }
+
+  .button-github {
+    background-color: var(--color-github);
+    color: var(--color-github-text);
+
+    &:hover {
+      background-color: var(--color-github-hover);
+    }
+  }
+
+  .button-google {
+    border-color: var(--color-google-border);
+    background-color: var(--color-google);
+    color: var(--color-google-text);
+
+    &:hover {
+      background-color: var(--color-google-hover);
     }
   }
 }

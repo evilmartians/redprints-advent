@@ -29,6 +29,11 @@ gem "avo", "~> 4.4"
 # Icons (Tabler, Heroicons) with the `svg` helper; Avo uses it too [https://github.com/avo-hq/avo-icons]
 gem "avo-icons"
 
+# UI previews at /dev/lookbook [https://lookbook.build]
+gem "lookbook", ">= 2.2.0", require: false
+# Preview helpers for Lookbook (render partials with templates) [https://github.com/palkan/view_component-contrib]
+gem "view_component-contrib"
+
 # Authentication via OAuth providers [https://github.com/omniauth/omniauth]
 gem "omniauth"
 gem "omniauth-github"

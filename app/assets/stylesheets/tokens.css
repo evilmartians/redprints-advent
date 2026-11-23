@@ -56,11 +56,21 @@
     --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
     --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
     --color-error: oklch(65% 0.18 30);
+    --color-error-surface: oklch(from var(--color-error) l c h / 0.1);
     --color-gradient-one: light-dark(oklch(95% 0.05 240), oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-gradient-two: light-dark(oklch(95% 0.05 300), oklch(52% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-gradient-three: light-dark(oklch(90% 0.08 85), oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-ring: oklch(from var(--color-primary) l c h / 0.2);
     --color-ring-error: oklch(from var(--color-error) l c h / 0.2);
+
+    /* Third-party brand colors (sign-in buttons), from the brand guidelines */
+    --color-github: light-dark(oklch(27.9% 0.013 253), oklch(33.8% 0.015 252));
+    --color-github-hover: light-dark(oklch(33.8% 0.015 252), oklch(27.9% 0.013 253));
+    --color-github-text: var(--color-white);
+    --color-google: light-dark(var(--color-white), oklch(18.7% 0.002 286));
+    --color-google-hover: light-dark(oklch(96.1% 0 0), oklch(23.9% 0 0));
+    --color-google-text: light-dark(oklch(23.9% 0 0), oklch(91.6% 0 0));
+    --color-google-border: light-dark(oklch(56.6% 0.005 157), oklch(65.4% 0.005 157));
 
     /* Fonts */
     --font-sans: var(--theme-font-sans);
@@ -131,6 +141,9 @@
 
     /* Motion */
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+
+    /* States */
+    --opacity-disabled: 0.5;
   }
 
   /* Show an element in one mode only: `display: var(--display-in-dark)` */

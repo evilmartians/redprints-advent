@@ -1,0 +1,33 @@
+<style scoped>
+  @layer components {
+    .list {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .token {
+      display: grid;
+      grid-template-columns: var(--media-card) 1fr;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+    }
+
+    .box {
+      width: var(--size);
+      height: var(--size);
+      border: var(--border-thin) dashed var(--color-brand);
+      border-radius: var(--radius-sm);
+    }
+  }
+</style>
+
+<div class="list">
+  <% tokens.each do |token| %>
+    <div class="token">
+      <span><%= token %></span>
+      <div class="box" style="--size: var(<%= token %>)"></div>
+    </div>
+  <% end %>
+</div>

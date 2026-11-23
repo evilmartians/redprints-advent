@@ -25,21 +25,6 @@
     .subtitle {
       color: var(--color-text-secondary);
     }
-
-    .form {
-      display: grid;
-      gap: var(--space-3);
-    }
-
-    .field {
-      display: grid;
-      gap: var(--space-1);
-    }
-
-    .error {
-      color: var(--color-error);
-      font-size: var(--text-sm);
-    }
   }
 </style>
 
@@ -49,17 +34,15 @@
     <p class="subtitle"><%= t(".subtitle", email: @registration_form.email) %></p>
   </div>
 
-  <%= form_with model: @registration_form, url: auth_registrations_path do |f| %>
-    <div class="form">
-      <%= f.hidden_field :token %>
-      <div class="field">
-        <%= f.label :name, t(".name") %>
-        <%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", "aria-invalid": @registration_form.errors.include?(:name) %>
-        <% @registration_form.errors.full_messages_for(:name).each do |message| %>
-          <p class="error"><%= message %></p>
-        <% end %>
-      </div>
-      <%= f.submit t(".submit"), class: "button" %>
+  <%= form_with model: @registration_form, url: auth_registrations_path, class: "form" do |f| %>
+    <%= f.hidden_field :token %>
+    <div class="field">
+      <%= f.label :name, t(".name") %>
+      <%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", "aria-invalid": @registration_form.errors.include?(:name) %>
+      <% @registration_form.errors.full_messages_for(:name).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
     </div>
+    <%= f.submit t(".submit"), class: "button" %>
   <% end %>
 </section>

@@ -17,7 +17,7 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 |---|---|---|
 | `reset` | `reset.css` | A small reset of browser defaults |
 | `theme` | `theme.css`, `tokens.css` | The theme and the design tokens |
-| `base` | `base.css`, `forms.css` | Element styles, icons, the page layout, form controls, and buttons (`.button`) |
+| `base` | `base.css`, `forms.css` | Element styles, icons, the page layout, form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |
 
@@ -57,7 +57,7 @@ Only the markup that the template writes. These do not get the scope attribute:
 - Markup that a helper returns as a ready string, for example the `<svg>` from `svg`.
 - The output of `raw`, `html_safe`, and `yield`.
 
-Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute. Form helpers (`form_with`, `button_to`) do not: style an element inside the form, or use the global classes from `forms.css`.
+Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute. Form helpers (`form_with`, `button_to`) do not: use the global classes from `forms.css` (`form_with ..., class: "form"`), or style an element inside the form.
 
 Herb adds the attribute only to the last part of a selector (the element that you style). An ancestor in a selector can be outside the template.
 
@@ -75,7 +75,9 @@ Herb adds the attribute only to the last part of a selector (the element that yo
 
 Do not couple two templates with a custom property that one sets and the other reads.
 
-**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it.
+**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
+
+**Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
 
 **Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
 

@@ -22,6 +22,7 @@ Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`.
 - App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `carol@example.com`, an admin).
 - Avo admin: `/admin` (admins only)
 - Email inbox (letter_opener_web): `/dev/letters`
+- Lookbook (UI previews): `/dev/lookbook`
 
 ## Architecture principles
 
@@ -89,6 +90,8 @@ Read [STYLE.md](STYLE.md) before you change a template or a stylesheet. Short ve
 - Every partial declares strict locals, also `<%# locals: () -%>` when it takes none.
 - No `capture`: extract reusable markup into a partial (`shared/`). Do not make a helper for logic that only one template uses.
 - Icons: the `svg` helper of `avo-icons` (Tabler set).
+
+**Previews.** Lookbook previews live in `lookbook/previews/`, in the folder of the partial (`users/avatar_preview.rb` for `users/_avatar`). A preview class (`ApplicationViewComponentPreview`) has one method for each state, grouped with `# @!group`; each method calls `render_with(...)`, and the `<name>_preview/default.html.erb` template renders the partial with these locals. Build the records in memory with the helpers of `ApplicationViewComponentPreview` (`build_user`, `build_question`, `build_reply`); do not read the development database. Email previews inherit `ApplicationMailerPreview` (`render_email`). The core styles (buttons, form controls, design tokens) have previews in `lookbook/previews/core/`, with one template for each scenario (`core/buttons_preview/variants.html.erb`); the tokens previews read the token names from `tokens.css`. When you add a global class or a token group, update these previews. When you add a partial or a new state of it, add or update its preview. The "theme" display option in Lookbook switches light and dark.
 
 Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the UI/CSS model (a new token group, a new pattern), update STYLE.md.
 
