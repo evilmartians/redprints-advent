@@ -55,6 +55,30 @@ module RedprintsAdvent
       g.fixture_replacement :factory_bot, dir: "spec/factories"
     end
 
+    # General application configuration
+    config.app = AppConfig
+    # Mailers configuration
+    config.mailer = MailerConfig
+    # SMTP-specific configuration
+    config.smtp = SMTPConfig
+
+    if config.app.host
+      config.action_controller.default_url_options = config.action_mailer.default_url_options = {
+        host: config.app.host,
+        port: config.app.port,
+        protocol: config.app.ssl? ? "https" : "http"
+      }
+
+      config.action_controller.asset_host = config.app.asset_host
+      config.action_mailer.asset_host = config.app.asset_host
+    end
+
+    config.action_mailer.default_options = config.mailer.to_default_options
+    if config.smtp.configured?
+      config.action_mailer.delivery_method = :smtp
+      config.action_mailer.smtp_settings = config.smtp.to_settings
+    end
+
     config.lookbook_enabled = Rails.env.development? || ENV["LOOKBOOK_ENABLED"] == "true"
     if config.lookbook_enabled
       require "lookbook"

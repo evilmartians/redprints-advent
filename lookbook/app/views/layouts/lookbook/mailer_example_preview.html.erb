@@ -12,5 +12,5 @@
 </header>
 
 <div>
-  <%== (email.html_part || email).body.decoded %>
+  <%== Premailer::Rails::CustomizedPremailer.new((email.html_part || email).body.decoded).to_inline_css %>
 </div>

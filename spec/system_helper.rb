@@ -13,6 +13,7 @@ Capybara.server = :puma, {Silent: true, Threads: "5:5"}
 # Make sure host and port are set correctly in the app
 Rails.application.default_url_options[:host] = ActionMailer::Base.default_url_options[:host] = Capybara.server_host
 Rails.application.default_url_options[:port] = ActionMailer::Base.default_url_options[:port] = Capybara.server_port
+ActionController::Base.asset_host = ActionMailer::Base.asset_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
 
 RSpec.configure do |config|
   config.include AuthTestHelper::System, type: :system

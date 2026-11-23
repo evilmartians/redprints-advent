@@ -1,6 +1,6 @@
 # Style guide: UI and CSS
 
-This document describes how the app is styled. Read it before you change a template or a stylesheet. For the tokens and their values, read the CSS files.
+This document describes how the app is styled. Read it before you change a template or a stylesheet. Emails have their own stylesheet and rules: `app/views/mailers/email.css.spec.md`. For the tokens and their values, read the CSS files.
 
 ## Overview
 

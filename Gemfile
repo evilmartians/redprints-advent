@@ -34,6 +34,9 @@ gem "lookbook", ">= 2.2.0", require: false
 # Preview helpers for Lookbook (render partials with templates) [https://github.com/palkan/view_component-contrib]
 gem "view_component-contrib"
 
+# Inline email styles (app/views/mailers/email.css) at delivery [https://github.com/fphilipe/premailer-rails]
+gem "premailer-rails"
+
 # Authentication via OAuth providers [https://github.com/omniauth/omniauth]
 gem "omniauth"
 gem "omniauth-github"

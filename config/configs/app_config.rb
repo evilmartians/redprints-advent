@@ -2,7 +2,7 @@ class AppConfig < ApplicationConfig
   ADVENT_DAYS = [24, 31].freeze
   OAUTH_REGISTRATIONS = %w[open domains closed].freeze
 
-  attr_config :advent_year,
+  attr_config :host, :port, :asset_host, :advent_year,
     advent_days: 31,
     content_locales: %w[en es de it fr ru ja pt zh],
     oauth_registration: "open",
@@ -10,7 +10,7 @@ class AppConfig < ApplicationConfig
     magic_link_ttl: 60,
     invitation_ttl: 7
 
-  coerce_types advent_year: :integer, advent_days: :integer,
+  coerce_types port: :integer, advent_year: :integer, advent_days: :integer,
     content_locales: {type: :string, array: true},
     oauth_registration_domains: {type: :string, array: true},
     magic_link_ttl: :integer, invitation_ttl: :integer
@@ -22,6 +22,17 @@ class AppConfig < ApplicationConfig
     raise_validation_error "content_locales must not be empty" if content_locales.empty?
     raise_validation_error "oauth_registration must be one of: #{OAUTH_REGISTRATIONS.join(", ")}" unless OAUTH_REGISTRATIONS.include?(oauth_registration)
     raise_validation_error "oauth_registration_domains must not be empty" if oauth_registration == "domains" && oauth_registration_domains.empty?
+  end
+
+  def ssl? = port == 443
+
+  def asset_host
+    super || begin
+      proto = ssl? ? "https://" : "http://"
+      port_addr = ":#{port}" unless port == 443 || port == 80
+
+      "#{proto}#{host}#{port_addr}"
+    end
   end
 
   def advent_year = super || Date.current.year

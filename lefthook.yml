@@ -13,6 +13,10 @@ pre-commit:
       tags: html style
       glob: "*.erb"
       run: "{bun} herb-lint {staged_files}"
+    email_css:
+      tags: html style
+      glob: "{app/views/mailers/email.css,app/assets/stylesheets/theme.css,app/assets/stylesheets/tokens.css,.herb/lib/email_css.mjs}"
+      run: "{bun} herb-lint app/views/layouts/mailer.html.erb"
 
 pre-push:
   commands:

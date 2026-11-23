@@ -1,5 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
   layout "mailer"
 
   append_view_path Rails.root.join("app/views/mailers")
@@ -11,5 +10,10 @@ class ApplicationMailer < ActionMailer::Base
     next unless params
 
     @user = params[:user]
+  end
+
+  def check(email, body)
+    @body = body
+    mail(to: email, subject: t(".subject", app: t("app.name"), env: Rails.env))
   end
 end

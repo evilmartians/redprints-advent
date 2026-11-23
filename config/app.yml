@@ -1,6 +1,11 @@
 # Global app settings (see config/configs/app_config.rb).
 # You can override them with env vars: APP_CONTENT_LOCALES=en,es
 default: &default
+  # The host and port of the app: links in emails and absolute URLs.
+  # Port 443 means HTTPS. Set asset_host to serve the assets from another host (a CDN).
+  host: "localhost"
+  port: 3000
+
   # The year of the advent calendar (default: the current year)
   # advent_year: 2026
 
@@ -44,3 +49,5 @@ test:
 
 production:
   <<: *default
+  host: "advent.example.com"
+  port: 443

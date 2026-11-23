@@ -87,6 +87,11 @@ en:
         connected: "%{provider} account connected"
       destroy:
         disconnected: "%{provider} account disconnected"
+  application_mailer:
+    check:
+      subject: "Test email from %{app} [%{env}]"
+      title: "This is a test email"
+      link: "Open the app"
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"

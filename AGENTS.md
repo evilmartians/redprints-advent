@@ -76,7 +76,9 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 A logged-in user can connect and disconnect OAuth accounts on the profile page, also with another email. The Connect button starts OmniAuth with `intent=connect`; a route constraint on `omniauth.params` sends that callback to `Profiles::OAuthProvidersController#create` (one callback URL for each provider).
 
-**Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
+**Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the host and port of the app (`config/application.rb` makes the default URL options and the asset host from them; port 443 means HTTPS), the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
+
+**Emails.** Mailer templates are in `app/views/mailers/` (`ApplicationMailer` adds this path). A template sets `content_for :title` and `:content`; the mailer layout adds the frame. The styles are `app/views/mailers/email.css`: plain CSS with values from the design tokens, which the layout puts into a `<style>` block and Premailer inlines at delivery. Read `app/views/mailers/email.css.spec.md` before you change `email.css` or a mailer template; the Herb rules `email-css-stylesheet` and `email-css-classes` check them. `config/application.rb` sets the mailer defaults from `MailerConfig` (`from`, `reply_to`) and switches the delivery to SMTP when `SMTPConfig` (credentials `smtp.*`) has an address; `development.rb` and `test.rb` override the delivery method. To test the delivery: `bin/rails "checks:send_email[you@example.com]"`.
 
 **Admin.** Avo resources are in `app/avo/`. Avo is mounted at `/admin`.
 

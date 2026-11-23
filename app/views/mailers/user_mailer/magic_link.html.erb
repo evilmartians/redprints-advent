@@ -1,7 +1,11 @@
-<h1><%= t(".title") %></h1>
+<% content_for :title, t(".title") %>
 
-<p><%= t(".greeting", name: user.name) %></p>
+<% content_for :content do %>
+  <p><%= t(".greeting", name: user.name) %></p>
 
-<p><%= t(".body", minutes: AppConfig.magic_link_ttl) %></p>
+  <p><%= t(".body", minutes: AppConfig.magic_link_ttl) %></p>
 
-<p><%= link_to t(".link"), auth_magic_link_url(id: @token) %></p>
+  <p class="text-center">
+    <%= link_to t(".link"), auth_magic_link_url(id: @token), class: "button" %>
+  </p>
+<% end %>
