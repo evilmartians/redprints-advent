@@ -45,7 +45,7 @@ RSpec.configure do |config|
     next if metadata.key?(:type)
 
     match = metadata[:location].match(%r{/spec/([^/]+)/})
-    metadata[:type] = match[1].singularize.to_sym
+    metadata[:type] = match[1].singularize.to_sym if match
   end
 
   unless ENV["FULLTRACE"]

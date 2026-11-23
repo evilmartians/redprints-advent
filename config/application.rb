@@ -79,7 +79,7 @@ module RedprintsAdvent
       config.action_mailer.smtp_settings = config.smtp.to_settings
     end
 
-    config.lookbook_enabled = Rails.env.development? || ENV["LOOKBOOK_ENABLED"] == "true"
+    config.lookbook_enabled = Rails.env.local? || ENV["LOOKBOOK_ENABLED"] == "true"
     if config.lookbook_enabled
       require "lookbook"
 
