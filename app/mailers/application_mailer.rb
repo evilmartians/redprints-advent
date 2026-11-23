@@ -14,6 +14,6 @@ class ApplicationMailer < ActionMailer::Base
 
   def check(email, body)
     @body = body
-    mail(to: email, subject: t(".subject", app: t("app.name"), env: Rails.env))
+    mail(to: email, subject: t(".subject", app: AppConfig.app_name, env: Rails.env))
   end
 end

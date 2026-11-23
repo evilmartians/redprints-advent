@@ -1,0 +1,19 @@
+require "rails_helper"
+
+describe Question::PublishJob do
+  around { |ex| AppConfig.with(time_zone: "Europe/Berlin") { Time.use_zone("Europe/Berlin", &ex) } }
+
+  let(:year) { AppConfig.advent_year }
+
+  it "marks today's question as active" do
+    create(:question, publish_date: "#{year}-12-03", active: true)
+    today_question = create(:question, publish_date: "#{year}-12-04", active: false)
+    create(:question, publish_date: "#{year}-12-05", active: false)
+
+    travel_to Time.utc(year, 12, 3, 23, 5, 0) do
+      expect { described_class.perform_now }.to change(Question.active, :count).by(1)
+
+      expect(today_question.reload).to be_active
+    end
+  end
+end

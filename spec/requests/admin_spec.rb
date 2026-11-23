@@ -23,3 +23,21 @@ describe "/admin" do
     end
   end
 end
+
+describe "/dev/jobs" do
+  describe "GET /" do
+    let(:request) { get "/dev/jobs" }
+
+    it "is not found for regular users" do
+      is_expected.to have_http_status(:not_found)
+    end
+
+    context "when admin" do
+      let(:user) { create(:user, admin: true) }
+
+      it "is available" do
+        is_expected.to have_http_status(:ok).or have_http_status(:redirect)
+      end
+    end
+  end
+end

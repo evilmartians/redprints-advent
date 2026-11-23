@@ -17,7 +17,7 @@ Avo.configure do |config|
 
   ## == Customization ==
   config.click_row_to_view_record = true
-  config.app_name = -> { I18n.t("app.name") }
+  config.app_name = -> { AppConfig.app_name }
 
   ## == Appearance ==
   # The accent is the festive color of the app theme.

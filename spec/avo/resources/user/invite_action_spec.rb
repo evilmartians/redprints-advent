@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe Avo::Actions::InviteUser do
+describe Avo::Resources::User::InviteAction do
   subject(:action) { described_class.new }
 
   describe "#handle" do

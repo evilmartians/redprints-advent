@@ -18,6 +18,7 @@ class Question < ApplicationRecord
   validate :publish_date_must_be_in_december
 
   scope :december, -> { where(publish_date: AppConfig.advent_dates) }
+  scope :active, -> { where(active: true) }
 
   private
 

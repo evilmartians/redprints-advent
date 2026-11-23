@@ -18,13 +18,15 @@ bob = User.create!(name: "Bob Cat", email: "bob@example.com")
 bob.avatar.attach(io: fixture_file("cat.jpeg"), filename: "cat.jpeg")
 carol = User.create!(name: "Carol Martian", email: "carol@example.com", admin: true)
 
-# Questions (with Spanish translations, see AppConfig.content_locales)
+# Questions (with Spanish translations, see AppConfig.content_locales).
+# They are active (published) at once, so that the calendar shows them before their days.
 def translation(locale, **fields) = Translation.new(locale:, fields:)
 
 day_1_question = Question.create!(
   title: "First pic of the year",
   body: "<p>Share your <strong>first photo</strong> of #{year}, and a few words about it.</p>",
   publish_date: Date.new(year, 12, 1),
+  active: true,
   translations: [
     translation("es", title: "La primera foto del año", body: "<p>Comparte tu <strong>primera foto</strong> de #{year} y unas palabras sobre ella.</p>")
   ]
@@ -35,6 +37,7 @@ day_2_question = Question.create!(
   title: "Museumiality",
   body: "<p>What interesting museum or exhibition did you visit this year? Tell us:</p><ul><li>what it is and where,</li><li>why everyone should see it.</li></ul>",
   publish_date: Date.new(year, 12, 9),
+  active: true,
   translations: [
     translation("es", title: "Museos", body: "<p>¿Qué museo o exposición interesante visitaste este año? Cuéntanos:</p><ul><li>qué es y dónde está,</li><li>por qué todos deberían verlo.</li></ul>")
   ]
@@ -44,7 +47,8 @@ day_2_question.cover.attach(io: fixture_file("2.jpeg"), filename: "2.jpeg")
 day_3_question = Question.create!(
   title: "Code theme",
   body: "<p>Which color theme did you use in your editor most of the time this year? Need ideas? Look at <a href=\"https://vscodethemes.com\">vscodethemes.com</a>.</p>",
-  publish_date: Date.new(year, 12, 15)
+  publish_date: Date.new(year, 12, 15),
+  active: true
 )
 day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")
 

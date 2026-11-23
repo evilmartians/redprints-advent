@@ -39,6 +39,8 @@ Rails.application.configure do
 
   config.action_mailer.delivery_method = :letter_opener_web
 
+  config.active_job.queue_adapter = :solid_queue
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 

@@ -40,7 +40,6 @@ module RedprintsAdvent
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    config.time_zone = "UTC"
     # config.eager_load_paths << Rails.root.join("extras")
 
     # UI locales come from the files in config/locales (English by default).
@@ -57,6 +56,7 @@ module RedprintsAdvent
 
     # General application configuration
     config.app = AppConfig
+    config.time_zone = config.app.time_zone
     # Mailers configuration
     config.mailer = MailerConfig
     # SMTP-specific configuration
@@ -78,6 +78,10 @@ module RedprintsAdvent
       config.action_mailer.delivery_method = :smtp
       config.action_mailer.smtp_settings = config.smtp.to_settings
     end
+
+    config.solid_queue.connects_to = {database: {writing: :queue}}
+    config.mission_control.jobs.base_controller_class = "AdminController"
+    config.mission_control.jobs.http_basic_auth_enabled = false
 
     config.lookbook_enabled = Rails.env.local? || ENV["LOOKBOOK_ENABLED"] == "true"
     if config.lookbook_enabled

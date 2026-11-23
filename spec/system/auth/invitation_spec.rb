@@ -2,7 +2,7 @@ require "system_helper"
 
 describe "Invitations" do
   specify "join via an invitation, connect an account, and sign in with it" do
-    Avo::Actions::InviteUser.new.handle(query: [], fields: {email: "invited@example.com"})
+    Avo::Resources::User::InviteAction.new.handle(query: [], fields: {email: "invited@example.com"})
 
     perform_enqueued_jobs
 
@@ -57,7 +57,7 @@ describe "Invitations" do
   end
 
   specify "open an invitation for an existing account" do
-    Avo::Actions::InviteUser.new.handle(query: [], fields: {email: "invited@example.com"})
+    Avo::Resources::User::InviteAction.new.handle(query: [], fields: {email: "invited@example.com"})
 
     perform_enqueued_jobs
 

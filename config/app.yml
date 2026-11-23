@@ -1,6 +1,13 @@
 # Global app settings (see config/configs/app_config.rb).
 # You can override them with env vars: APP_CONTENT_LOCALES=en,es
 default: &default
+  # The name of the app (the header, the page titles, emails, the admin panel)
+  app_name: "My Advent"
+
+  # The time zone of the advent: a question opens at midnight in this zone,
+  # and the app shows times in it. Use a tz database name (Europe/Berlin) or "UTC".
+  time_zone: "UTC"
+
   # The host and port of the app: links in emails and absolute URLs.
   # Port 443 means HTTPS. Set asset_host to serve the assets from another host (a CDN).
   host: "localhost"

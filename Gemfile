@@ -63,6 +63,8 @@ gem "store_model"
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_queue"
+# Jobs dashboard at /dev/jobs (admins only) [https://github.com/rails/mission_control-jobs]
+gem "mission_control-jobs"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false

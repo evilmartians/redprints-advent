@@ -9,16 +9,28 @@ default: &default
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 
-development:
+solid_queue: &solid_queue
   <<: *default
-  database: db/development/data.sqlite3
+  migrations_paths: db/queue_migrate
+
+development:
+  primary:
+    <<: *default
+    database: db/development/data.sqlite3
+  queue:
+    <<: *solid_queue
+    database: db/development/queue.sqlite3
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
-  database: db/test/data.sqlite3
+  primary:
+    <<: *default
+    database: db/test/data.sqlite3
+  queue:
+    <<: *solid_queue
+    database: db/test/queue.sqlite3
 
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
@@ -31,9 +43,8 @@ production:
     database: storage/production_cache.sqlite3
     migrations_paths: db/cache_migrate
   queue:
-    <<: *default
+    <<: *solid_queue
     database: storage/production_queue.sqlite3
-    migrations_paths: db/queue_migrate
   cable:
     <<: *default
     database: storage/production_cable.sqlite3

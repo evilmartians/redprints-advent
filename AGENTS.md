@@ -9,7 +9,7 @@ Stack: Rails 8.2, Ruby 4, SQLite, Hotwire (Turbo + Stimulus), import maps + Prop
 Run the commands from the project root. For the Docker setup (dip, and how agents run in the container), see [.dockerdev/README.md](.dockerdev/README.md).
 
 - **Set up**: `bin/setup`
-- **Run the server**: `bin/rails s` (http://localhost:3000)
+- **Run the server**: `bin/rails s` (http://localhost:3000). In development, Solid Queue (jobs and recurring tasks) runs inside Puma in async mode (only if Puma runs in a single mode).
 - **Run tests**: `bundle exec rspec`; one file or example: `bundle exec rspec spec/path/to/file_spec.rb:LINE_NUMBER`
 - **Check previews**: `bin/rails lookbook:spec` (the specs in `lookbook/spec`; a smoke spec renders every Lookbook preview)
 - **Lint Ruby**: `bin/rubocop` (`-A` for autofix)
@@ -23,6 +23,7 @@ Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`.
 - App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `carol@example.com`, an admin).
 - Avo admin: `/admin` (admins only)
 - Email inbox (letter_opener_web): `/dev/letters`
+- Jobs (Mission Control, admins only): `/dev/jobs`
 - Lookbook (UI previews): `/dev/lookbook`
 
 ## Architecture principles
@@ -60,7 +61,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 ## High-level architecture
 
-**Questions and replies.** A `Question` has a title, a rich text body (Action Text, Lexxy; no attachments), a cover, and a publish date in December of the advent year (`AppConfig.advent_year`, `advent_days`). A `Reply` belongs to a question and a user. `Question.december` returns the questions of the advent year.
+**Questions and replies.** A `Question` has a title, a rich text body (Action Text, Lexxy; no attachments), a cover, and a publish date in December of the advent year (`AppConfig.advent_year`, `advent_days`). A question is visible when it is `active`: `Question::PublishJob` (a recurring task in `config/recurring.yml`) activates the questions of the day at midnight in `AppConfig.time_zone`; admins can open inactive questions and publish one at once (the Avo action "Publish now"). A `Reply` belongs to a question and a user. `Question.december` returns the questions of the advent year.
 
 **Localization.** There are two kinds of locales:
 
@@ -77,11 +78,11 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 A logged-in user can connect and disconnect OAuth accounts on the profile page, also with another email. The Connect button starts OmniAuth with `intent=connect`; a route constraint on `omniauth.params` sends that callback to `Profiles::OAuthProvidersController#create` (one callback URL for each provider).
 
-**Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the host and port of the app (`config/application.rb` makes the default URL options and the asset host from them; port 443 means HTTPS), the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
+**Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the app name (`AppConfig.app_name`, not I18n), the time zone (`config.time_zone` comes from it), the host and port of the app (`config/application.rb` makes the default URL options and the asset host from them; port 443 means HTTPS), the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
 
 **Emails.** Mailer templates are in `app/views/mailers/` (`ApplicationMailer` adds this path). A template sets `content_for :title` and `:content`; the mailer layout adds the frame. The styles are `app/views/mailers/email.css`: plain CSS with values from the design tokens, which the layout puts into a `<style>` block and Premailer inlines at delivery. Read `app/views/mailers/email.css.spec.md` before you change `email.css` or a mailer template; the Herb rules `email-css-stylesheet` and `email-css-classes` check them. `config/application.rb` sets the mailer defaults from `MailerConfig` (`from`, `reply_to`) and switches the delivery to SMTP when `SMTPConfig` (credentials `smtp.*`) has an address; `development.rb` and `test.rb` override the delivery method. To test the delivery: `bin/rails "checks:send_email[you@example.com]"`.
 
-**Admin.** Avo resources, actions, and custom fields are in `app/avo/`; the components of custom fields are in `app/components/avo/fields/`. Avo is mounted at `/admin`. Rich text fields use `as: :lexxy` (`avo-lexxy_field`). The `as: :translations` field edits the translations of a `Localizable` record: a block for each content locale with the translatable attributes (a Lexxy editor for rich text); the index shows the locales as badges. A link to the app page is a computed field ("View in the app"), not an action. Admins can impersonate users (`pretender`, the Avo action "Impersonate"): `current_user` is the impersonated user, `true_user` is the admin; a banner shows a "Stop" link. Avo itself always uses the real user.
+**Admin.** Avo resources and custom fields are in `app/avo/`; actions are nested classes in their resources (`Avo::Resources::User::InviteAction`), as in the reference apps, and trivial actions get no specs; the components of custom fields are in `app/components/avo/fields/`. Avo is mounted at `/admin`. Rich text fields use `as: :lexxy` (`avo-lexxy_field`). The `as: :translations` field edits the translations of a `Localizable` record: a block for each content locale with the translatable attributes (a Lexxy editor for rich text); the index shows the locales as badges. A link to the app page is a computed field ("View in the app"), not an action. Admins can impersonate users (`pretender`, the Avo action "Impersonate"): `current_user` is the impersonated user, `true_user` is the admin; a banner shows a "Stop" link. Avo itself always uses the real user.
 
 ## UI and CSS
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_23_150000) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_24_090000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -57,6 +57,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_23_150000) do
     t.json "translations", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "active", default: false, null: false
     t.index ["publish_date"], name: "index_questions_on_publish_date", unique: true
   end
 

@@ -3,6 +3,8 @@ class AppConfig < ApplicationConfig
   OAUTH_REGISTRATIONS = %w[open domains closed].freeze
 
   attr_config :host, :port, :asset_host, :advent_year,
+    app_name: "My Advent",
+    time_zone: "UTC",
     advent_days: 31,
     content_locales: %w[en es de it fr ru ja pt zh],
     oauth_registration: "open",
@@ -20,6 +22,7 @@ class AppConfig < ApplicationConfig
   on_load do
     raise_validation_error "advent_days must be one of: #{ADVENT_DAYS.join(", ")}" unless ADVENT_DAYS.include?(advent_days)
     raise_validation_error "content_locales must not be empty" if content_locales.empty?
+    raise_validation_error "time_zone must be a time zone name (for example, Europe/Berlin)" unless ActiveSupport::TimeZone[time_zone]
     raise_validation_error "oauth_registration must be one of: #{OAUTH_REGISTRATIONS.join(", ")}" unless OAUTH_REGISTRATIONS.include?(oauth_registration)
     raise_validation_error "oauth_registration_domains must not be empty" if oauth_registration == "domains" && oauth_registration_domains.empty?
   end
