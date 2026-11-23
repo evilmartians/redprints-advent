@@ -26,6 +26,9 @@
 
   <body>
     <%= render "layouts/decorations" %>
+    <% if true_user != current_user %>
+      <%= render "layouts/impersonation", user: current_user %>
+    <% end %>
     <%= render "layouts/header" %>
     <%= render "layouts/flash" %>
 

@@ -1,0 +1,16 @@
+/* Rich text (Lexxy): the styles of the gem in the `vendor` layer, with its colors from the design tokens */
+@import url("lexxy.css") layer(vendor);
+
+@layer vendor {
+  :root {
+    --lexxy-color-ink: var(--color-text);
+    --lexxy-color-ink-medium: var(--color-text-secondary);
+    --lexxy-color-ink-light: var(--color-text-muted);
+    --lexxy-color-ink-lighter: var(--color-border);
+    --lexxy-color-ink-lightest: var(--color-surface-muted);
+    --lexxy-color-ink-inverted: var(--color-surface);
+    --lexxy-color-accent-dark: var(--color-brand);
+    --lexxy-color-accent-medium: var(--color-brand-hover);
+    --lexxy-color-link: var(--color-brand);
+  }
+}

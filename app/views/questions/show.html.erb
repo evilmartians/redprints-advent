@@ -58,7 +58,6 @@
       font-size: var(--text-lg);
       line-height: var(--text-lg-leading);
       color: var(--color-text-secondary);
-      white-space: pre-line;
     }
 
     .answers {
@@ -89,7 +88,7 @@
     </div>
   </div>
 
-  <p class="body"><%= @question.localized_body(current_ui.content_locale) %></p>
+  <div class="body"><%= @question.localized_rich_text(:body, current_ui.content_locale) %></div>
 
   <section class="replies">
     <h2 class="answers"><%= t(".answers", count: @question.replies_count) %></h2>

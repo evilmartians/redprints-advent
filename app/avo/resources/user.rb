@@ -12,5 +12,6 @@ class Avo::Resources::User < Avo::BaseResource
 
   def actions
     action Avo::Actions::InviteUser
+    action Avo::Actions::ImpersonateUser
   end
 end

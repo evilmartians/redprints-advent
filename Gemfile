@@ -28,6 +28,14 @@ gem "lightningcss"
 gem "avo", "~> 4.4"
 # Icons (Tabler, Heroicons) with the `svg` helper; Avo uses it too [https://github.com/avo-hq/avo-icons]
 gem "avo-icons"
+# Lexxy editor field for Avo [https://github.com/avo-hq/avo-lexxy_field]
+gem "avo-lexxy_field"
+
+# Rich text editor for Action Text [https://github.com/basecamp/lexxy]
+gem "lexxy"
+
+# Impersonate users (admins) [https://github.com/ankane/pretender]
+gem "pretender"
 
 # UI previews at /dev/lookbook [https://lookbook.build]
 gem "lookbook", ">= 2.2.0", require: false

@@ -47,5 +47,37 @@ describe Localizable do
       expect(record.localized(:body, :es)).to eq("This is test")
       expect(record.localized(:body, :en)).to eq("This is test")
     end
+
+    context "with rich text" do
+      with_model :RichMoco do
+        table do |t|
+          t.string :original_locale
+          t.json :translations, default: []
+          t.timestamps null: false
+        end
+
+        model do
+          include Localizable
+
+          has_rich_text :body
+          translates :body
+        end
+      end
+
+      let(:rich_record) do
+        RichMoco.create!(body: "<p>This is <strong>test</strong></p>", translations: [{locale: "ru", fields: {body: "<p>Это <strong>тест</strong></p>"}}])
+      end
+
+      describe "#localized_rich_text" do
+        it "returns the translation as rich text content" do
+          expect(rich_record.localized_rich_text(:body, :ru)).to be_a(ActionText::Content)
+          expect(rich_record.localized_rich_text(:body, :ru).to_html).to eq("<p>Это <strong>тест</strong></p>")
+        end
+
+        it "returns the original rich text if no translation" do
+          expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body)
+        end
+      end
+    end
   end
 end

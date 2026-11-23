@@ -3,6 +3,8 @@ class Question < ApplicationRecord
 
   translates :title, :body
 
+  has_rich_text :body
+
   has_one_attached :cover do |attachable|
     attachable.variant :thumb, resize_to_limit: [256, 256]
     attachable.variant :large, resize_to_fit: [1024, 600]
@@ -22,7 +24,9 @@ class Question < ApplicationRecord
   def publish_date_must_be_in_december
     return unless publish_date
 
-    if publish_date.month != 12
+    if publish_date.year != AppConfig.advent_year
+      errors.add(:publish_date, :not_in_advent_year, year: AppConfig.advent_year)
+    elsif publish_date.month != 12
       errors.add(:publish_date, :not_in_december)
     elsif publish_date.day > AppConfig.advent_days
       errors.add(:publish_date, :after_advent, days: AppConfig.advent_days)

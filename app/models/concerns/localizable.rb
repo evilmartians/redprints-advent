@@ -2,6 +2,7 @@
 #
 # The record keeps its text in the original locale (`original_locale`) in the usual attributes.
 # Translations into other locales go to the `translations` JSON column (see Translation).
+# A rich text attribute (has_rich_text) keeps its translations as HTML: read it with `localized_rich_text`.
 #
 #   class Question < ApplicationRecord
 #     include Localizable
@@ -45,5 +46,13 @@ module Localizable
     return original if original_locale == locale.to_s
 
     translation_for(locale)&.fields&.dig(name.to_s).presence || original
+  end
+
+  def localized_rich_text(name, locale)
+    original = public_send(name)
+    return original if original_locale == locale.to_s
+
+    translated = translation_for(locale)&.fields&.dig(name.to_s).presence
+    translated ? ActionText::Content.new(translated) : original
   end
 end

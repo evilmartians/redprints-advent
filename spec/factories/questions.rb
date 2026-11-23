@@ -3,8 +3,8 @@ FactoryBot.define do
 
   factory :question do
     title { Faker::Company.catch_phrase }
-    body { Faker::Lorem.paragraph(sentence_count: 2) }
-    publish_date { "#{Date.current.year}-12-#{publish_day}" }
+    body { "<p>#{Faker::Lorem.paragraph(sentence_count: 2)}</p>" }
+    publish_date { "#{AppConfig.advent_year}-12-#{publish_day}" }
 
     transient do
       publish_day { generate(:day) }

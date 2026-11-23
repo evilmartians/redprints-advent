@@ -32,6 +32,8 @@ Rails.application.routes.draw do
 
   draw :dev
 
+  get "/_pretend_" => "admin#impersonate", :as => :impersonate
+
   # Admin panel (see config/initializers/avo.rb)
   mount_avo
 

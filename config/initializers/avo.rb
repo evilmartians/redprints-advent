@@ -2,6 +2,7 @@
 Avo.configure do |config|
   ## == Routing ==
   config.root_path = "/admin"
+  config.home_path = "/admin/resources/questions"
 
   ## == Authentication ==
   config.current_user_method = :current_user

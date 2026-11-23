@@ -8,10 +8,11 @@
  * - tokens.css     — design tokens made from the theme (layer `theme`)
  * - base.css       — element styles and the page layout (layer `base`)
  * - forms.css      — form controls and buttons (layer `base`)
+ * - rich_text.css  — rich text content and editor: the Lexxy styles with colors from the tokens (layer `vendor`)
  * - utilities.css  — small helper classes (layer `utilities`)
  *
  * Components (partials) keep their styles in `<style scoped>` blocks, in the template
  * (see `config/initializers/reactionview.rb`). Put the rules of a block in `@layer components { ... }`:
  * unlayered rules win over all layers, utilities too.
  */
-@layer reset, theme, base, components, utilities;
+@layer reset, theme, base, vendor, components, utilities;

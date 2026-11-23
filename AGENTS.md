@@ -31,7 +31,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 | Layer | Folders |
 |---|---|
-| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/jobs` |
+| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/components` (Avo field components), `app/jobs` |
 | Application | `app/forms`, `app/mailers` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
@@ -60,11 +60,11 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 ## High-level architecture
 
-**Questions and replies.** A `Question` has a publish date in December. A `Reply` belongs to a question and a user. `Question.december` returns the questions of the advent year.
+**Questions and replies.** A `Question` has a title, a rich text body (Action Text, Lexxy; no attachments), a cover, and a publish date in December of the advent year (`AppConfig.advent_year`, `advent_days`). A `Reply` belongs to a question and a user. `Question.december` returns the questions of the advent year.
 
 **Localization.** There are two kinds of locales:
 
-- **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. The first one is the default. The `Localizable` concern (`translates`, `localized_<field>(locale)`) keeps the original text in the model attributes and the translations in a `translations` JSON column (`Translation`). Always pass the locale explicitly.
+- **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. The first one is the default. The `Localizable` concern (`translates`, `localized_<field>(locale)`) keeps the original text in the model attributes and the translations in a `translations` JSON column (`Translation`). A rich text attribute keeps its translations as HTML: read it with `localized_rich_text(:body, locale)`, which returns `ActionText::Content` (or the original rich text). Always pass the locale explicitly.
 - **UI locales**: Rails I18n and the files in `config/locales`.
 
 **User settings.** `User#ui_settings` (`User::UISettings`) keeps the content locale and the first day of the week (`Date#wday`). The `Personalized` concern gives views the `current_ui` helper: the settings of the current user, or, for guests, the settings from the `Accept-Language` header (`http_accept_language`, `CLDRLite.week_start_for`). A new user gets the settings from the request. The attribute defaults of `User::UISettings` fill the missing values (the content locale default is `AppConfig.default_content_locale`).
@@ -81,7 +81,7 @@ A logged-in user can connect and disconnect OAuth accounts on the profile page, 
 
 **Emails.** Mailer templates are in `app/views/mailers/` (`ApplicationMailer` adds this path). A template sets `content_for :title` and `:content`; the mailer layout adds the frame. The styles are `app/views/mailers/email.css`: plain CSS with values from the design tokens, which the layout puts into a `<style>` block and Premailer inlines at delivery. Read `app/views/mailers/email.css.spec.md` before you change `email.css` or a mailer template; the Herb rules `email-css-stylesheet` and `email-css-classes` check them. `config/application.rb` sets the mailer defaults from `MailerConfig` (`from`, `reply_to`) and switches the delivery to SMTP when `SMTPConfig` (credentials `smtp.*`) has an address; `development.rb` and `test.rb` override the delivery method. To test the delivery: `bin/rails "checks:send_email[you@example.com]"`.
 
-**Admin.** Avo resources are in `app/avo/`. Avo is mounted at `/admin`.
+**Admin.** Avo resources, actions, and custom fields are in `app/avo/`; the components of custom fields are in `app/components/avo/fields/`. Avo is mounted at `/admin`. Rich text fields use `as: :lexxy` (`avo-lexxy_field`). The `as: :translations` field edits the translations of a `Localizable` record: a block for each content locale with the translatable attributes (a Lexxy editor for rich text); the index shows the locales as badges. A link to the app page is a computed field ("View in the app"), not an action. Admins can impersonate users (`pretender`, the Avo action "Impersonate"): `current_user` is the impersonated user, `true_user` is the admin; a banner shows a "Stop" link. Avo itself always uses the real user.
 
 ## UI and CSS
 
@@ -98,7 +98,7 @@ Read [STYLE.md](STYLE.md) before you change a template or a stylesheet. Short ve
 
 Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the UI/CSS model (a new token group, a new pattern), update STYLE.md.
 
-**Customizable components.** A customizable or optional component (`theme.css`, `shared/_logo`, `layouts/_decorations`) keeps everything about it in one place (markup, styles, logic), so that a custom version of the app can replace it easily. Do not couple it to other templates.
+**Customizable components.** A customizable or optional component (`theme.css`, `shared/_logo`, `layouts/_decorations`; the icon files `public/icon.svg` and `public/icon.png`, made from the logo mark) keeps everything about it in one place (markup, styles, logic), so that a custom version of the app can replace it easily. Do not couple it to other templates.
 
 ## Code style
 

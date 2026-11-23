@@ -10,7 +10,7 @@ describe Question do
       q2 = create(:question, publish_date: "#{year}-12-12")
       q3 = create(:question, publish_date: "#{year}-12-31")
       _q4 = build(:question, publish_date: "#{year.to_i + 1}-01-01").tap { it.save!(validate: false) }
-      _qn = create(:question, publish_date: "#{year.to_i + 1}-12-23")
+      _qn = build(:question, publish_date: "#{year.to_i + 1}-12-23").tap { it.save!(validate: false) }
 
       expect(Question.december).to match_array([q1, q2, q3])
     end
@@ -38,8 +38,14 @@ describe Question do
       expect { unsaved_question.save!(validate: false) }.to raise_error(ActiveRecord::RecordNotUnique)
     end
 
+    specify "requires the advent year" do
+      question = build_stubbed(:question, publish_date: "#{AppConfig.advent_year - 1}-12-20")
+      expect(question).not_to be_valid
+      expect(question.errors[:publish_date]).to include("must be published in #{AppConfig.advent_year}")
+    end
+
     specify "requires december" do
-      question = build_stubbed(:question, publish_date: "2024-11-20")
+      question = build_stubbed(:question, publish_date: "#{AppConfig.advent_year}-11-20")
       expect(question).not_to be_valid
       expect(question.errors[:publish_date]).to include("must be published in December")
     end
@@ -48,7 +54,7 @@ describe Question do
       around { |ex| AppConfig.with(advent_days: 24, &ex) }
 
       specify "requires an advent day" do
-        question = build_stubbed(:question, publish_date: "2024-12-25")
+        question = build_stubbed(:question, publish_date: "#{AppConfig.advent_year}-12-25")
         expect(question).not_to be_valid
         expect(question.errors[:publish_date]).to include("must be published from December 1 to December 24")
       end

@@ -23,27 +23,27 @@ def translation(locale, **fields) = Translation.new(locale:, fields:)
 
 day_1_question = Question.create!(
   title: "First pic of the year",
-  body: "Share your first photo of #{year} (and a few words about it)",
+  body: "<p>Share your <strong>first photo</strong> of #{year}, and a few words about it.</p>",
   publish_date: Date.new(year, 12, 1),
   translations: [
-    translation("es", title: "La primera foto del año", body: "Comparte tu primera foto de #{year} (y unas palabras sobre ella)")
+    translation("es", title: "La primera foto del año", body: "<p>Comparte tu <strong>primera foto</strong> de #{year} y unas palabras sobre ella.</p>")
   ]
 )
 day_1_question.cover.attach(io: fixture_file("1.jpeg"), filename: "1.jpeg")
 
 day_2_question = Question.create!(
   title: "Museumiality",
-  body: "What interesting museum or exhibition did you visit this year and would recommend to everyone?",
+  body: "<p>What interesting museum or exhibition did you visit this year? Tell us:</p><ul><li>what it is and where,</li><li>why everyone should see it.</li></ul>",
   publish_date: Date.new(year, 12, 9),
   translations: [
-    translation("es", title: "Museos", body: "¿Qué museo o exposición interesante visitaste este año y recomendarías a todos?")
+    translation("es", title: "Museos", body: "<p>¿Qué museo o exposición interesante visitaste este año? Cuéntanos:</p><ul><li>qué es y dónde está,</li><li>por qué todos deberían verlo.</li></ul>")
   ]
 )
 day_2_question.cover.attach(io: fixture_file("2.jpeg"), filename: "2.jpeg")
 
 day_3_question = Question.create!(
   title: "Code theme",
-  body: "Which color theme did you use in your editor most of the time this year?",
+  body: "<p>Which color theme did you use in your editor most of the time this year? Need ideas? Look at <a href=\"https://vscodethemes.com\">vscodethemes.com</a>.</p>",
   publish_date: Date.new(year, 12, 15)
 )
 day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")

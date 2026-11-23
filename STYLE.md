@@ -17,6 +17,7 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 |---|---|---|
 | `reset` | `reset.css` | A small reset of browser defaults |
 | `theme` | `theme.css`, `tokens.css` | The theme and the design tokens |
+| `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
 | `base` | `base.css`, `forms.css` | Element styles, icons, the page layout, form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |

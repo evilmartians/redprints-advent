@@ -22,6 +22,7 @@ en:
         question:
           attributes:
             publish_date:
+              not_in_advent_year: "must be published in %{year}"
               not_in_december: "must be published in December"
               after_advent: "must be published from December 1 to December %{days}"
   app:
@@ -105,6 +106,9 @@ en:
       body: "You are invited to join the advent calendar. Click the link below to create your account. The link is valid for %{days} days."
       link: "Accept the invitation"
   layouts:
+    impersonation:
+      viewing_as: "You are viewing the app as %{name}"
+      stop: "Stop"
     header:
       toggle_theme: "Toggle theme"
       profile: "Profile"

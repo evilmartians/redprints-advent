@@ -139,6 +139,9 @@ GEM
       zeitwerk (>= 2.6.12)
     avo-icons (1.1.0)
       inline_svg
+    avo-lexxy_field (1.0.0)
+      avo (>= 4.0)
+      lexxy (>= 1.0, < 2.0)
     base64 (0.3.0)
     bcrypt_pbkdf (1.1.2)
     bigdecimal (4.1.3)
@@ -300,6 +303,8 @@ GEM
       letter_opener (~> 1.9)
       railties (>= 6.1)
       rexml
+    lexxy (1.0.4)
+      railties (>= 8.0.2)
     lightningcss (1.33.0.3)
     lightningcss (1.33.0.3-aarch64-linux-gnu)
     lightningcss (1.33.0.3-aarch64-linux-musl)
@@ -423,6 +428,8 @@ GEM
       actionmailer (>= 3)
       net-smtp
       premailer (~> 1.7, >= 1.7.9)
+    pretender (1.0.0)
+      actionpack (>= 7.2)
     prettyprint (0.2.1)
     prism (1.9.0)
     prop_initializer (1.0.0)
@@ -655,6 +662,7 @@ DEPENDENCIES
   archspec
   avo (~> 4.4)
   avo-icons
+  avo-lexxy_field
   bootsnap
   brakeman
   bundlebun (~> 0.5)
@@ -674,6 +682,7 @@ DEPENDENCIES
   layered-rails-skills
   lefthook
   letter_opener_web
+  lexxy
   lightningcss
   lookbook (>= 2.2.0)
   omniauth
@@ -681,6 +690,7 @@ DEPENDENCIES
   omniauth-google-oauth2
   omniauth-rails_csrf_protection
   premailer-rails
+  pretender
   propshaft
   puma (>= 5.0)
   rails!
@@ -730,6 +740,7 @@ CHECKSUMS
   auth-sanitizer (0.2.5) sha256=eec0f5ee354931a1431be6f7025bc38d03db1731a2185726cbe6248e49bee177
   avo (4.4.5) sha256=3d5e4097aa4716ca494f3882cf6fbcacb5a8dfcfea1e61cfa46dfd46fad17226
   avo-icons (1.1.0) sha256=9ef06f0e6f27840a8bce6972c4edd78c75b9ea4ec73d91fabb194c887114ec18
+  avo-lexxy_field (1.0.0) sha256=3f15074467a3ead251faf60f484672efd77a21338d531401b051f9674c64773e
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
@@ -811,6 +822,7 @@ CHECKSUMS
   lefthook (2.2.2) sha256=c43405b5fd14cd6de0dad8bfb76895767e8f21bb342460f6434191b32c5be333
   letter_opener (1.10.0) sha256=2ff33f2e3b5c3c26d1959be54b395c086ca6d44826e8bf41a14ff96fdf1bdbb2
   letter_opener_web (3.0.0) sha256=3f391efe0e8b9b24becfab5537dfb17a5cf5eb532038f947daab58cb4b749860
+  lexxy (1.0.4) sha256=66f9453cf574095bab1e2020961e586821bf2861df0dac88e1c49b2f0efc939a
   lightningcss (1.33.0.3) sha256=43f1dc9307bea90828afcff642ce901c38cf073eca0d1086f4e1344a9a08c46c
   lightningcss (1.33.0.3-aarch64-linux-gnu) sha256=ac90f2f94163c62fdf04bb65d7c94c258e6d74e7e449187588836a1e10312d26
   lightningcss (1.33.0.3-aarch64-linux-musl) sha256=1951cd2a4e21d5053d1ab606251d02d7311597e6513418497946a9cdf50e43af
@@ -860,6 +872,7 @@ CHECKSUMS
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   premailer (1.33.0) sha256=1a0c6320fc482e97fd1ce05f0f25d96e1dc766520ea64db9e7637efd0c510daa
   premailer-rails (1.12.0) sha256=c13815d161b9bc7f7d3d81396b0bb0a61a90fa9bd89931548bf4e537c7710400
+  pretender (1.0.0) sha256=7d94f4288d3281db52d2c473f275e9344f344767965044f1f0a3920a6b441628
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   prop_initializer (1.0.0) sha256=2b0b560e944e22338946fcc198c1c069b17f7ab06e5cb754af7a3b56de5969ef
