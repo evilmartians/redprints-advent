@@ -19,4 +19,25 @@ describe Reply do
 
     expect(build(:reply, question: another_question, user:)).to be_valid
   end
+
+  describe "#save" do
+    it "sets the last reply time and marks the question as seen by the author" do
+      reply = build(:reply, question:)
+
+      expect { reply.save! }.to change { question.reload.last_reply_at }
+
+      expect(Question.with_user_info(reply.user).find(question.id).seen).to be(true)
+    end
+  end
+
+  describe "#destroy" do
+    it "resets the last reply time to the latest remaining reply" do
+      first = create(:reply, question:)
+      travel 1.minute
+      last = create(:reply, question:)
+
+      expect { last.destroy! }.to change { question.reload.last_reply_at }.to(first.created_at)
+      expect { first.destroy! }.to change { question.reload.last_reply_at }.to(nil)
+    end
+  end
 end

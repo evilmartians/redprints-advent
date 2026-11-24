@@ -40,12 +40,8 @@ describe "/questions" do
 
     let(:request) { get question_path(question) }
 
-    it "invites to answer when there are no replies" do
-      reply.destroy!
-
-      is_expected.to have_http_status(:ok)
-      expect(response.body).to include("No one has answered yet. Be the first!")
-      expect(response.body).not_to include("Answers (0)")
+    it "creates a visit" do
+      expect { request }.to change(user.question_visits.where(question:), :count).by(1)
     end
 
     it "shows the question with replies" do

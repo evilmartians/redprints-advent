@@ -16,7 +16,7 @@ Run the commands from the project root. For the Docker setup (dip, and how agent
 - **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
 - **Check architecture**: `bundle exec archspec check`
 
-Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs the Lefthook checks when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
+Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
 
 ## Dev URLs
 

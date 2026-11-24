@@ -3,6 +3,10 @@ class Question < ApplicationRecord
 
   has_many :replies, -> { order(created_at: :asc) }, dependent: :destroy
   has_many :latest_replies, -> { order(created_at: :desc).limit(3) }, class_name: "Reply", inverse_of: :question
+  has_many :user_visits, dependent: :delete_all
+
+  attribute :answered, :boolean
+  attribute :seen, :boolean
 
   has_rich_text :body
 
@@ -19,6 +23,11 @@ class Question < ApplicationRecord
 
   scope :december, -> { where(publish_date: AppConfig.advent_dates) }
   scope :active, -> { where(active: true) }
+  scope :with_user_info, WithUserQuery
+
+  def visit!(user)
+    user_visits.upsert({user_id: user.id, updated_at: Time.current}, unique_by: [:question_id, :user_id])
+  end
 
   private
 

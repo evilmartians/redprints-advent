@@ -6,7 +6,7 @@ module Core
 
     def spacing = render_with(tokens: tokens("space").grep(/\d/))
 
-    def sizes = render_with(tokens: tokens("icon") + tokens("control") + tokens("badge") + tokens("avatar"))
+    def sizes = render_with(tokens: tokens("icon") + tokens("control") + tokens("badge") + tokens("indicator") + tokens("avatar"))
 
     def radius = render_with(tokens: tokens("radius"))
 

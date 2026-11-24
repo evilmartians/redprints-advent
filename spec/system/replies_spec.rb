@@ -38,6 +38,10 @@ describe "Replies" do
     expect(page).to have_text "Answers (4)"
     expect(page).to have_no_button "Leave your answer"
     expect(page.evaluate_script("window.scrollY")).to be_positive
+
+    visit root_path
+
+    expect(page).to have_css("a[data-answered='true']", text: "Book of the year")
   end
 
   specify "user can edit and delete an answer" do

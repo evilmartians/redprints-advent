@@ -60,4 +60,18 @@ describe Question do
       end
     end
   end
+
+  describe "#visit!" do
+    let_it_be(:user) { create(:user) }
+    let_it_be(:question) { create(:question) }
+
+    it "creates a visit once and then updates it" do
+      expect { question.visit!(user) }.to change(question.user_visits, :count).by(1)
+
+      travel 1.minute
+
+      expect { question.visit!(user) }.to not_change(question.user_visits, :count)
+        .and change { question.user_visits.find_by(user:).updated_at }
+    end
+  end
 end

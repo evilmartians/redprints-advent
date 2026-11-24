@@ -22,10 +22,17 @@ describe "Publication" do
 
     visit root_path
 
+    expect(page).to have_css(".cell:has(.dot)", text: "Book of the year")
+
     click_on "Book of the year"
 
     expect(page).to have_current_path(question_path(question))
     expect(page).to have_text "No one has answered yet. Be the first!"
     expect(page).to have_button "Leave your answer"
+
+    visit root_path
+
+    expect(page).to have_link "Book of the year"
+    expect(page).to have_no_css(".cell:has(.dot)", text: "Book of the year")
   end
 end

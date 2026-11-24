@@ -1,9 +1,36 @@
-<%# locals: (date:, question:) -%>
+<%# locals: (date:, question:, answered: question.answered, seen: question.seen) -%>
 
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
-<%# herb:disable herb-scoped-style-no-unused-selector 2 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 4 %>
 <style scoped>
   @layer components {
+    .cell {
+      position: relative;
+    }
+
+    /* New replies (or a new question) since the last visit */
+    .dot {
+      position: absolute;
+      top: calc(var(--space-1) * -1);
+      right: calc(var(--space-1) * -1);
+      z-index: 1;
+      width: var(--indicator-dot);
+      height: var(--indicator-dot);
+      border-radius: var(--radius-full);
+      background-color: var(--color-indicator);
+      box-shadow: 0 0 0 var(--space-1) var(--color-ring-indicator);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: 0.5;
+      }
+    }
+
     .card {
       position: relative;
       view-transition-name: var(--cover-transition);
@@ -27,6 +54,10 @@
       object-fit: cover;
     }
 
+    .card[data-answered="true"]:not(:hover) .cover {
+      filter: saturate(0);
+    }
+
     .overlay {
       position: absolute;
       inset: 0;
@@ -48,6 +79,10 @@
       background-color: var(--color-primary);
       font-size: var(--text-sm);
       font-weight: 700;
+    }
+
+    .card[data-answered="true"]:not(:hover) .number {
+      opacity: 0.75;
     }
 
     .title {
@@ -81,24 +116,29 @@
   }
 </style>
 
-<%= link_to question_path(question), class: "card", style: "--cover-transition: question-#{question.id}-cover; --title-transition: question-#{question.id}-title" do %>
-  <% if question.cover.attached? %>
-    <%= image_tag url_for(question.cover.variant(:large)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
+<div class="cell">
+  <% unless seen %>
+    <span class="dot"></span>
   <% end %>
-  <div class="overlay">
-    <span class="number"><%= date.day %></span>
-    <h3 class="title"><%= question.localized_title(current_ui.content_locale) %></h3>
-    <% if question.replies_count.positive? %>
-      <div class="repliers">
-        <div class="avatars">
-          <% question.latest_replies.each do |reply| %>
-            <span class="stacked"><%= render "users/avatar", user: reply.user, size: :sm %></span>
-          <% end %>
-        </div>
-        <span><%= question.replies_count %></span>
-      </div>
-    <% else %>
-      <span></span>
+  <%= link_to question_path(question), class: "card", data: {answered: answered}, style: "--cover-transition: question-#{question.id}-cover; --title-transition: question-#{question.id}-title" do %>
+    <% if question.cover.attached? %>
+      <%= image_tag url_for(question.cover.variant(:large)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
     <% end %>
-  </div>
-<% end %>
+    <div class="overlay">
+      <span class="number"><%= date.day %></span>
+      <h3 class="title"><%= question.localized_title(current_ui.content_locale) %></h3>
+      <% if question.replies_count.positive? %>
+        <div class="repliers">
+          <div class="avatars">
+            <% question.latest_replies.each do |reply| %>
+              <span class="stacked"><%= render "users/avatar", user: reply.user, size: :sm %></span>
+            <% end %>
+          </div>
+          <span><%= question.replies_count %></span>
+        </div>
+      <% else %>
+        <span></span>
+      <% end %>
+    </div>
+  <% end %>
+</div>

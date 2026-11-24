@@ -10,4 +10,13 @@ class Reply < ApplicationRecord
 
   validates :body, presence: true
   validates :user_id, uniqueness: {scope: :question_id}
+
+  after_create do
+    question.touch(:last_reply_at)
+    question.visit!(user)
+  end
+
+  after_destroy unless: :destroyed_by_association do
+    question.update!(last_reply_at: question.replies.maximum(:created_at))
+  end
 end

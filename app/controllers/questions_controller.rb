@@ -4,6 +4,7 @@ class QuestionsController < ApplicationController
     @questions = Question.december
       .active
       .with_attached_cover
+      .with_user_info(current_user)
       .index_by(&:publish_date)
   end
 
@@ -16,5 +17,7 @@ class QuestionsController < ApplicationController
       .includes(:user, :rich_text_body)
 
     @reply = @question.replies.find_by(user: current_user)
+
+    @question.visit!(current_user)
   end
 end
