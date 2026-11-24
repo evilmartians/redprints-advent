@@ -30,6 +30,13 @@ describe "/reactions" do
         is_expected.to have_http_status(:not_found)
       end
     end
+
+    specify "with user-provided context" do
+      params[:reactable] = "String"
+
+      # Still uses "reply": routes defaults are merged after user params
+      expect { request }.to change(reply.reactions, :count)
+    end
   end
 
   describe "DELETE /reactions/:id" do

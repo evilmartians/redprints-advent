@@ -1,9 +1,10 @@
 class ReactionsController < ApplicationController
-  def create
-    reply = Reply.where(question: Question.active).find(params[:reply_id])
-    reply.reactions.create!(reaction_params.merge(user: current_user))
+  before_action :set_reactable, only: :create
 
-    redirect_to question_path(reply.question_id)
+  def create
+    @reactable.reactions.create!(reaction_params.merge(user: current_user))
+
+    redirect_to question_path(@reactable.question)
   end
 
   def destroy
@@ -14,6 +15,14 @@ class ReactionsController < ApplicationController
   end
 
   private
+
+  def set_reactable
+    reactable_model = params[:reactable].classify.constantize
+    scope = reactable_model.all
+    scope = reactable_model.joins(:question).merge(Question.active) unless current_user.admin?
+
+    @reactable = scope.find(params[reactable_model.model_name.singular_route_key + "_id"])
+  end
 
   def reaction_params
     params.expect(reaction: [:kind])

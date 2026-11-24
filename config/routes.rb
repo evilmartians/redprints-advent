@@ -37,12 +37,10 @@ Rails.application.routes.draw do
   # Admin panel (see config/initializers/avo.rb)
   mount_avo
 
-  concern :reactable do
-    resources :reactions, only: [:create]
-  end
-
   resources :questions, only: [:show] do
-    resources :replies, only: [:create, :update, :destroy], shallow: true, concerns: :reactable
+    resources :replies, only: [:create, :update, :destroy], shallow: true do
+      resources :reactions, only: [:create], defaults: {reactable: "reply"}
+    end
   end
 
   resources :reactions, only: [:destroy]
