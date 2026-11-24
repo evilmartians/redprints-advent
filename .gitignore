@@ -29,6 +29,7 @@
 !/tmp/storage/.keep
 
 /public/assets
+/public/assets-test
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
@@ -44,3 +45,4 @@ db/test
 /config/*.local.yml
 /config/credentials/local.*
 .hyperdrive/discover_cache.json
+.zed/

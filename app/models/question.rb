@@ -1,7 +1,8 @@
 class Question < ApplicationRecord
   include Localizable
 
-  translates :title, :body
+  has_many :replies, -> { order(created_at: :asc) }, dependent: :destroy
+  has_many :latest_replies, -> { order(created_at: :desc).limit(3) }, class_name: "Reply", inverse_of: :question
 
   has_rich_text :body
 
@@ -10,8 +11,7 @@ class Question < ApplicationRecord
     attachable.variant :large, resize_to_fit: [1024, 600]
   end
 
-  has_many :replies, dependent: :destroy
-  has_many :latest_replies, -> { order(created_at: :desc).limit(3) }, class_name: "Reply", inverse_of: :question
+  translates :title, :body
 
   validates :title, :body, :publish_date, presence: true
   validates :publish_date, uniqueness: true

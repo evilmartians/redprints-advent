@@ -10,5 +10,13 @@ FactoryBot.define do
     transient do
       publish_day { generate(:day) }
     end
+
+    trait :with_cover do
+      cover { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/#{cover_path}"), "image/jpeg") }
+
+      transient do
+        cover_path { "1.jpeg" }
+      end
+    end
   end
 end

@@ -2,6 +2,9 @@ source "https://rubygems.org"
 
 plugin "bundler-hyperdrive"
 
+# Herb (ReActionView state) needs Prism 2; ruby-lsp still declares prism < 2.0
+override "prism", version: :ignore_upper
+
 # Use Rails 8.2 (Herb, Action Text w/ Lexxy, Action Cable next)
 gem "rails", github: "rails/rails"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]

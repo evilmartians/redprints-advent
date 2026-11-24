@@ -64,6 +64,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_24_090000) do
   create_table "replies", force: :cascade do |t|
     t.integer "question_id", null: false
     t.integer "user_id", null: false
+    t.string "original_locale"
+    t.json "translations", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["question_id", "user_id"], name: "index_replies_on_question_id_and_user_id", unique: true

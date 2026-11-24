@@ -3,6 +3,10 @@ default: &default
     class: Question::PublishJob
     schedule: "0 0 * * * <%= AppConfig.time_zone %>"
 
+  purge_unattached_blobs:
+    class: PurgeUnattachedBlobsJob
+    schedule: every day at 3am
+
 development:
   <<: *default
 

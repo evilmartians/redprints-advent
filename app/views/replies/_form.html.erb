@@ -1,0 +1,16 @@
+<%# locals: (reply:) -%>
+
+<%= form_with model: (reply.persisted? ? reply : [reply.question, reply]), class: "form", id: dom_id(reply, :form) do |f| %>
+  <div class="field">
+    <%= f.rich_textarea :body,
+      "aria-invalid": reply.errors.include?(:body),
+      "permitted-attachment-types": "image/jpeg image/png image/gif image/webp",
+      "remote-images": "false",
+      headings: "[]",
+      tables: "false",
+      toolbar: {upload: "image"}.to_json %>
+    <% reply.errors.full_messages_for(:body).each do |message| %>
+      <p class="field-error"><%= message %></p>
+    <% end %>
+  </div>
+<% end %>

@@ -14,7 +14,6 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
 
   def build_question(day: 1, title: "Show us your workplace", cover: nil, repliers: [])
     question = Question.new(
-      id: day,
       title:,
       body: "Take a photo of the place where you work.",
       publish_date: Date.new(AppConfig.advent_year, 12, day),
@@ -22,13 +21,19 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       latest_replies: repliers.first(3).map { Reply.new(user: it) }
     )
     question.cover.attach(fixture_blob(cover)) if cover
+    question.id = 900_000 + day
     question.define_singleton_method(:persisted?) { true }
     question
   end
 
   def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.")
-    Reply.new(user:, body:, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5))
+    Reply.new(user:, body:, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5)).tap do |reply|
+      reply.id = 900_001
+      reply.define_singleton_method(:persisted?) { true }
+    end
   end
+
+  def image_html(filename) = ActionText::Attachment.from_attachable(fixture_blob(filename)).to_html
 
   def build_repliers
     [

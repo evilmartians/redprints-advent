@@ -110,9 +110,25 @@ en:
       toggle_theme: "Toggle theme"
       profile: "Profile"
       log_out: "Log out"
+  replies:
+    form:
+      submit: "Save"
+      cancel: "Cancel"
+    new:
+      leave_answer: "Leave your answer"
+    reply:
+      edit: "Edit"
+      delete: "Delete"
+      confirm_delete: "Delete your answer?"
+    destroy:
+      deleted: "Your answer is deleted"
   questions:
     index:
       title: "December %{year}"
     show:
       back: "Back to calendar"
-      answers: "Answers (%{count})"
+      answers:
+        zero: "Answers"
+        one: "Answers (%{count})"
+        other: "Answers (%{count})"
+      no_answers: "No one has answered yet. Be the first!"

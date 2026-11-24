@@ -1,16 +1,3 @@
-# Content in several locales (content locales, see AppConfig.content_locales; not the UI locale).
-#
-# The record keeps its text in the original locale (`original_locale`) in the usual attributes.
-# Translations into other locales go to the `translations` JSON column (see Translation).
-# A rich text attribute (has_rich_text) keeps its translations as HTML: read it with `localized_rich_text`.
-#
-#   class Question < ApplicationRecord
-#     include Localizable
-#     translates :title, :body
-#   end
-#
-#   question.localized(:title, :es) #=> the Spanish title, or the original title if there is no translation
-#   question.localized_title(:es)     #=> the same
 module Localizable
   extend ActiveSupport::Concern
 
@@ -28,7 +15,11 @@ module Localizable
       self.translatable_attributes = names.map(&:to_s).freeze
 
       names.each do |name|
-        define_method(:"localized_#{name}") { |locale| localized(name, locale) }
+        if reflect_on_association(:"rich_text_#{name}")
+          define_method(:"localized_rich_#{name}") { |locale| localized_rich_text(name, locale) }
+        else
+          define_method(:"localized_#{name}") { |locale| localized(name, locale) }
+        end
       end
     end
   end

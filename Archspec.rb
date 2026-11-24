@@ -6,7 +6,6 @@ architecture :layered, layers: {
     app/controllers/**/*.rb
     app/helpers/**/*.rb
     app/avo/**/*.rb
-    app/components/**/*.rb
     app/jobs/**/*.rb
   ],
   application: %w[

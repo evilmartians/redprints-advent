@@ -48,6 +48,11 @@ describe Localizable do
       expect(record.localized(:body, :en)).to eq("This is test")
     end
 
+    it "defines only the plain reader for a plain attribute" do
+      expect(record).to respond_to(:localized_body)
+      expect(record).not_to respond_to(:localized_rich_body)
+    end
+
     context "with rich text" do
       with_model :RichMoco do
         table do |t|
@@ -76,6 +81,11 @@ describe Localizable do
 
         it "returns the original rich text if no translation" do
           expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body)
+        end
+
+        it "defines only the rich text reader for a rich text attribute" do
+          expect(rich_record.localized_rich_body(:ru).to_html).to eq("<p>Это <strong>тест</strong></p>")
+          expect(rich_record).not_to respond_to(:localized_body)
         end
       end
     end

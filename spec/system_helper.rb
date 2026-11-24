@@ -35,4 +35,8 @@ RSpec.configure do |config|
   config.append_after(:each, type: :system) do
     OmniAuth.config.test_mode = true
   end
+
+  config.after(:suite) do
+    ActionDispatch::SystemTesting.rotate_screenshots
+  end
 end

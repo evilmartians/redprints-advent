@@ -1,4 +1,6 @@
 <% content_for :title, @question.localized_title(current_ui.content_locale) %>
+<% content_for :head, turbo_refreshes_with(scroll: :preserve) %>
+
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 2 %>
 <style scoped>
@@ -66,6 +68,10 @@
       font-weight: 700;
     }
 
+    .no-answers {
+      color: var(--color-text-secondary);
+    }
+
     .replies {
       display: grid;
       gap: var(--space-6);
@@ -88,11 +94,19 @@
     </div>
   </div>
 
-  <div class="body"><%= @question.localized_rich_text(:body, current_ui.content_locale) %></div>
+  <div class="body"><%= @question.localized_rich_body(current_ui.content_locale) %></div>
 
   <section class="replies">
     <h2 class="answers"><%= t(".answers", count: @question.replies_count) %></h2>
 
     <%= render partial: "replies/reply", collection: @replies %>
+
+    <% if @replies.empty? %>
+      <p class="no-answers"><%= t(".no_answers") %></p>
+    <% end %>
+
+    <% unless @reply %>
+      <%= render "replies/new", reply: @question.replies.new %>
+    <% end %>
   </section>
 </article>

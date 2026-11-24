@@ -32,7 +32,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 | Layer | Folders |
 |---|---|
-| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/components` (Avo field components), `app/jobs` |
+| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/jobs` |
 | Application | `app/forms`, `app/mailers` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
@@ -49,6 +49,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 | Static reference data | A YAML file in `config/` | `config/cldr.yml` |
 | Typed config | An `ApplicationConfig` subclass in `config/configs/` | `AppConfig` |
 | A write that is more than one model update (sign-in, registration) | An `ApplicationForm` subclass in `app/forms/` | `Auth::OAuthForm` |
+| Admin panel code (resources, actions, custom fields and their components) | `app/avo/`; an action is a class nested in its resource | `Avo::Resources::User::InviteAction`, `app/avo/fields/translations_field/` |
 
 **Anti-patterns to avoid:**
 
@@ -61,28 +62,22 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 ## High-level architecture
 
-**Questions and replies.** A `Question` has a title, a rich text body (Action Text, Lexxy; no attachments), a cover, and a publish date in December of the advent year (`AppConfig.advent_year`, `advent_days`). A question is visible when it is `active`: `Question::PublishJob` (a recurring task in `config/recurring.yml`) activates the questions of the day at midnight in `AppConfig.time_zone`; admins can open inactive questions and publish one at once (the Avo action "Publish now"). A `Reply` belongs to a question and a user. `Question.december` returns the questions of the advent year.
+**Questions and replies.** Each day of December (24 or 31 days, set in the config) has a question: a title, a rich text body, and a cover. An admin writes questions in the admin panel; a recurring job opens the questions of the day at midnight in the app time zone (`Question::PublishJob`). Users see only open questions; admins see all and can open one at once. A user writes one reply for each question, as rich text with images (Lexxy), and can edit or delete it. Images that nothing uses anymore are purged by a daily job.
 
 **Localization.** There are two kinds of locales:
 
-- **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. The first one is the default. The `Localizable` concern (`translates`, `localized_<field>(locale)`) keeps the original text in the model attributes and the translations in a `translations` JSON column (`Translation`). A rich text attribute keeps its translations as HTML: read it with `localized_rich_text(:body, locale)`, which returns `ActionText::Content` (or the original rich text). Always pass the locale explicitly.
+- **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. A record keeps its original text and its translations (`Localizable`: `localized_<field>(locale)`, `localized_rich_<field>(locale)` for rich text). Always pass the locale explicitly.
 - **UI locales**: Rails I18n and the files in `config/locales`.
 
-**User settings.** `User#ui_settings` (`User::UISettings`) keeps the content locale and the first day of the week (`Date#wday`). The `Personalized` concern gives views the `current_ui` helper: the settings of the current user, or, for guests, the settings from the `Accept-Language` header (`http_accept_language`, `CLDRLite.week_start_for`). A new user gets the settings from the request. The attribute defaults of `User::UISettings` fill the missing values (the content locale default is `AppConfig.default_content_locale`).
+**User settings.** A user has a content locale and a first day of the week. Views read them through `current_ui`: the settings of the current user, or, for guests, the settings from the `Accept-Language` header. A new user gets the settings from the request.
 
-**Authentication.** The `Authenticated` concern requires a login for every page; auth controllers call `skip_authentication`. The session is a signed `session_token` cookie with `User#auth_token`. Users sign in with:
+**Authentication.** Every page requires a login (the `Authenticated` concern). Users sign in with OAuth (GitHub, Google; each one is optional), magic links, or invitations from an admin; outside production, with the developer login. The config sets who can create an account via OAuth. A user can connect more OAuth accounts on the profile page.
 
-- OAuth (GitHub, Google; each one is on only when its config has credentials) and the developer login outside production. `AppConfig.oauth_registration` sets who can create an account via OAuth.
-- Magic links (`Auth::MagicLink`), for existing users.
-- Invitations (`Auth::InvitationToken`, the Avo action "Invite user"): the token has the email; the user is created when they enter their name. When an account with the email exists, the link goes to the sign-in page.
+**Configuration.** Typed config classes (`anyway_config`) are in `config/configs/`. `AppConfig` (`config/app.yml`) has the app settings: the app name, the time zone, the host, the advent year and days, the content locales, and the OAuth registration. Read config classes, not `ENV[...]`.
 
-A logged-in user can connect and disconnect OAuth accounts on the profile page, also with another email. The Connect button starts OmniAuth with `intent=connect`; a route constraint on `omniauth.params` sends that callback to `Profiles::OAuthProvidersController#create` (one callback URL for each provider).
+**Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
 
-**Configuration.** `anyway_config` classes live in `config/configs/`. `AppConfig` (`config/app.yml`) has the app name (`AppConfig.app_name`, not I18n), the time zone (`config.time_zone` comes from it), the host and port of the app (`config/application.rb` makes the default URL options and the asset host from them; port 443 means HTTPS), the advent year, the number of days (24 or 31), and the content locales. Read config classes, not `ENV[...]`.
-
-**Emails.** Mailer templates are in `app/views/mailers/` (`ApplicationMailer` adds this path). A template sets `content_for :title` and `:content`; the mailer layout adds the frame. The styles are `app/views/mailers/email.css`: plain CSS with values from the design tokens, which the layout puts into a `<style>` block and Premailer inlines at delivery. Read `app/views/mailers/email.css.spec.md` before you change `email.css` or a mailer template; the Herb rules `email-css-stylesheet` and `email-css-classes` check them. `config/application.rb` sets the mailer defaults from `MailerConfig` (`from`, `reply_to`) and switches the delivery to SMTP when `SMTPConfig` (credentials `smtp.*`) has an address; `development.rb` and `test.rb` override the delivery method. To test the delivery: `bin/rails "checks:send_email[you@example.com]"`.
-
-**Admin.** Avo resources and custom fields are in `app/avo/`; actions are nested classes in their resources (`Avo::Resources::User::InviteAction`), as in the reference apps, and trivial actions get no specs; the components of custom fields are in `app/components/avo/fields/`. Avo is mounted at `/admin`. Rich text fields use `as: :lexxy` (`avo-lexxy_field`). The `as: :translations` field edits the translations of a `Localizable` record: a block for each content locale with the translatable attributes (a Lexxy editor for rich text); the index shows the locales as badges. A link to the app page is a computed field ("View in the app"), not an action. Admins can impersonate users (`pretender`, the Avo action "Impersonate"): `current_user` is the impersonated user, `true_user` is the admin; a banner shows a "Stop" link. Avo itself always uses the real user.
+**Admin.** The admin panel is Avo at `/admin`: questions (with translations), replies, and users (invite, impersonate).
 
 ## UI and CSS
 
@@ -139,7 +134,7 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
   end
   ```
 
-- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Do not test Avo itself in the browser. Use `sign_in_as(user)` to skip the sign-in steps.
+- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Before them, a suite hook (`spec/support/system/precompile_assets.rb`) precompiles the assets into `public/assets-test`, so that compiling does not hit the timeouts (CI precompiles in its own step). Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Do not test Avo itself in the browser. Use `sign_in_as(user)` to skip the sign-in steps. Drive the rich text editor with the Lexxy helpers (`with_editor`, `spec/support/system/editor_helpers.rb`).
 - Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
 - Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
 - To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`. Do not add custom spec helpers for config.
