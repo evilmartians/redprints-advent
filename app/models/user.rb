@@ -3,6 +3,7 @@ class User < ApplicationRecord
 
   has_many :replies, dependent: :destroy
   has_many :question_visits, class_name: "Question::UserVisit", dependent: :delete_all
+  has_many :reactions, dependent: :delete_all
   has_many :oauth_providers, dependent: :delete_all
 
   has_one_attached :avatar do |attachable|

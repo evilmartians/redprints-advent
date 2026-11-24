@@ -37,9 +37,15 @@ Rails.application.routes.draw do
   # Admin panel (see config/initializers/avo.rb)
   mount_avo
 
-  resources :questions, only: [:show] do
-    resources :replies, only: [:create, :update, :destroy], shallow: true
+  concern :reactable do
+    resources :reactions, only: [:create]
   end
+
+  resources :questions, only: [:show] do
+    resources :replies, only: [:create, :update, :destroy], shallow: true, concerns: :reactable
+  end
+
+  resources :reactions, only: [:destroy]
 
   # Defines the root path route ("/")
   root "questions#index"

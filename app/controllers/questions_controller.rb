@@ -14,7 +14,7 @@ class QuestionsController < ApplicationController
 
     @question = scope.find(params[:id])
     @replies = @question.replies
-      .includes(:user, :rich_text_body)
+      .includes(:user, :rich_text_body, reactions: :user)
 
     @reply = @question.replies.find_by(user: current_user)
 

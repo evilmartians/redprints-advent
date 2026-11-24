@@ -6,9 +6,17 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
 
   private
 
-  def build_user(name: "Alice", email: "alice@example.com", avatar: nil)
+  def render_as_viewer(**locals)
+    LookbookController::Current.user = viewer
+    render_with(**locals)
+  end
+
+  def viewer = @viewer ||= build_user(name: "Eve", avatar: "alien.jpeg", id: 900_100)
+
+  def build_user(name: "Alice", email: "alice@example.com", avatar: nil, id: nil)
     User.new(name:, email:).tap do |user|
       user.avatar.attach(fixture_blob(avatar)) if avatar
+      user.id = id
     end
   end
 
@@ -26,8 +34,8 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     question
   end
 
-  def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.")
-    Reply.new(user:, body:, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5)).tap do |reply|
+  def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.", reactions: [])
+    Reply.new(user:, body:, reactions:, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5)).tap do |reply|
       reply.id = 900_001
       reply.define_singleton_method(:persisted?) { true }
     end

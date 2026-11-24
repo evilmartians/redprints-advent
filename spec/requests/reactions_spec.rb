@@ -1,0 +1,53 @@
+require "rails_helper"
+
+describe "/reactions" do
+  let_it_be(:question) { create(:question) }
+  let_it_be(:reply) { create(:reply, question:) }
+
+  describe "POST /replies/:reply_id/reactions" do
+    let(:form_params) { {kind: "heart"} }
+    let(:params) { {reaction: form_params} }
+
+    let(:request) { post reply_reactions_path(reply), params: }
+
+    specify do
+      expect { request }.to change(reply.reactions.where(user:, kind: "heart"), :count).by(1)
+      is_expected.to redirect_to("/questions/#{question.id}")
+    end
+
+    specify "with own reply" do
+      reply.update!(user:)
+
+      expect { request }.not_to change(Reaction, :count)
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    context "when the question is not active" do
+      before { question.update!(active: false) }
+
+      specify do
+        expect { request }.not_to change(Reaction, :count)
+        is_expected.to have_http_status(:not_found)
+      end
+    end
+  end
+
+  describe "DELETE /reactions/:id" do
+    let!(:reaction) { create(:reaction, reactable: reply, user:) }
+
+    let(:request) { delete reaction_path(reaction) }
+
+    specify do
+      expect { request }.to change(Reaction, :count).by(-1)
+      is_expected.to redirect_to("/questions/#{question.id}")
+      expect(response).to have_http_status(:see_other)
+    end
+
+    specify "someone else's reaction" do
+      reaction.update!(user: create(:user))
+
+      expect { request }.not_to change(Reaction, :count)
+      is_expected.to have_http_status(:not_found)
+    end
+  end
+end

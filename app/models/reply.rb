@@ -4,6 +4,8 @@ class Reply < ApplicationRecord
   belongs_to :question, counter_cache: true
   belongs_to :user
 
+  has_many :reactions, as: :reactable, dependent: :delete_all
+
   has_rich_text :body
 
   translates :body

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_25_090001) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_25_120000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -71,6 +71,17 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_25_090001) do
     t.index ["publish_date"], name: "index_questions_on_publish_date", unique: true
   end
 
+  create_table "reactions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "reactable_type", null: false
+    t.integer "reactable_id", null: false
+    t.string "kind", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reactable_type", "reactable_id", "user_id", "kind"], name: "idx_on_reactable_type_reactable_id_user_id_kind_3966eca1fb", unique: true
+    t.index ["user_id"], name: "index_reactions_on_user_id"
+  end
+
   create_table "replies", force: :cascade do |t|
     t.integer "question_id", null: false
     t.integer "user_id", null: false
@@ -110,6 +121,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_25_090001) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "question_user_visits", "questions"
   add_foreign_key "question_user_visits", "users"
+  add_foreign_key "reactions", "users"
   add_foreign_key "replies", "questions"
   add_foreign_key "replies", "users"
   add_foreign_key "user_oauth_providers", "users"

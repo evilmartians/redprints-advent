@@ -25,6 +25,8 @@ en:
               not_in_advent_year: "must be published in %{year}"
               not_in_december: "must be published in December"
               after_advent: "must be published from December 1 to December %{days}"
+        reaction:
+          own_reactable: "You cannot react to your own post"
   time:
     formats:
       # Dec 3, 4:05 PM
@@ -122,6 +124,15 @@ en:
       confirm_delete: "Delete your answer?"
     destroy:
       deleted: "Your answer is deleted"
+  reactions:
+    reactions:
+      kinds:
+        like: "Like"
+        heart: "Love"
+        laugh: "Funny"
+        bulb: "Insightful"
+        confetti: "Celebrate"
+        robot: "Beep boop"
   questions:
     index:
       title: "December %{year}"

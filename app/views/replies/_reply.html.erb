@@ -64,7 +64,8 @@
     }
 
     .content,
-    .editor {
+    .editor,
+    .footer {
       padding-left: var(--space-8);
 
       @media (width >= 40rem) {
@@ -102,4 +103,8 @@
       </div>
     </div>
   <% end %>
+
+  <div class="footer">
+    <%= render "reactions/reactions", reactable: reply %>
+  </div>
 </div>

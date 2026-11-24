@@ -1,0 +1,155 @@
+<%# locals: (reactable:, own: reactable.user_id == current_user.id) -%>
+
+<style scoped>
+  @layer components {
+    .reactions {
+      display: flex;
+    }
+
+    .reaction {
+      position: relative;
+
+      & + & {
+        margin-left: calc(var(--space-1) * -1);
+      }
+    }
+
+    /* Keep the ring and the count above the overlapping neighbor */
+    .reaction:has([data-reacted="true"]) {
+      z-index: 1;
+    }
+
+    .reaction:is(:hover, :focus-within) {
+      z-index: 2;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--control-sm);
+      height: var(--control-sm);
+      border: none;
+      border-radius: var(--radius-full);
+      background-color: var(--color-control-muted);
+      color: var(--color-text-secondary);
+      font-size: var(--icon-sm);
+      cursor: pointer;
+      transition: var(--transition-colors);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-control-muted-hover);
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    .toggle:is([data-reacted="true"]) {
+      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
+    }
+
+    .toggle:is([aria-pressed="true"]) {
+      box-shadow: none;
+      background-color: var(--color-brand);
+      color: var(--color-white);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-brand-hover);
+      }
+    }
+
+    .count {
+      position: absolute;
+      top: calc(var(--space-2) * -1);
+      right: calc(var(--space-2) * -1);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--badge-sm);
+      height: var(--badge-sm);
+      border-radius: var(--radius-full);
+      background-color: var(--color-brand);
+      color: var(--color-white);
+      font-size: var(--text-xs);
+      pointer-events: none;
+    }
+
+    .reaction:has([aria-pressed="true"]) .count {
+      background-color: var(--color-white);
+      color: var(--color-brand);
+    }
+
+    /* Who reacted: on hover or keyboard focus */
+    .who {
+      position: absolute;
+      bottom: calc(100% + var(--space-2));
+      left: 0;
+      z-index: 2;
+      display: none;
+      gap: var(--space-2);
+      min-width: var(--width-tooltip);
+      padding: var(--space-2);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-lg);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: calc(var(--control-sm) / 2);
+        width: var(--space-2);
+        height: var(--space-2);
+        border-right: var(--border-thin) solid var(--color-border);
+        border-bottom: var(--border-thin) solid var(--color-border);
+        background-color: var(--color-surface);
+        translate: -50% -50%;
+        rotate: 45deg;
+      }
+    }
+
+    .reaction:is(:hover, :focus-within) .who {
+      display: grid;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+  }
+</style>
+
+<% icons = {"like" => "thumb-up", "heart" => "heart", "laugh" => "mood-happy", "bulb" => "bulb", "confetti" => "confetti", "robot" => "robot"} %>
+<% reactions_by_kind = reactable.reactions.group_by(&:kind) %>
+
+<div class="reactions">
+  <% Reaction.kinds.each_key do |kind| %>
+    <% reactions = reactions_by_kind.fetch(kind, []) %>
+    <% mine = reactions.find { it.user_id == current_user.id } %>
+    <div class="reaction">
+      <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
+        <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t(".kinds.#{kind}") %>" aria-pressed="<%= mine.present? %>" data-reacted="<%= reactions.any? %>" <%= tag.attributes(disabled: own) %>>
+          <%= svg "tabler/outline/#{icons.fetch(kind)}" %><span class="sr-only"><%= t(".kinds.#{kind}") %></span>
+        </button>
+      <% end %>
+      <% if reactions.any? %>
+        <span class="count"><%= reactions.size %></span>
+        <div class="who" role="tooltip">
+          <% reactions.each do |reaction| %>
+            <div class="user">
+              <%= render "users/avatar", user: reaction.user, size: :sm %>
+              <span><%= reaction.user.name %></span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
