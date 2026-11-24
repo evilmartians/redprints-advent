@@ -18,15 +18,16 @@ fi
 
 export LEFTHOOK_OUTPUT="failure,execution_out"
 
-status=0
-output=$(lefthook run pre-commit --all-files --no-tty --colors off 2>&1) || status=1
-push_output=$(lefthook run pre-push --no-tty --colors off 2>&1) || status=1
+# All files in the working tree, new files too (`--all-files` gives only the tracked ones)
+file_args=()
+while IFS= read -r file; do
+  [[ -e "$file" ]] && file_args+=(--file "$file")
+done < <(git ls-files --cached --others --exclude-standard)
 
-if [[ $status -ne 0 ]]; then
+if ! output=$(lefthook run validate "${file_args[@]}" --no-tty --colors off 2>&1); then
   {
-    echo "Lefthook checks failed (pre-commit on all files, pre-push). Fix the problems below, then finish:"
+    echo "Lefthook checks failed (the \`validate\` hook in lefthook.yml). Fix the problems below, then finish:"
     echo "$output"
-    echo "$push_output"
   } >&2
   exit 2
 fi

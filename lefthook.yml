@@ -4,7 +4,7 @@ templates:
 
 pre-commit:
   parallel: true
-  commands:
+  commands: &pre_commit
     rubocop:
       tags: ruby style
       glob: "*.{rb,rake}"
@@ -19,7 +19,14 @@ pre-commit:
       run: "{bun} herb-lint app/views/layouts/mailer.html.erb"
 
 pre-push:
-  commands:
+  commands: &pre_push
     archspec:
       tags: ruby architecture
       run: "{bundle} archspec check"
+
+# All checks in one hook for AI agents (the Claude Code Stop hook, `.claude/hooks/lefthook.sh`), as in https://lefthook.dev/configuration/ai/.
+# Not pre-commit: it hides the unstaged changes of partially staged files.
+validate:
+  parallel: true
+  commands:
+    <<: [*pre_commit, *pre_push]
