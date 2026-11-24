@@ -93,6 +93,10 @@ group :development, :test do
 
   # Static architecture linter [https://archspecrb.dev]
   gem "archspec", require: false
+
+  # Transactional integrity [https://github.com/palkan/isolator]
+  gem "isolator"
+  gem "benchmark", require: false
 end
 
 group :development do
