@@ -6,6 +6,8 @@
   @layer components {
     .day {
       position: relative;
+      view-transition-name: var(--cover-transition);
+      view-transition-class: question-cover;
       display: block;
       aspect-ratio: 1;
       border-radius: var(--radius);
@@ -57,6 +59,7 @@
       font-size: var(--text-sm);
       line-height: var(--text-sm-leading);
       font-weight: 500;
+      view-transition-name: var(--title-transition);
     }
 
     .repliers {
@@ -96,7 +99,7 @@
 </style>
 
 <% if question %>
-  <%= link_to question_path(question), class: "day" do %>
+  <%= link_to question_path(question), class: "day", style: "--cover-transition: question-#{question.id}-cover; --title-transition: question-#{question.id}-title" do %>
     <% if question.cover.attached? %>
       <%= image_tag url_for(question.cover.variant(:thumb)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
     <% end %>

@@ -78,6 +78,8 @@ Do not couple two templates with a custom property that one sets and the other r
 
 **Show and hide with client state.** For a part that a button shows or hides (a form, an editor), render it always and bind the state to an attribute of the root: `data-open="<%= open %>"` with `herb:state (open: false)` and `data-herb-set="open=true"` on the button. Hide the part in scoped CSS: `.editor:is([data-open="false"] *) { display: none; }`.
 
+**Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
+
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a URL, `image_tag url_for(blob.variant(:thumb))`.
 
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).

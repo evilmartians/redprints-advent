@@ -28,6 +28,8 @@
 
     .hero {
       position: relative;
+      view-transition-name: var(--cover-transition);
+      view-transition-class: question-cover;
       height: var(--media-hero);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -54,6 +56,7 @@
       line-height: var(--text-4xl-leading);
       font-weight: 700;
       color: var(--color-white);
+      view-transition-name: var(--title-transition);
     }
 
     .body {
@@ -85,7 +88,7 @@
     <span><%= t(".back") %></span>
   <% end %>
 
-  <div class="hero">
+  <div class="hero" style="--cover-transition: question-<%= @question.id %>-cover; --title-transition: question-<%= @question.id %>-title">
     <% if @question.cover.attached? %>
       <%= image_tag url_for(@question.cover.variant(:large)), alt: @question.localized_title(current_ui.content_locale), class: "cover" %>
     <% end %>
