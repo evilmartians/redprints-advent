@@ -71,7 +71,13 @@ interaction:
     description: Run Ruby LSP
     service: rails
     command: bundle exec ruby-lsp
-    compose_run_options: [ service-ports, no-deps ]
+    compose_run_options: [ no-deps ]
+
+  herb-lsp:
+    description: Run Herb Language Server
+    service: rails
+    command: bin/bun herb-language-server --clientProcessId=1
+    compose_run_options: [ no-deps ]
 
   claude:
     description: Run Claude CLI

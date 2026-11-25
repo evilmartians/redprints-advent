@@ -62,6 +62,56 @@ In the container:
 - `bin/rails s` starts a server that is available only inside the container (`curl http://localhost:3000`). The host gets port 3000 from `dip rails s` only.
 - Lefthook: `compose.yml` replaces the host's `lefthook-local.yml` (with the `dip` templates) with a file without them, so the hooks run the commands directly.
 
+### Language servers in Zed
+
+Two scripts start the language servers in the `rails` container:
+
+- `.dockerdev/ruby-lsp`: Ruby LSP (`dip ruby-lsp`).
+- `.dockerdev/herb-lsp`: Herb Language Server for HTML+ERB templates (`dip herb-lsp`). It runs `@herb-tools/language-server` from `package.json` with Bun, because the container has no Node.js.
+
+The container mounts the project at the same path as on the host, so the file paths are the same for the editor and the server.
+
+To use it in Zed, add this to `.zed/settings.json` (the folder is git-ignored):
+
+```json
+{
+  "languages": {
+    "Ruby": {
+      "language_servers": ["ruby-lsp", "!solargraph", "!rubocop", "!sorbet", "!kanayago", "!steep", "!fuzzy-ruby-server", "..."]
+    }
+  },
+  "lsp": {
+    "herb": {
+      "binary": {
+        "path": ".dockerdev/herb-lsp",
+        "arguments": ["--stdio"]
+      }
+    },
+    "ruby-lsp": {
+      "binary": {
+        "path": ".dockerdev/ruby-lsp"
+      },
+      "initialization_options": {
+        "formatter": "rubocop",
+        "linters": ["rubocop"],
+        "enabledFeatures": {
+          "diagnostics": true
+        }
+      }
+    }
+  }
+}
+```
+
+Notes:
+
+- Put `binary` directly in `lsp.<server>`, not in `lsp.<server>.settings`. Zed sends `settings` to the server and ignores `binary` there, so it starts the local server.
+- The Ruby extension of Zed has the `herb` server and enables it for HTML+ERB files by default.
+- The Herb Language Server requires the `--stdio` argument. Ruby LSP uses stdio by default.
+- Zed sends its process ID to the Herb Language Server, and the server stops when this process does not exist. The container does not see the processes of the host, so the server stops with code 1 a few seconds after the start. The `herb-lsp` command of `dip.yml` sets `--clientProcessId=1` (the main process of the container) to prevent this.
+- Zed must find `dip` in the `PATH` of your login shell.
+- To check it, run `dev: open language server logs` in Zed. The log shows the command that started the server.
+
 ### Useful commands
 
 ```sh
