@@ -68,7 +68,7 @@
   }
 </style>
 
-<div class="comments" data-open-comments="<%= open_comments %>">
+<div class="comments" data-open-comments="<%= open_comments %>" data-turbo-morph-permanent-attrs="data-open-comments">
   <button type="button" class="toggle" data-herb-toggle="open_comments">
     <% if reply.comments_count.positive? %>
       <span class="icon expand"><%= svg "tabler/outline/chevron-down" %></span><span class="icon collapse"><%= svg "tabler/outline/chevron-up" %></span><%= t(".count", count: reply.comments_count) %>

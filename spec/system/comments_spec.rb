@@ -18,15 +18,14 @@ describe "Comments" do
         editor.send_keys("Too long for a December read")
       end
 
-      within(".composer") { click_on "Reply" }
-    end
+      within(".composer") do
+        click_on "Reply"
+      end
 
-    # The thread is closed after the page reloads
-    within "#reply_#{reply.id}" do
-      click_on "Comments (1)"
-
+      expect(page).to have_button "Comments (1)"
       expect(page).to have_css(".comment", text: "Kraken")
-      expect(page).to have_text "Too long for a December read"
+      expect(page).to have_css(".comment .content", text: "Too long for a December read")
+      expect(page).to have_no_css(".composer lexxy-editor", text: "Too long")
     end
   end
 
@@ -55,15 +54,9 @@ describe "Comments" do
         end
       end
 
-      # The thread is closed after the page reloads
-      within "#reply_#{reply.id}" do
+      within "#comment_#{comment.id}" do
+        expect(page).to have_css(".content", text: "Read it twice (and loved it)")
         expect(page).to have_no_editor
-
-        click_on "Comments (3)"
-
-        within "#comment_#{comment.id}" do
-          expect(page).to have_text "Read it twice (and loved it)"
-        end
       end
 
       accept_confirm do
@@ -75,8 +68,8 @@ describe "Comments" do
       expect(page).to have_text "Your comment is deleted"
 
       within "#reply_#{reply.id}" do
-        click_on "Comments (2)"
-
+        expect(page).to have_button "Comments (2)"
+        expect(page).to have_css(".comment", count: 2)
         expect(page).to have_no_css("#comment_#{comment.id}")
       end
     end
