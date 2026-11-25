@@ -27,13 +27,19 @@ describe "Reactions" do
     end
   end
 
-  specify "user cannot react to an own answer" do
+  specify "user sees reactions to an own answer but cannot react" do
     own = create(:reply, question:, user:, body: "<p>Anna Karenina</p>")
+    create(:reaction, reactable: own, kind: "heart", user: create(:user, name: "Bob"))
 
     visit question_path(question)
 
     within "#reply_#{own.id}" do
-      expect(page).to have_button "Like", disabled: true
+      expect(page).to have_no_button "Like"
+      expect(page).to have_no_button "Love"
+      expect(page).to have_css(".chip[title='Love']", text: "1")
+
+      find(".chip[title='Love']").hover
+      expect(page).to have_css("[role=tooltip]", text: "Bob")
     end
   end
 end

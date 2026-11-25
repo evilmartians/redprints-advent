@@ -11,7 +11,7 @@ class ReactionsController < ApplicationController
     reaction = current_user.reactions.find(params[:id])
     reaction.destroy!
 
-    redirect_to question_path(reaction.reactable.question_id), status: :see_other
+    redirect_to question_path(reaction.reactable.question), status: :see_other
   end
 
   private

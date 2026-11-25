@@ -12,6 +12,8 @@ module Reactions
     def small = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol, viewer], heart: [viewer], bulb: [dave])), size: :xs)
 
     def own_reply = render_as_viewer(reactable: build_reply(user: viewer, reactions: build_reactions(like: [bob, carol], robot: [dave])), size: :sm)
+
+    def own_reply_without_reactions = render_as_viewer(reactable: build_reply(user: viewer), size: :sm)
     # @!endgroup
 
     private

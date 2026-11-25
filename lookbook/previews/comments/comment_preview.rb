@@ -10,6 +10,8 @@ module Comments
     def with_reactions = render_as_viewer(comment: build_comment(reactions: build_reactions(like: [viewer], heart: [build_user(name: "Carol", id: 900_102)])), editable: false)
 
     def own = render_as_viewer(comment: build_comment(user: viewer), editable: true)
+
+    def own_with_reactions = render_as_viewer(comment: build_comment(user: viewer, reactions: build_reactions(like: [build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101)], bulb: [build_user(name: "Carol", id: 900_102)])), editable: true)
     # @!endgroup
   end
 end

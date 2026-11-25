@@ -1,0 +1,157 @@
+<%# locals: (reactable:, kind:, icon:, reactions:, readonly:, mine:, pressed:, count:) -%>
+
+<%# herb:slots client %>
+<%# herb:state (pressed_reaction: pressed, reaction_count: count) %>
+
+<style scoped>
+  @layer components {
+    .item {
+      position: relative;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--reaction-size);
+      height: var(--reaction-size);
+      border: none;
+      border-radius: var(--radius-full);
+      background-color: var(--color-control-muted);
+      color: var(--color-text-secondary);
+      font-size: calc(var(--reaction-size) * 0.5);
+      cursor: pointer;
+      transition: var(--transition-colors);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-control-muted-hover);
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      height: var(--reaction-size);
+      padding-inline: var(--space-2);
+      border-radius: var(--radius-full);
+      background-color: var(--color-control-muted);
+      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
+      color: var(--color-text-secondary);
+      font-size: calc(var(--reaction-size) * 0.5);
+    }
+
+    .chip-count {
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+
+    .toggle:is([data-reacted="true"]) {
+      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
+    }
+
+    .toggle:is([aria-pressed="true"]) {
+      box-shadow: none;
+      background-color: var(--color-brand);
+      color: var(--color-white);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-brand-hover);
+      }
+    }
+
+    .count {
+      position: absolute;
+      top: calc(var(--space-2) * -1);
+      right: calc(var(--space-2) * -1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--badge-sm);
+      height: var(--badge-sm);
+      border-radius: var(--radius-full);
+      background-color: var(--color-brand);
+      color: var(--color-white);
+      font-size: var(--text-xs);
+      pointer-events: none;
+    }
+
+    .item:has([aria-pressed="true"]) .count {
+      background-color: var(--color-white);
+      color: var(--color-brand);
+    }
+
+    /* Who reacted: on hover or keyboard focus */
+    .who {
+      position: absolute;
+      bottom: calc(100% + var(--space-2));
+      left: 0;
+      display: none;
+      gap: var(--space-2);
+      min-width: var(--width-tooltip);
+      padding: var(--space-2);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-lg);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: calc(var(--reaction-size) / 2);
+        width: var(--space-2);
+        height: var(--space-2);
+        border-right: var(--border-thin) solid var(--color-border);
+        border-bottom: var(--border-thin) solid var(--color-border);
+        background-color: var(--color-surface);
+        translate: -50% -50%;
+        rotate: 45deg;
+      }
+    }
+
+    .item:is(:hover, :focus-within) .who {
+      display: grid;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+  }
+</style>
+
+<div class="item">
+  <% if readonly %>
+    <span class="chip" tabindex="0" title="<%= t("reactions.reactions.kinds.#{kind}") %>">
+      <%= svg "tabler/outline/#{icon}" %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
+      <span class="chip-count"><%= count %></span>
+    </span>
+  <% else %>
+    <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
+      <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t("reactions.reactions.kinds.#{kind}") %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-herb-toggle="pressed_reaction" data-herb-increment="reaction_count" data-herb-by="<%= pressed ? -1 : 1 %>">
+        <%= svg "tabler/outline/#{icon}" %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
+      </button>
+    <% end %>
+    <% if reaction_count > 0 %>
+      <span class="count"><%= reaction_count %></span>
+    <% end %>
+  <% end %>
+  <% if reactions.any? %>
+    <div class="who" role="tooltip">
+      <% reactions.each do |reaction| %>
+        <div class="user">
+          <%= render "users/avatar", user: reaction.user, size: :sm %>
+          <span><%= reaction.user.name %></span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

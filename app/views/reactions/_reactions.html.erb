@@ -1,155 +1,64 @@
-<%# locals: (reactable:,  size: :sm, own: reactable.user_id == current_user.id) -%>
+<%# locals: (reactable:, size: :sm, readonly: reactable.user_id == current_user.id) -%>
 
 <style scoped>
   @layer components {
+    /* Its own stacking context: the layers of the reactions compare only with each other */
     .reactions {
       display: flex;
+      width: fit-content;
+      isolation: isolate;
     }
 
+    /* Each reaction is above the next one */
     .reaction {
       position: relative;
+      z-index: var(--reaction-layer);
 
       & + & {
         margin-left: calc(var(--space-1) * -1);
+        transition: margin-left 150ms ease 300ms;
       }
     }
 
-    /* Keep the ring and the count above the overlapping neighbor */
-    .reaction:has([data-reacted="true"]) {
-      z-index: 1;
+    /* Folded: a reaction that nobody picked hides under the previous one; hover or focus unfolds the row.
+       Folding waits (a short loss of hover during a page refresh does not fold the row); unfolding does not */
+    @media (hover: hover) {
+      .reactions:not(:hover, :focus-within) .reaction + .reaction:not(:has([data-reacted="true"])) {
+        margin-left: calc(0rem - var(--reaction-size));
+      }
+    }
+
+    .reactions:is(:hover, :focus-within) .reaction + .reaction {
+      transition-delay: 0s;
     }
 
     .reaction:is(:hover, :focus-within) {
-      z-index: 2;
+      z-index: calc(var(--reaction-layer) + var(--reaction-layers));
     }
 
-    .toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--reaction-size);
-      height: var(--reaction-size);
-      border: none;
-      border-radius: var(--radius-full);
-      background-color: var(--color-control-muted);
-      color: var(--color-text-secondary);
-      font-size: calc(var(--reaction-size) * 0.5);
-      cursor: pointer;
-      transition: var(--transition-colors);
-
-      &:hover:not(:disabled) {
-        background-color: var(--color-control-muted-hover);
-      }
-
-      &:disabled {
-        cursor: default;
-      }
-    }
-
-    .toggle:is([data-reacted="true"]) {
-      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
-    }
-
-    .toggle:is([aria-pressed="true"]) {
-      box-shadow: none;
-      background-color: var(--color-brand);
-      color: var(--color-white);
-
-      &:hover:not(:disabled) {
-        background-color: var(--color-brand-hover);
-      }
-    }
-
-    .count {
-      position: absolute;
-      top: calc(var(--space-2) * -1);
-      right: calc(var(--space-2) * -1);
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--badge-sm);
-      height: var(--badge-sm);
-      border-radius: var(--radius-full);
-      background-color: var(--color-brand);
-      color: var(--color-white);
-      font-size: var(--text-xs);
-      pointer-events: none;
-    }
-
-    .reaction:has([aria-pressed="true"]) .count {
-      background-color: var(--color-white);
-      color: var(--color-brand);
-    }
-
-    /* Who reacted: on hover or keyboard focus */
-    .who {
-      position: absolute;
-      bottom: calc(100% + var(--space-2));
-      left: 0;
-      z-index: 2;
-      display: none;
+    /* Read-only (own posts): the reactions are a tally, not controls */
+    .reactions:is([data-readonly="true"]) {
       gap: var(--space-2);
-      min-width: var(--width-tooltip);
-      padding: var(--space-2);
-      border: var(--border-thin) solid var(--color-border);
-      border-radius: var(--radius);
-      background-color: var(--color-surface);
-      box-shadow: var(--shadow-lg);
 
-      &::after {
-        content: "";
-        position: absolute;
-        top: 100%;
-        left: calc(var(--reaction-size) / 2);
-        width: var(--space-2);
-        height: var(--space-2);
-        border-right: var(--border-thin) solid var(--color-border);
-        border-bottom: var(--border-thin) solid var(--color-border);
-        background-color: var(--color-surface);
-        translate: -50% -50%;
-        rotate: 45deg;
+      & .reaction + .reaction {
+        margin-left: 0;
       }
-    }
-
-    .reaction:is(:hover, :focus-within) .who {
-      display: grid;
-    }
-
-    .user {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
-      color: var(--color-text);
     }
   }
 </style>
 
 <% icons = {"like" => "thumb-up", "heart" => "heart", "laugh" => "mood-happy", "bulb" => "bulb", "confetti" => "confetti", "robot" => "robot"} %>
-<% reactions_by_kind = reactable.reactions.group_by(&:kind) %>
+<% reactable_reactions = reactable.reactions.group_by(&:kind) %>
+<% reactions_by_kind = reactable_reactions.merge(Reaction.kinds.without(*reactable_reactions.keys).transform_values { [] }) %>
 
-<div class="reactions" style="--reaction-size: var(--control-<%= size %>)">
-  <% Reaction.kinds.each_key do |kind| %>
-    <% reactions = reactions_by_kind.fetch(kind, []) %>
-    <% mine = reactions.find { it.user_id == current_user.id } %>
-    <div class="reaction">
-      <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
-        <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t(".kinds.#{kind}") %>" aria-pressed="<%= mine.present? %>" data-reacted="<%= reactions.any? %>" <%= tag.attributes(disabled: own) %>>
-          <%= svg "tabler/outline/#{icons.fetch(kind)}" %><span class="sr-only"><%= t(".kinds.#{kind}") %></span>
-        </button>
-      <% end %>
-      <% if reactions.any? %>
-        <span class="count"><%= reactions.size %></span>
-        <div class="who" role="tooltip">
-          <% reactions.each do |reaction| %>
-            <div class="user">
-              <%= render "users/avatar", user: reaction.user, size: :sm %>
-              <span><%= reaction.user.name %></span>
-            </div>
-          <% end %>
-        </div>
-      <% end %>
-    </div>
-  <% end %>
-</div>
+<% unless readonly && reactions_by_kind.empty? %>
+  <div class="reactions" id="<%= dom_id(reactable, :reactions) %>" data-readonly="<%= readonly %>" style="--reaction-size: var(--control-<%= size %>); --reaction-layers: <%= Reaction.kinds.size %>">
+    <% reactions_by_kind.each_with_index do |(kind, reactions), i| %>
+      <% next if readonly && reactions.empty? %>
+      <%# herb:key kind %>
+      <div class="reaction" id="<%= dom_id(reactable, "reaction_#{kind}") %>" style="--reaction-layer: <%= Reaction.kinds.size - i %>">
+        <%= render "reactions/reaction", reactable:, kind:, icon: icons.fetch(kind), reactions:, readonly:, mine: reactions.find { it.user_id == current_user.id }, pressed: reactions.any? { it.user_id == current_user.id }, count: reactions.size %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
