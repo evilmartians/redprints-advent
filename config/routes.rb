@@ -40,6 +40,10 @@ Rails.application.routes.draw do
   resources :questions, only: [:show] do
     resources :replies, only: [:create, :update, :destroy], shallow: true do
       resources :reactions, only: [:create], defaults: {reactable: "reply"}
+
+      resources :comments, only: [:create, :update, :destroy] do
+        resources :reactions, only: [:create], defaults: {reactable: "comment"}
+      end
     end
   end
 

@@ -39,6 +39,19 @@ describe "/reactions" do
     end
   end
 
+  describe "POST /comments/:comment_id/reactions" do
+    let_it_be(:comment) { create(:comment, reply:) }
+
+    let(:params) { {reaction: {kind: "bulb"}} }
+
+    let(:request) { post comment_reactions_path(comment), params: }
+
+    specify do
+      expect { request }.to change(comment.reactions.where(user:, kind: "bulb"), :count).by(1)
+      is_expected.to redirect_to("/questions/#{question.id}")
+    end
+  end
+
   describe "DELETE /reactions/:id" do
     let!(:reaction) { create(:reaction, reactable: reply, user:) }
 
@@ -50,11 +63,13 @@ describe "/reactions" do
       expect(response).to have_http_status(:see_other)
     end
 
-    specify "someone else's reaction" do
-      reaction.update!(user: create(:user))
+    context "when someone else's reaction" do
+      let!(:reaction) { create(:reaction, reactable: reply) }
 
-      expect { request }.not_to change(Reaction, :count)
-      is_expected.to have_http_status(:not_found)
+      specify do
+        expect { request }.not_to change(Reaction, :count)
+        is_expected.to have_http_status(:not_found)
+      end
     end
   end
 end

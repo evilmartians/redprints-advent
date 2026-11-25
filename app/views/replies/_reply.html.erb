@@ -1,7 +1,7 @@
 <%# locals: (reply:, editable: current_user.id == reply.user_id) -%>
 
 <%# herb:slots client %>
-<%# herb:state (editing: reply.errors.any?) %>
+<%# herb:state (editing_reply: reply.errors.any?) %>
 
 <style scoped>
   @layer components {
@@ -47,8 +47,8 @@
       cursor: pointer;
     }
 
-    .content:is([data-editing="true"] *),
-    .editor:is([data-editing="false"] *) {
+    .content:is([data-editing-reply="true"] *),
+    .editor:is([data-editing-reply="false"] *) {
       display: none;
     }
 
@@ -72,17 +72,22 @@
         padding-left: var(--space-10);
       }
     }
+
+    .footer {
+      display: grid;
+      gap: var(--space-3);
+    }
   }
 </style>
 
-<div class="reply" id="<%= dom_id(reply) %>" data-editing="<%= editing %>">
+<div class="reply" id="<%= dom_id(reply) %>" data-editing-reply="<%= editing_reply %>">
   <div class="author">
     <%= render "users/avatar", user: reply.user %>
     <span class="name"><%= reply.user.name %></span>
     <time class="date" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>
     <% if editable %>
       <div class="actions">
-        <button type="button" class="action" title="<%= t(".edit") %>" data-herb-toggle="editing"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>
+        <button type="button" class="action" title="<%= t(".edit") %>" data-herb-toggle="editing_reply"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>
         <%= link_to reply_path(reply), class: "action", title: t(".delete"), data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete")} do %>
           <%= svg "tabler/outline/trash" %><span class="sr-only"><%= t(".delete") %></span>
         <% end %>
@@ -98,7 +103,7 @@
     <div class="editor">
       <%= render "replies/form", reply: %>
       <div class="form-actions">
-        <button type="button" class="button button-secondary" data-herb-set="editing=false"><%= t("replies.form.cancel") %></button>
+        <button type="button" class="button button-secondary" data-herb-set="editing_reply=false"><%= t("replies.form.cancel") %></button>
         <button type="submit" class="button" form="<%= dom_id(reply, :form) %>"><%= t("replies.form.submit") %></button>
       </div>
     </div>
@@ -106,5 +111,6 @@
 
   <div class="footer">
     <%= render "reactions/reactions", reactable: reply %>
+    <%= render "comments/comments", reply: %>
   </div>
 </div>

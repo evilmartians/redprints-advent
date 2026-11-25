@@ -13,6 +13,8 @@ module Replies
 
     def with_reactions = render_as_viewer(reply: build_reply(reactions: build_reactions(like: [build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101), viewer], heart: [build_user(name: "Carol", id: 900_102)])), editable: false)
 
+    def with_comments = render_as_viewer(reply: build_reply(comments: [build_comment, build_comment(user: viewer, body: "Show us the view!", id: 900_302)]), editable: false)
+
     def own = render_as_viewer(reply: build_reply(user: viewer), editable: true)
     # @!endgroup
   end

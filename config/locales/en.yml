@@ -124,6 +124,21 @@ en:
       confirm_delete: "Delete your answer?"
     destroy:
       deleted: "Your answer is deleted"
+  comments:
+    comments:
+      reply: "Reply"
+      count: "Comments (%{count})"
+    comment:
+      edit: "Edit"
+      delete: "Delete"
+      confirm_delete: "Delete your comment?"
+    form:
+      placeholder: "Write a reply…"
+      submit: "Reply"
+      save: "Save"
+      cancel: "Cancel"
+    destroy:
+      deleted: "Your comment is deleted"
   reactions:
     reactions:
       kinds:

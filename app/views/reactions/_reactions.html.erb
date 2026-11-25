@@ -1,4 +1,4 @@
-<%# locals: (reactable:, own: reactable.user_id == current_user.id) -%>
+<%# locals: (reactable:,  size: :sm, own: reactable.user_id == current_user.id) -%>
 
 <style scoped>
   @layer components {
@@ -27,13 +27,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: var(--control-sm);
-      height: var(--control-sm);
+      width: var(--reaction-size);
+      height: var(--reaction-size);
       border: none;
       border-radius: var(--radius-full);
       background-color: var(--color-control-muted);
       color: var(--color-text-secondary);
-      font-size: var(--icon-sm);
+      font-size: calc(var(--reaction-size) * 0.5);
       cursor: pointer;
       transition: var(--transition-colors);
 
@@ -101,7 +101,7 @@
         content: "";
         position: absolute;
         top: 100%;
-        left: calc(var(--control-sm) / 2);
+        left: calc(var(--reaction-size) / 2);
         width: var(--space-2);
         height: var(--space-2);
         border-right: var(--border-thin) solid var(--color-border);
@@ -129,7 +129,7 @@
 <% icons = {"like" => "thumb-up", "heart" => "heart", "laugh" => "mood-happy", "bulb" => "bulb", "confetti" => "confetti", "robot" => "robot"} %>
 <% reactions_by_kind = reactable.reactions.group_by(&:kind) %>
 
-<div class="reactions">
+<div class="reactions" style="--reaction-size: var(--control-<%= size %>)">
   <% Reaction.kinds.each_key do |kind| %>
     <% reactions = reactions_by_kind.fetch(kind, []) %>
     <% mine = reactions.find { it.user_id == current_user.id } %>

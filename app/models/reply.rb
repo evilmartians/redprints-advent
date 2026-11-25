@@ -5,6 +5,7 @@ class Reply < ApplicationRecord
   belongs_to :user
 
   has_many :reactions, as: :reactable, dependent: :delete_all
+  has_many :comments, -> { order(created_at: :asc) }, dependent: :destroy
 
   has_rich_text :body
 

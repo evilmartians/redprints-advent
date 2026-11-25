@@ -3,23 +3,18 @@ module Reactions
     self.default_preview_template = "reactions/reactions_preview/default"
 
     # @!group States
-    def empty = render_as_viewer(reactable: build_reply)
+    def empty = render_as_viewer(reactable: build_reply, size: :sm)
 
-    def with_reactions = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol], heart: [bob], confetti: [dave])))
+    def with_reactions = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol], heart: [bob], confetti: [dave])), size: :sm)
 
-    def with_my_reactions = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol, viewer], heart: [viewer], bulb: [dave])))
+    def with_my_reactions = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol, viewer], heart: [viewer], bulb: [dave])), size: :sm)
 
-    def own_reply = render_as_viewer(reactable: build_reply(user: viewer, reactions: build_reactions(like: [bob, carol], robot: [dave])))
+    def small = render_as_viewer(reactable: build_reply(reactions: build_reactions(like: [bob, carol, viewer], heart: [viewer], bulb: [dave])), size: :xs)
+
+    def own_reply = render_as_viewer(reactable: build_reply(user: viewer, reactions: build_reactions(like: [bob, carol], robot: [dave])), size: :sm)
     # @!endgroup
 
     private
-
-    def build_reactions(**users_by_kind)
-      reactions = users_by_kind.flat_map do |kind, users|
-        users.map { Reaction.new(kind:, user: it, user_id: it.id) }
-      end
-      reactions.each.with_index(900_200) { |reaction, id| reaction.id = id }
-    end
 
     def bob = build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101)
 

@@ -66,6 +66,7 @@
     --color-ring-indicator: oklch(from var(--color-indicator) l c h / 0.2);
     --color-badge-on-media: oklch(from var(--color-white) l c h / 0.2);
     --color-control-muted: light-dark(var(--color-neutral-100), var(--color-dark-700));
+    --color-thread: light-dark(var(--color-festive), var(--color-dark-700));
     --color-control-muted-hover: light-dark(var(--color-neutral-200), var(--color-dark-600));
 
     /* Third-party brand colors (sign-in buttons), from the brand guidelines */
@@ -124,6 +125,7 @@
     --badge-sm: calc(var(--space) * 4);
     --badge-md: calc(var(--space) * 8);
     --indicator-dot: calc(var(--space) * 3);
+    --control-xs: calc(var(--space) * 7);
     --control-sm: calc(var(--space) * 8);
     --control-md: calc(var(--space) * 10);
     --avatar-sm: calc(var(--space) * 6);

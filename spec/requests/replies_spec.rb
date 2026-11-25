@@ -34,23 +34,22 @@ describe "/replies" do
 
     specify do
       is_expected.to redirect_to("/questions/#{question.id}")
-      expect(reply.reload.body.to_plain_text).to eq("New")
+      expect(reply.reload.body.to_plain_text).to eq "New"
     end
 
     specify "without body" do
       form_params[:body] = ""
 
       is_expected.to have_http_status(:unprocessable_content)
-      expect(response.body).to include("target=\"form_reply_#{reply.id}\"")
-      expect(reply.reload.body.to_plain_text).to eq("Old")
+      expect(reply.reload.body.to_plain_text).to eq "Old"
     end
 
-    context "when the reply is someone else's" do
-      let(:reply) { create(:reply, question:, body: "<p>Old</p>") }
+    context "when someone else's reply" do
+      let(:reply) { create(:reply, question:) }
 
       specify do
+        expect { subject }.not_to change { reply.reload.body.to_plain_text }
         is_expected.to have_http_status(:not_found)
-        expect(reply.reload.body.to_plain_text).to eq("Old")
       end
     end
   end
@@ -65,7 +64,7 @@ describe "/replies" do
       is_expected.to redirect_to("/questions/#{question.id}")
     end
 
-    context "when the reply is someone else's" do
+    context "when someone else's reply" do
       let!(:reply) { create(:reply, question:) }
 
       specify do

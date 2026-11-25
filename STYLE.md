@@ -76,7 +76,9 @@ Herb adds the attribute only to the last part of a selector (the element that yo
 
 Do not couple two templates with a custom property that one sets and the other reads.
 
-**Show and hide with client state.** For a part that a button shows or hides (a form, an editor), render it always and bind the state to an attribute of the root: `data-open="<%= open %>"` with `herb:state (open: false)` and `data-herb-set="open=true"` on the button. Hide the part in scoped CSS: `.editor:is([data-open="false"] *) { display: none; }`.
+**Show and hide with client state.** For a part that a button shows or hides (a form, an editor), render it always and bind the state to an attribute of the root: `data-open-comments="<%= open_comments %>"` with `herb:state (open_comments: false)` and `data-herb-set="open_comments=true"` on the button. Hide the part in scoped CSS: `.panel:is([data-open-comments="false"] *) { display: none; }`.
+
+Name a state and its attribute after the thing it is about (`editing_reply`, `editing_comment`, `open_comments`), never a bare `open` or `editing`. Stateful partials nest (a comment in a reply): an action with a state name that an outer partial also declares changes the outer state, and the `:is([data-…] *)` selector also matches an outer element with the same attribute.
 
 **Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
 
