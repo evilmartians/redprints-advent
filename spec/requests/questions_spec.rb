@@ -33,6 +33,31 @@ describe "/questions" do
         expect(response.body).to include("Primera foto")
       end
     end
+
+    context "N+1", :n_plus_one do
+      populate do |n|
+        questions = (2..n + 1).map do |day|
+          question = create(:question, publish_day: day)
+
+          [create(:reply, question:, user:), create(:reply, question:, user: create(:user, :with_avatar))].each do |reply|
+            create(:reaction, reactable: reply)
+            create(:comment, reply:).then { create(:reaction, reactable: it) }
+          end
+
+          question
+        end
+
+        # generate visits
+        users = User.all.to_a
+        questions.each do |question|
+          users.sample(2).each { question.visit!(it) }
+        end
+      end
+
+      specify do
+        expect { get root_path }.to perform_constant_number_of_queries
+      end
+    end
   end
 
   describe "GET /questions/:id" do
@@ -64,6 +89,22 @@ describe "/questions" do
         specify do
           is_expected.to have_http_status(:ok)
         end
+      end
+    end
+
+    context "N+1", :n_plus_one do
+      populate do |n|
+        n.times do
+          reply = create(:reply, question:, user: create(:user, :with_avatar))
+          create(:reaction, reactable: reply, user: create(:user, :with_avatar))
+          create(:reaction, reactable: reply, user:, kind: "heart")
+          create(:comment, reply:, user: create(:user, :with_avatar)).then { create(:reaction, reactable: it, user:) }
+          create(:comment, reply:, user:).then { create(:reaction, reactable: it, user: create(:user, :with_avatar)) }
+        end
+      end
+
+      specify do
+        expect { get question_path(question) }.to perform_constant_number_of_queries
       end
     end
   end

@@ -11,6 +11,8 @@ class Reply < ApplicationRecord
 
   translates :body
 
+  scope :latest, LatestQuery
+
   validates :body, presence: true
   validates :user_id, uniqueness: {scope: :question_id}
 

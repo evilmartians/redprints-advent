@@ -5,6 +5,7 @@ class QuestionsController < ApplicationController
       .active
       .with_attached_cover
       .with_user_info(current_user)
+      .includes(latest_replies: {user: {avatar_attachment: :blob}})
       .index_by(&:publish_date)
   end
 
@@ -13,8 +14,9 @@ class QuestionsController < ApplicationController
     scope = scope.december.active unless current_user.admin?
 
     @question = scope.find(params[:id])
+    author = {user: {avatar_attachment: :blob}}
     @replies = @question.replies
-      .includes(:user, :rich_text_body, reactions: :user, comments: [:user, :rich_text_body, {reactions: :user}])
+      .includes(:rich_text_body, author, reactions: author, comments: [:rich_text_body, author, {reactions: author}])
 
     @reply = @question.replies.find_by(user: current_user)
 

@@ -134,6 +134,7 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
   end
   ```
 
+- N+1 tests (`n_plus_one_control`): the request specs of the calendar (`GET /`) and the question page (`GET /questions/:id`) have an `N+1` context (`:n_plus_one`) with a `populate` block. When one of these pages shows a new resource (an association, an attachment, a count), add it to the `populate` block, so that the test catches a new N+1 query.
 - System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Before them, a suite hook (`spec/support/system/precompile_assets.rb`) precompiles the assets into `public/assets-test`, so that compiling does not hit the timeouts (CI precompiles in its own step). Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Do not test Avo itself in the browser. Use `sign_in_as(user)` to skip the sign-in steps. Drive the rich text editor with the Lexxy helpers (`with_editor`, `spec/support/system/editor_helpers.rb`).
 - Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
 - Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).

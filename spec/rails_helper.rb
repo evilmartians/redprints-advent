@@ -29,6 +29,9 @@ TestProf::LetItBe.configure do |config|
   config.default_modifiers[:refind] = true
 end
 
+require "n_plus_one_control/rspec"
+NPlusOneControl.show_table_stats = true
+
 RSpec.configure do |config|
   config.use_transactional_fixtures = true
 

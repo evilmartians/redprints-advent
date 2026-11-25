@@ -128,6 +128,7 @@ group :test do
   gem "fuubar"
   gem "test-prof"
   gem "with_model"
+  gem "n_plus_one_control"
 
   # System tests
   gem "capybara"
