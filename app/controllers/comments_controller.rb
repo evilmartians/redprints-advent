@@ -1,6 +1,6 @@
 class CommentsController < ApplicationController
   def create
-    reply = Reply.where(question: Question.active).find(params[:reply_id])
+    reply = Reply.active.find(params[:reply_id])
     comment = reply.comments.build(comment_params.merge(
       user: current_user,
       original_locale: current_ui.content_locale
