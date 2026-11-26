@@ -5,6 +5,7 @@ class User < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :question_visits, class_name: "Question::UserVisit", dependent: :delete_all
   has_many :reactions, dependent: :delete_all
+  has_many :notifications, as: :recipient, dependent: :destroy, class_name: "Noticed::Notification"
   has_many :oauth_providers, dependent: :delete_all
 
   has_one_attached :avatar do |attachable|
@@ -18,4 +19,6 @@ class User < ApplicationRecord
   validates :name, :email, presence: true
   validates :email, uniqueness: true
   validates :ui_settings, store_model: {merge_errors: true}
+
+  def notification_feed = NotificationFeed.new(self)
 end

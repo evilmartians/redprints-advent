@@ -1,4 +1,4 @@
-<%# locals: (reactable:, kind:, icon:, reactions:, readonly:, mine:, pressed:, count:) -%>
+<%# locals: (reactable:, kind:, reactions:, readonly:, mine:, pressed:, count:) -%>
 
 <%# herb:slots client %>
 <%# herb:state (pressed_reaction: pressed, reaction_count: count) %>
@@ -131,13 +131,13 @@
 <div class="item">
   <% if readonly %>
     <span class="chip" tabindex="0" title="<%= t("reactions.reactions.kinds.#{kind}") %>">
-      <%= svg "tabler/outline/#{icon}" %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
+      <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
       <span class="chip-count"><%= count %></span>
     </span>
   <% else %>
     <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
       <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t("reactions.reactions.kinds.#{kind}") %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-herb-toggle="pressed_reaction" data-herb-increment="reaction_count" data-herb-by="<%= pressed ? -1 : 1 %>">
-        <%= svg "tabler/outline/#{icon}" %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
+        <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
       </button>
     <% end %>
     <% if reaction_count > 0 %>

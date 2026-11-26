@@ -52,6 +52,15 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     Comment.new(user:, body:, reactions:, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 17, 20)).tap do |comment|
       comment.id = id
       comment.define_singleton_method(:persisted?) { true }
+      comment.define_singleton_method(:question) { reply&.question }
+    end
+  end
+
+  def build_reaction_notification(reactable:, user:, kind: "like", created_at: 1.hour.ago, id: 900_500)
+    reaction = Reaction.new(kind:, user:, reactable:)
+
+    ReactionNotifier::Notification.new(event: ReactionNotifier.new(record: reaction), recipient: viewer, created_at:).tap do |notification|
+      notification.id = id
     end
   end
 

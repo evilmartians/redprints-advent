@@ -1,0 +1,67 @@
+<%# locals: (groups:) -%>
+
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+
+<style scoped>
+  @layer components {
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: var(--border-thin) solid var(--color-border);
+    }
+
+    .title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .read-all {
+      font-size: var(--text-xs);
+      color: var(--color-brand);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+
+    .items {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .item + .item {
+      border-top: var(--border-thin) solid var(--color-border-muted);
+    }
+
+    .empty {
+      padding: var(--space-6) var(--space-4);
+      font-size: var(--text-sm);
+      text-align: center;
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<div class="head">
+  <h2 class="title"><%= t(".title") %></h2>
+  <% if groups.any? %>
+    <%= link_to t(".read_all"), notifications_path, class: "read-all", data: {turbo_method: :delete} %>
+  <% end %>
+</div>
+
+<% if groups.empty? %>
+  <p class="empty"><%= t(".empty") %></p>
+<% else %>
+  <ul class="items">
+    <% groups.each do |notifications| %>
+      <li class="item">
+        <%= render "notifications/reaction", notifications: %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

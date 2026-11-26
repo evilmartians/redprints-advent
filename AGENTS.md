@@ -33,7 +33,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 | Layer | Folders |
 |---|---|
 | Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/jobs` |
-| Application | `app/forms`, `app/mailers` |
+| Application | `app/forms`, `app/mailers`, `app/notifiers` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
 
@@ -103,16 +103,27 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 - Do not add code comments unless the user asks for them. Exception: a short note on the source of external data (for example, the CLDR note in `CLDRLite`). Comments in `theme.css` are fine.
 - Prefer explicit over implicit code. Follow the Rails conventions.
 
-## RSpec tests styleguide
+## Testing
+
+### General rules
 
 - Use `describe`, not `RSpec.describe`. Do not add type tags.
-- Use FactoryBot factories (`spec/factories/`). Prefer `let_it_be` over `let!` when you create records.
-- Do not add pending examples.
+- Use FactoryBot factories (`spec/factories/`). Prefer `let_it_be` over `let!` when you create records. Use factory traits for attachments (`:with_cover`, `:with_avatar`).
 - A spec other than a request spec has the class under test as the top-level `describe` argument and groups examples by method name (`describe ".december"`, `describe "#localized_title"`).
+- Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
+- Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
+- To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`.
+- Set the time with `travel_to`.
+- Make sure that a new test can fail: break the code once and run the test.
+
+### Request specs
+
 - Request specs use the path as the top-level `describe` argument (`describe "/questions"`), and one `describe` for each action (`describe "GET /"`). A shared context signs in `user` for each request spec; tag a spec with `:noauth` to run it as a guest.
-  - `let(:request)` is always the request under test. The subject is the response: use `is_expected` and `expect { request }`.
-  - Put the query params in `let(:params)`. A context or an example changes them (`params[:filter] = "active"`, `specify "?filter=active"`).
-  - For a request with a payload, put the form fields in `let(:form_params)`, and wrap them in `let(:params) { {cable: form_params} }`. A context or an example changes `form_params`.
+- `user` is a `let`. A record that needs it is a `let` too, not a `let_it_be`.
+- Request specs check the behavior: the status, the redirect, the changes in the database. Check the content of a page in a system spec.
+- `let(:request)` is always the request under test. The subject is the response: use `is_expected` and `expect { request }`.
+- Put the query params in `let(:params)`. A context or an example changes them (`params[:filter] = "active"`, `specify "?filter=active"`).
+- For a request with a payload, put the form fields in `let(:form_params)`, and wrap them in `let(:params) { {cable: form_params} }`. A context or an example changes `form_params`.
 
   ```ruby
   describe "POST /" do
@@ -134,11 +145,28 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
   end
   ```
 
-- N+1 tests (`n_plus_one_control`): the request specs of the calendar (`GET /`) and the question page (`GET /questions/:id`) have an `N+1` context (`:n_plus_one`) with a `populate` block. When one of these pages shows a new resource (an association, an attachment, a count), add it to the `populate` block, so that the test catches a new N+1 query.
-- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Before them, a suite hook (`spec/support/system/precompile_assets.rb`) precompiles the assets into `public/assets-test`, so that compiling does not hit the timeouts (CI precompiles in its own step). Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Do not test Avo itself in the browser. Use `sign_in_as(user)` to skip the sign-in steps. Drive the rich text editor with the Lexxy helpers (`with_editor`, `spec/support/system/editor_helpers.rb`).
-- Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
-- Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
-- To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`. Do not add custom spec helpers for config.
+### N+1 tests
+
+- `n_plus_one_control`: a request spec of a page with lists (the calendar `GET /`, the question page `GET /questions/:id`, the notifications `GET /notifications`) has an `N+1` context (`:n_plus_one`) with a `populate` block.
+- When a page shows a new resource (an association, an attachment, a count), add it to the `populate` block, so that the test catches a new N+1 query. Give some users avatars (`:with_avatar`) to cover the attachment queries.
+- Write the request in the expectation block (`expect { get root_path }.to perform_constant_number_of_queries`). The block runs once for each scale factor, so `let(:request)` (memoized) does not work there.
+
+### System specs
+
+- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Before them, a suite hook (`spec/support/system/precompile_assets.rb`) precompiles the assets into `public/assets-test`, so that compiling does not hit the timeouts (CI precompiles in its own step).
+- Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Use `sign_in_as(user)` to skip the sign-in steps. Drive the rich text editor with the Lexxy helpers (`with_editor`, `have_editor`, `have_no_editor` in `spec/support/system/editor_helpers.rb`).
+- After an action that reloads or morphs the page, wait for the new page before the next action (for example, `expect(page).to have_no_editor`). The old page can still show the same button.
+- Check client state (Herb) through its attributes (`aria-pressed`, `data-open-comments`) or through what the user sees.
+- Headless Chrome has no hover capability: `@media (hover: hover)` does not apply. Check hover-only styles in a real browser.
+
+### Don'ts
+
+- Do not define helper methods (`def`) in spec files. Write the setup in the example or in `before_all`, or use `let`, `let_it_be`, and factory traits.
+- Do not check HTML in request specs.
+- Do not change the window size to make a test pass; change the test data (for example, more text to make a page scroll).
+- Do not test Avo itself in the browser.
+- Do not add pending examples.
+- Do not add custom spec helpers for config.
 
 ## Docs style
 

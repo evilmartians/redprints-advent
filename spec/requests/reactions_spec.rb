@@ -15,6 +15,10 @@ describe "/reactions" do
       is_expected.to redirect_to("/questions/#{question.id}")
     end
 
+    specify "notifies the author" do
+      expect { request }.to change(reply.user.notifications, :count).by(1)
+    end
+
     specify "with own reply" do
       reply.update!(user:)
 

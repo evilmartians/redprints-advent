@@ -11,6 +11,7 @@ architecture :layered, layers: {
   application: %w[
     app/forms/**/*.rb
     app/mailers/**/*.rb
+    app/notifiers/**/*.rb
   ],
   domain: %w[
     app/models/**/*.rb

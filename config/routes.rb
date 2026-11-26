@@ -49,6 +49,12 @@ Rails.application.routes.draw do
 
   resources :reactions, only: [:destroy]
 
+  resources :notifications, only: [:index, :show, :destroy] do
+    collection do
+      delete "/" => "notifications#destroy_all"
+    end
+  end
+
   # Defines the root path route ("/")
   root "questions#index"
 end

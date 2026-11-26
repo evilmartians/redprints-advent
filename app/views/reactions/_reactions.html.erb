@@ -47,7 +47,6 @@
   }
 </style>
 
-<% icons = {"like" => "thumb-up", "heart" => "heart", "laugh" => "mood-happy", "bulb" => "bulb", "confetti" => "confetti", "robot" => "robot"} %>
 <% reactable_reactions = reactable.reactions.group_by(&:kind) %>
 <% reactions_by_kind = reactable_reactions.merge(Reaction.kinds.without(*reactable_reactions.keys).transform_values { [] }) %>
 
@@ -57,7 +56,7 @@
       <% next if readonly && reactions.empty? %>
       <%# herb:key kind %>
       <div class="reaction" id="<%= dom_id(reactable, "reaction_#{kind}") %>" style="--reaction-layer: <%= Reaction.kinds.size - i %>">
-        <%= render "reactions/reaction", reactable:, kind:, icon: icons.fetch(kind), reactions:, readonly:, mine: reactions.find { it.user_id == current_user.id }, pressed: reactions.any? { it.user_id == current_user.id }, count: reactions.size %>
+        <%= render "reactions/reaction", reactable:, kind:, reactions:, readonly:, mine: reactions.find { it.user_id == current_user.id }, pressed: reactions.any? { it.user_id == current_user.id }, count: reactions.size %>
       </div>
     <% end %>
   </div>

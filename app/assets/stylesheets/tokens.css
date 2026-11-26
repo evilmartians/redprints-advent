@@ -149,6 +149,8 @@
     --width-content: 56rem;
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
+    --width-dropdown: 22rem;
+    --height-dropdown: min(70dvh, 32rem);
     --container-padding: var(--space-4);
 
     /* Motion */

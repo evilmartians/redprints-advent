@@ -92,6 +92,11 @@ en:
       subject: "Test email from %{app} [%{env}]"
       title: "This is a test email"
       link: "Open the app"
+  question_mailer:
+    published:
+      subject: "%{app}: day %{day} is open!"
+      title: "Day %{day} is open"
+      link: "Answer the question of day %{day}"
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"
@@ -139,6 +144,25 @@ en:
       cancel: "Cancel"
     destroy:
       deleted: "Your comment is deleted"
+  notifications:
+    bell:
+      title: "Notifications"
+      loading: "Loading notifications…"
+    list:
+      title: "Notifications"
+      read_all: "Mark all as read"
+      empty: "No new notifications yet"
+    reaction:
+      others:
+        one: "1 other"
+        other: "%{count} others"
+      more: "+%{count}"
+      reacted: "reacted"
+      to_your_reply: "to your reply"
+      to_your_comment: "to your comment"
+      in: "in “%{title}”"
+      ago: "%{time} ago"
+      mark_read: "Mark as read"
   reactions:
     reactions:
       kinds:

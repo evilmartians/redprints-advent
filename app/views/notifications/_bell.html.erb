@@ -1,0 +1,88 @@
+<%# locals: (count:) -%>
+
+<style scoped>
+  @layer components {
+    .bell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--control-md);
+      height: var(--control-md);
+      border: none;
+      border-radius: var(--radius);
+      background: none;
+      font-size: var(--icon-md);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      anchor-name: --notifications-bell;
+      transition: var(--transition-colors);
+
+      &:hover {
+        background-color: light-dark(var(--color-neutral-100), var(--color-dark-800));
+        color: var(--color-text);
+      }
+    }
+
+    .count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--badge-sm);
+      height: var(--badge-sm);
+      padding-inline: var(--space-1);
+      border-radius: var(--radius-full);
+      background-color: var(--color-indicator);
+      color: var(--color-white);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+
+    /* Under the bell, to the left; a full-width sheet under the header on narrow screens */
+    .panel {
+      position-anchor: --notifications-bell;
+      position-area: block-end span-inline-start;
+      inset: auto;
+      width: var(--width-dropdown);
+      max-height: var(--height-dropdown);
+      margin: var(--space-2) 0 0;
+      padding: 0;
+      overflow-y: auto;
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-lg);
+      color: var(--color-text);
+
+      @media (width < 40rem) {
+        position-area: block-end span-all;
+        width: 100%;
+        border-inline: none;
+        border-radius: 0;
+      }
+    }
+
+    .loading {
+      padding: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<button type="button" class="bell" popovertarget="notifications" title="<%= t(".title") %>">
+  <%= svg "tabler/outline/bell" %>
+  <% if count.positive? %>
+    <span class="count"><%= (count > 9) ? "9+" : count %></span>
+  <% end %>
+  <span class="sr-only"><%= t(".title") %></span>
+</button>
+
+<div class="panel" id="notifications" popover>
+  <turbo-frame id="notifications_list" src="<%= notifications_path %>" loading="lazy">
+    <p class="loading"><%= t(".loading") %></p>
+  </turbo-frame>
+</div>

@@ -40,6 +40,9 @@ gem "lexxy"
 # Impersonate users (admins) [https://github.com/ankane/pretender]
 gem "pretender"
 
+# Notifications [https://github.com/excid3/noticed]
+gem "noticed", "~> 3.2"
+
 # UI previews at /dev/lookbook [https://lookbook.build]
 gem "lookbook", ">= 2.2.0", require: false
 # Preview helpers for Lookbook (render partials with templates) [https://github.com/palkan/view_component-contrib]
