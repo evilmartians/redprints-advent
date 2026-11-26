@@ -7,8 +7,7 @@ class NotificationsController < ApplicationController
     notification = current_user.notifications.find(params[:id])
     current_user.notification_feed.mark_as_read(notification)
 
-    reactable = notification.record.reactable
-    redirect_to question_path(reactable.question, anchor: helpers.dom_id(reactable))
+    redirect_to question_path(notification.question)
   end
 
   def destroy

@@ -16,7 +16,7 @@ class QuestionsController < ApplicationController
     @question = scope.find(params[:id])
     author = {user: {avatar_attachment: :blob}}
     @replies = @question.replies
-      .includes(:rich_text_body, author, reactions: author, comments: [:rich_text_body, author, {reactions: author}])
+      .includes(:rich_text_body, :subscriptions, author, reactions: author, comments: [:rich_text_body, author, {reactions: author}])
 
     @reply = @question.replies.find_by(user: current_user)
 

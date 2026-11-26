@@ -100,6 +100,8 @@ describe "/questions" do
           create(:reaction, reactable: reply, user:, kind: "heart")
           create(:comment, reply:, user: create(:user, :with_avatar)).then { create(:reaction, reactable: it, user:) }
           create(:comment, reply:, user:).then { create(:reaction, reactable: it, user: create(:user, :with_avatar)) }
+          create(:subscription, reply:, user:)
+          create(:subscription, reply:, active: false)
         end
       end
 

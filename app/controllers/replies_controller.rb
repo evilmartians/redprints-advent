@@ -1,18 +1,15 @@
 class RepliesController < ApplicationController
   def create
     question = Question.active.find(params[:question_id])
-    reply = question.replies.build(reply_params.merge(
-      user: current_user,
-      original_locale: current_ui.content_locale
-    ))
+    form = Replies::CreateForm.with(question:, user: current_user, locale: current_ui.content_locale).from(params.require(:reply))
 
-    if reply.save
+    if form.save
       redirect_to question_path(question)
     else
       render turbo_stream: turbo_stream.replace(
-        helpers.dom_id(reply, :form),
+        helpers.dom_id(form, :form),
         partial: "replies/form",
-        locals: {reply:}
+        locals: {reply: form}
       ), status: :unprocessable_content
     end
   end

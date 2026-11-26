@@ -12,6 +12,7 @@ describe "/comments" do
 
     specify do
       expect { request }.to change(reply.comments.where(user:), :count).by(1)
+        .and change(reply.subscriptions.where(user:), :count).by(1)
       is_expected.to redirect_to("/questions/#{question.id}")
     end
 

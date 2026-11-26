@@ -1,4 +1,4 @@
-<%# locals: (reply:, editable: current_user.id == reply.user_id) -%>
+<%# locals: (reply:, editable: current_user.id == reply.user_id, subscribed: reply.subscriptions.any? { it.user_id == current_user.id && it.active? }) -%>
 
 <%# herb:slots client %>
 <%# herb:state (editing_reply: reply.errors.any?) %>
@@ -111,6 +111,6 @@
 
   <div class="footer">
     <%= render "reactions/reactions", reactable: reply %>
-    <%= render "comments/comments", reply: %>
+    <%= render "comments/comments", reply:, subscribed: %>
   </div>
 </div>

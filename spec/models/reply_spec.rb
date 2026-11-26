@@ -40,4 +40,34 @@ describe Reply do
       expect { first.destroy! }.to change { question.reload.last_reply_at }.to(nil)
     end
   end
+
+  describe "#subscribe" do
+    let_it_be(:reply) { create(:reply) }
+    let_it_be(:user) { create(:user) }
+
+    specify do
+      expect { reply.subscribe(user) }.to change(reply.subscriptions.active.where(user:), :count).by(1)
+    end
+
+    specify "turns on a subscription that is off" do
+      subscription = create(:subscription, reply:, user:, active: false)
+
+      expect { reply.subscribe(user) }.to change { subscription.reload.active }.to(true)
+    end
+  end
+
+  describe "#unsubscribe" do
+    let_it_be(:reply) { create(:reply) }
+    let_it_be(:user) { create(:user) }
+
+    specify do
+      subscription = create(:subscription, reply:, user:)
+
+      expect { reply.unsubscribe(user) }.to change { subscription.reload.active }.to(false)
+    end
+
+    specify "without a subscription" do
+      expect { reply.unsubscribe(user) }.to change(reply.subscriptions.where(user:, active: false), :count).by(1)
+    end
+  end
 end

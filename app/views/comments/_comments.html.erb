@@ -1,4 +1,4 @@
-<%# locals: (reply:) -%>
+<%# locals: (reply:, subscribed: false) -%>
 
 <%# herb:slots client %>
 <%# herb:state (open_comments: false) %>
@@ -10,10 +10,15 @@
       gap: var(--space-3);
     }
 
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
     .toggle {
       display: inline-flex;
       align-items: center;
-      justify-self: start;
       gap: var(--space-1);
       padding: 0;
       border: none;
@@ -69,13 +74,17 @@
 </style>
 
 <div class="comments" data-open-comments="<%= open_comments %>" data-turbo-morph-permanent-attrs="data-open-comments">
-  <button type="button" class="toggle" data-herb-toggle="open_comments">
-    <% if reply.comments_count.positive? %>
-      <span class="icon expand"><%= svg "tabler/outline/chevron-down" %></span><span class="icon collapse"><%= svg "tabler/outline/chevron-up" %></span><%= t(".count", count: reply.comments_count) %>
-    <% else %>
-      <span class="icon"><%= svg "tabler/outline/message-circle" %></span><%= t(".reply") %>
-    <% end %>
-  </button>
+  <div class="bar">
+    <button type="button" class="toggle" data-herb-toggle="open_comments">
+      <% if reply.comments_count.positive? %>
+        <span class="icon expand"><%= svg "tabler/outline/chevron-down" %></span><span class="icon collapse"><%= svg "tabler/outline/chevron-up" %></span><%= t(".count", count: reply.comments_count) %>
+      <% else %>
+        <span class="icon"><%= svg "tabler/outline/message-circle" %></span><%= t(".reply") %>
+      <% end %>
+    </button>
+
+    <%= render "replies/subscription", reply:, subscribed: %>
+  </div>
 
   <div class="panel">
     <% if reply.comments_count.positive? %>

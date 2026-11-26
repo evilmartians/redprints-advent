@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_26_123821) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_26_124949) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -130,6 +130,16 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_123821) do
     t.index ["user_id"], name: "index_replies_on_user_id"
   end
 
+  create_table "reply_subscriptions", force: :cascade do |t|
+    t.integer "reply_id", null: false
+    t.integer "user_id", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reply_id", "user_id"], name: "index_reply_subscriptions_on_reply_id_and_user_id", unique: true
+    t.index ["user_id"], name: "index_reply_subscriptions_on_user_id"
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.string "provider", null: false
     t.string "uid", null: false
@@ -163,5 +173,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_123821) do
   add_foreign_key "reactions", "users"
   add_foreign_key "replies", "questions"
   add_foreign_key "replies", "users"
+  add_foreign_key "reply_subscriptions", "replies"
+  add_foreign_key "reply_subscriptions", "users"
   add_foreign_key "user_oauth_providers", "users"
 end

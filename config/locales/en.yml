@@ -136,6 +136,10 @@ en:
       confirm_delete: "Delete your answer?"
     destroy:
       deleted: "Your answer is deleted"
+    subscription:
+      subscribe: "Subscribe"
+      subscribed: "Subscribed"
+      hint: "Get notified about new comments"
   comments:
     comments:
       reply: "Reply"
@@ -159,7 +163,7 @@ en:
       title: "Notifications"
       read_all: "Mark all as read"
       empty: "No new notifications yet"
-    reaction:
+    notification:
       others:
         one: "1 other"
         other: "%{count} others"
@@ -167,6 +171,8 @@ en:
       reacted: "reacted"
       to_your_reply: "to your reply"
       to_your_comment: "to your comment"
+      commented_on_your_reply: "commented on your reply"
+      commented_on_reply: "commented on %{author}’s reply"
       in: "in “%{title}”"
       ago: "%{time} ago"
       mark_read: "Mark as read"

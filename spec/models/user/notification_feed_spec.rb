@@ -31,6 +31,14 @@ describe User::NotificationFeed do
     specify do
       expect(feed.count).to eq(2)
     end
+
+    specify "a comment is an item of its own" do
+      create(:subscription, reply:, user:)
+      deliver(:comment, reply:)
+      deliver(:comment, reply:)
+
+      expect(feed.count).to eq(4)
+    end
   end
 
   describe "#mark_as_read" do

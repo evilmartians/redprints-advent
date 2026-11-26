@@ -25,6 +25,8 @@ describe "/notifications" do
         create_list(:reply, n, question:).each do |other_reply|
           comment = create(:comment, reply: other_reply, user:)
           deliver(:reaction, reactable: comment, user: create(:user, :with_avatar))
+          create(:subscription, reply: other_reply, user:)
+          deliver(:comment, reply: other_reply, user: create(:user, :with_avatar))
         end
       end
 
@@ -39,7 +41,16 @@ describe "/notifications" do
 
     specify do
       expect { request }.to change { notification.reload.read_at }.from(nil)
-      is_expected.to redirect_to("/questions/#{question.id}#reply_#{reply.id}")
+      is_expected.to redirect_to("/questions/#{question.id}")
+    end
+
+    specify "of a comment" do
+      create(:subscription, reply:, user:)
+      event = deliver(:comment, reply:, user: another_user)
+
+      get notification_path(event.notifications.first)
+
+      expect(response).to redirect_to("/questions/#{question.id}")
     end
 
     specify "of another user" do

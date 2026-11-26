@@ -17,6 +17,8 @@ module Notifications
           build_reaction_notification(reactable: reply, user: build_user(name: "Frank", id: 900_104), kind: "heart", created_at: 4.hours.ago, id: 900_504),
           build_reaction_notification(reactable: reply, user: bob, kind: "confetti", created_at: 5.hours.ago, id: 900_505)
         ],
+        [build_comment_notification(comment: build_comment(user: dave, body: "Kitchen tables are the best desks! Mine has a view of the garden.", id: 900_310).tap { it.reply = reply }, created_at: 30.minutes.ago, id: 900_601)],
+        [build_comment_notification(comment: build_comment(user: carol, body: "Same here.", id: 900_311).tap { it.reply = build_reply(user: bob) }, created_at: 6.hours.ago, id: 900_602)],
         [build_reaction_notification(reactable: comment, user: carol, kind: "bulb", created_at: 1.day.ago, id: 900_506)]
       ])
     end

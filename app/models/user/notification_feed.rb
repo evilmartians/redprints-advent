@@ -4,13 +4,14 @@ class User::NotificationFeed
   end
 
   def groups(limit: 20)
-    unread
-      .includes(event: {record: [{user: {avatar_attachment: :blob}}, {reactable: :question}]})
-      .order(created_at: :desc, id: :desc)
-      .limit(limit * 5)
-      .group_by { group_key(it.record) || it.id }
-      .values
-      .first(limit)
+    notifications = unread.includes(event: :record).order(created_at: :desc, id: :desc).limit(limit * 5).to_a
+    records = notifications.map(&:record)
+
+    author = {user: {avatar_attachment: :blob}}
+    ActiveRecord::Associations::Preloader.new(records: records.grep(Reaction), associations: [author, {reactable: :question}]).call
+    ActiveRecord::Associations::Preloader.new(records: records.grep(Comment), associations: [author, :rich_text_body, :question, {reply: :user}]).call
+
+    notifications.group_by { group_key(it.record) || it.id }.values.first(limit)
   end
 
   def count

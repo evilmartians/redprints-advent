@@ -6,6 +6,7 @@ class Reply < ApplicationRecord
 
   has_many :reactions, as: :reactable, dependent: :delete_all
   has_many :comments, -> { order(created_at: :asc) }, dependent: :destroy
+  has_many :subscriptions, dependent: :delete_all
 
   has_rich_text :body
 
@@ -15,6 +16,10 @@ class Reply < ApplicationRecord
   scope :active, -> { joins(:question).merge(Question.active) }
 
   validates :body, presence: true
+
+  def subscribe(user) = subscriptions.upsert({user_id: user.id, active: true}, unique_by: %i[reply_id user_id])
+
+  def unsubscribe(user) = subscriptions.upsert({user_id: user.id, active: false}, unique_by: %i[reply_id user_id])
   validates :user_id, uniqueness: {scope: :question_id}
 
   after_create do

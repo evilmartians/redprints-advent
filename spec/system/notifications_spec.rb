@@ -29,4 +29,32 @@ describe "Notifications" do
 
     within("#notifications") { expect(page).to have_text "No new notifications yet" }
   end
+
+  specify "user subscribes to a reply and gets notified about comments" do
+    bob = create(:user, name: "Bob")
+    other_reply = create(:reply, question:, user: bob, body: "<p>Anna Karenina</p>")
+
+    visit question_path(question)
+
+    within "#reply_#{other_reply.id}" do
+      click_on "Subscribe"
+
+      expect(page).to have_button "Subscribed"
+    end
+
+    deliver(:comment, reply: other_reply, user: create(:user, name: "Carol"), body: "<p>A classic</p>")
+
+    visit root_path
+
+    click_on "Notifications"
+
+    within "#notifications" do
+      expect(page).to have_text "Carol commented on Bob’s reply"
+      expect(page).to have_text "A classic"
+
+      click_on "Carol commented"
+    end
+
+    expect(page).to have_current_path(question_path(question))
+  end
 end

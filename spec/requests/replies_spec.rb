@@ -12,6 +12,7 @@ describe "/replies" do
     specify do
       expect { subject }.to change(question.replies, :count).by(1)
         .and change(user.replies, :count).by(1)
+        .and change(user.reply_subscriptions, :count).by(1)
       is_expected.to redirect_to("/questions/#{question.id}")
     end
 

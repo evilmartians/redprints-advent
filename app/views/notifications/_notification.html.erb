@@ -71,6 +71,14 @@
       color: var(--color-brand);
     }
 
+    .excerpt {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      color: var(--color-text-secondary);
+    }
+
     .where,
     .time {
       font-size: var(--text-xs);
@@ -90,12 +98,12 @@
   }
 </style>
 
-<% reactions = notifications.map(&:record) %>
-<% actors = reactions.map(&:user).uniq %>
-<% reactable = reactions.first.reactable %>
+<% newest = notifications.max_by(&:created_at) %>
+<% records = notifications.map(&:record) %>
+<% actors = records.map(&:user).uniq %>
 <% names = actors.first(2).map(&:name) %>
 <% names << t(".others", count: actors.size - 2) if actors.size > 2 %>
-<% newest = notifications.max_by(&:created_at) %>
+<% target = newest.target %>
 
 <div class="notification">
   <%= link_to notification_path(newest), class: "open", data: {turbo_frame: "_top"} do %>
@@ -108,13 +116,22 @@
     <span class="text">
       <span>
         <span class="actors"><%= names.to_sentence %></span>
-        <%= t(".reacted") %>
-        <span class="kinds">
-          <%= render partial: "reactions/icon", collection: reactions.map(&:kind).uniq, as: :kind %>
-        </span>
-        <%= t(".to_your_#{reactable.model_name.element}") %>
+        <% if records.first.is_a?(Reaction) %>
+          <%= t(".reacted") %>
+          <span class="kinds">
+            <%= render partial: "reactions/icon", collection: records.map(&:kind).uniq, as: :kind %>
+          </span>
+          <%= t(".to_your_#{target.model_name.element}") %>
+        <% elsif target.reply.user_id == newest.recipient_id %>
+          <%= t(".commented_on_your_reply") %>
+        <% else %>
+          <%= t(".commented_on_reply", author: target.reply.user.name) %>
+        <% end %>
       </span>
-      <span class="where"><%= t(".in", title: reactable.question.localized_title(current_ui.content_locale)) %></span>
+      <% if records.first.is_a?(Comment) %>
+        <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).to_plain_text.truncate(140) %></span>
+      <% end %>
+      <span class="where"><%= t(".in", title: newest.question.localized_title(current_ui.content_locale)) %></span>
       <time class="time" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>
     </span>
   <% end %>
