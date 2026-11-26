@@ -3,5 +3,7 @@ FactoryBot.define do
     user
     reactable factory: :reply
     kind { "like" }
+
+    notifiable
   end
 end

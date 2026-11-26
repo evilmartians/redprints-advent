@@ -9,7 +9,7 @@ describe "Notifications" do
 
   specify "user opens a reaction notification" do
     bob = create(:user, name: "Bob")
-    ReactionNotifier.with(record: create(:reaction, reactable: reply, user: bob, kind: "heart")).deliver
+    deliver(:reaction, reactable: reply, user: bob, kind: "heart")
 
     visit root_path
 

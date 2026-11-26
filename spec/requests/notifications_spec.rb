@@ -5,11 +5,11 @@ describe "/notifications" do
   let(:reply) { create(:reply, question:, user:) }
   let_it_be(:another_user) { create(:user, name: "Bob") }
 
-  let!(:notification) { ReactionNotifier.with(record: create(:reaction, reactable: reply, user: another_user)).deliver.notifications.first }
+  let!(:notification) { deliver(:reaction, reactable: reply, user: another_user).notifications.first }
 
   before do
     other_reply = create(:reply, question:)
-    ReactionNotifier.with(record: create(:reaction, reactable: other_reply, user:)).deliver
+    deliver(:reaction, reactable: other_reply, user:)
   end
 
   describe "GET /" do
@@ -24,7 +24,7 @@ describe "/notifications" do
       populate do |n|
         create_list(:reply, n, question:).each do |other_reply|
           comment = create(:comment, reply: other_reply, user:)
-          ReactionNotifier.with(record: create(:reaction, reactable: comment, user: create(:user, :with_avatar))).deliver
+          deliver(:reaction, reactable: comment, user: create(:user, :with_avatar))
         end
       end
 

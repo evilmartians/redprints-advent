@@ -114,6 +114,7 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 - Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
 - To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`.
 - Set the time with `travel_to`.
+- Create notifications with the `deliver` strategy: `deliver(:reaction, reactable:)` creates the record and delivers its notifier (`ReactionNotifier`; another one with `via: MentionNotifier`), and returns the Noticed event. A factory of a record with a notifier includes the `notifiable` trait (`spec/factories/notifiable.rb`).
 - Make sure that a new test can fail: break the code once and run the test.
 
 ### Request specs

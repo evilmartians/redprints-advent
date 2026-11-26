@@ -8,9 +8,9 @@ describe User::NotificationFeed do
   let(:feed) { described_class.new(user) }
 
   before_all do
-    travel_to(3.hours.ago) { ReactionNotifier.with(record: create(:reaction, reactable: reply)).deliver }
-    travel_to(2.hours.ago) { ReactionNotifier.with(record: create(:reaction, reactable: comment)).deliver }
-    travel_to(1.hour.ago) { ReactionNotifier.with(record: create(:reaction, reactable: reply, kind: "heart")).deliver }
+    travel_to(3.hours.ago) { deliver(:reaction, reactable: reply) }
+    travel_to(2.hours.ago) { deliver(:reaction, reactable: comment) }
+    travel_to(1.hour.ago) { deliver(:reaction, reactable: reply, kind: "heart") }
   end
 
   describe "#groups" do
