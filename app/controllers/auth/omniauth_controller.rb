@@ -21,7 +21,7 @@ module Auth
     private
 
     def user_params
-      {email: omniauth.info.email, name: omniauth.info.name || omniauth.info.nickname, avatar: omniauth.info.image, ui_settings: current_ui}
+      {email: omniauth.info.email, name: omniauth.info.name || omniauth.info.nickname, nickname: omniauth.info.nickname, avatar: omniauth.info.image, ui_settings: current_ui}
     end
 
     def omniauth_params

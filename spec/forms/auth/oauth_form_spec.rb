@@ -15,6 +15,12 @@ describe Auth::OAuthForm do
           .and change(User::OAuthProvider.where(uid: "test-uid", provider: "test-provider").joins(:user).merge(new_user_scope), :count).by(1)
       end
 
+      it "uses the provider's login as the nickname" do
+        params[:nickname] = "Alien42"
+
+        expect(form.save.nickname).to eq("alien42")
+      end
+
       it "fills the user settings" do
         params[:ui_settings] = User::UISettings.from_locale("es-MX")
 

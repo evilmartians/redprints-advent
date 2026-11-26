@@ -16,12 +16,23 @@ class User < ApplicationRecord
   attribute :ui_settings, User::UISettings.to_type
 
   normalizes :email, with: -> { it.strip.downcase }
+  normalizes :nickname, with: -> { it.strip.downcase }
 
-  validates :name, :email, presence: true
-  validates :email, uniqueness: true
+  before_validation :assign_available_nickname, on: :create
+
+  validates :name, :email, :nickname, presence: true
+  validates :email, :nickname, uniqueness: true
+  validates :nickname, format: {with: /\A[a-z0-9_-]+\z/}, length: {maximum: 30}
   validates :ui_settings, store_model: {merge_errors: true}
 
   def notification_feed = NotificationFeed.new(self)
 
   def notification_settings = NotificationSettings.new(notification_bits)
+
+  private
+
+  def assign_available_nickname
+    self.nickname = (nickname.presence || email.to_s.split("@").first).to_s.parameterize(separator: "_").presence || "user"
+    self.nickname += SecureRandom.random_number(1000..9999).to_s if User.exists?(nickname:)
+  end
 end

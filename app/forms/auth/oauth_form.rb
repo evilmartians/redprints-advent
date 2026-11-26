@@ -7,6 +7,7 @@ module Auth
     attribute :email
     attribute :avatar
     attribute :name, default: proc { "" }
+    attribute :nickname
     attribute :ui_settings, default: proc { {} }
 
     before_validation do
@@ -22,7 +23,7 @@ module Auth
       creds = User::OAuthProvider.find_by(provider:, uid:)
       return creds.user if creds
 
-      @user = User.create_with(name:, ui_settings:).find_or_create_by!(email:)
+      @user = User.create_with(name:, nickname:, ui_settings:).find_or_create_by!(email:)
       user.regenerate_auth_token if user.auth_token.blank?
       user.oauth_providers.create_or_find_by!(provider:, uid:)
       user

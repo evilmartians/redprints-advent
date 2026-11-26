@@ -24,6 +24,20 @@ describe "/profile" do
       expect(user.ui_settings).to have_attributes(content_locale: "es", week_start: 0)
     end
 
+    specify "nickname" do
+      form_params[:nickname] = "kraken"
+
+      is_expected.to redirect_to("/profile/edit")
+      expect(user.reload.nickname).to eq("kraken")
+    end
+
+    specify "taken nickname" do
+      create(:user, nickname: "kraken")
+      form_params[:nickname] = "kraken"
+
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
     context "with invalid params" do
       before { form_params[:name] = "" }
 

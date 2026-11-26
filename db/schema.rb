@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_26_124949) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_26_191325) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -160,8 +160,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_124949) do
     t.string "auth_token"
     t.boolean "admin", default: false, null: false
     t.integer "notification_bits", default: 0, null: false
+    t.string "nickname", null: false
     t.index ["auth_token"], name: "index_users_on_auth_token", unique: true, where: "auth_token IS NOT NULL"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["nickname"], name: "index_users_on_nickname", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

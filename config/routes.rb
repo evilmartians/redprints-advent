@@ -51,6 +51,8 @@ Rails.application.routes.draw do
 
   resources :reactions, only: [:destroy]
 
+  get "people/@:nickname", to: "people#show", as: :person, constraints: {nickname: /[a-z0-9_-]+/}
+
   resources :notifications, only: [:index, :show, :destroy] do
     collection do
       delete "/" => "notifications#destroy_all"

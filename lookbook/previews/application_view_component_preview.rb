@@ -14,7 +14,7 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   def viewer = @viewer ||= build_user(name: "Eve", avatar: "alien.jpeg", id: 900_100)
 
   def build_user(name: "Alice", email: "alice@example.com", avatar: nil, id: nil)
-    User.new(name:, email:).tap do |user|
+    User.new(name:, email:, nickname: name.parameterize(separator: "_")).tap do |user|
       user.avatar.attach(fixture_blob(avatar)) if avatar
       user.id = id
     end

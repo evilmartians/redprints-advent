@@ -31,6 +31,8 @@ en:
     formats:
       # Dec 3, 4:05 PM
       reply: "%b %-d, %-l:%M %p"
+      # November 2026
+      month_year: "%B %Y"
   auth:
     signed_in: "Signed in successfully"
     providers:
@@ -72,6 +74,8 @@ en:
       title: "Profile"
       settings: "Settings"
       name: "Name"
+      nickname: "Nickname"
+      nickname_hint: "Your public profile:"
       content_locale: "Content language"
       week_start: "First day of the week"
       save: "Save"
@@ -155,6 +159,14 @@ en:
       cancel: "Cancel"
     destroy:
       deleted: "Your comment is deleted"
+  people:
+    show:
+      replies: "Recent answers"
+      no_replies: "No answers yet"
+    header:
+      joined: "Joined %{date}"
+    reply:
+      day: "Day %{day} ·"
   notifications:
     bell:
       title: "Notifications"

@@ -1,5 +1,8 @@
 <%# locals: (reactable:, kind:, reactions:, readonly:, mine:, pressed:, count:) -%>
 
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+
 <%# herb:slots client %>
 <%# herb:state (pressed_reaction: pressed, reaction_count: count) %>
 
@@ -124,6 +127,11 @@
       gap: var(--space-2);
       font-size: var(--text-sm);
       color: var(--color-text);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 </style>
@@ -147,10 +155,10 @@
   <% if reactions.any? %>
     <div class="who" role="tooltip">
       <% reactions.each do |reaction| %>
-        <div class="user">
+        <%= link_to person_path(reaction.user.nickname), class: "user" do %>
           <%= render "users/avatar", user: reaction.user, size: :sm %>
           <span><%= reaction.user.name %></span>
-        </div>
+        <% end %>
       <% end %>
     </div>
   <% end %>

@@ -133,6 +133,7 @@
     --avatar-lg: calc(var(--space) * 16);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
+    --height-preview: calc(var(--space) * 64);
     --divider-width: calc(var(--space) * 32);
     --divider-thickness: var(--space-1);
 

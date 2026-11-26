@@ -27,6 +27,11 @@
       font-size: var(--text-sm);
     }
 
+    .hint {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+    }
+
     .section {
       display: grid;
       gap: var(--space-4);
@@ -79,6 +84,15 @@
         <% current_user.errors.full_messages_for(:name).each do |message| %>
           <p class="field-error"><%= message %></p>
         <% end %>
+      </div>
+
+      <div class="field">
+        <%= f.label :nickname, t(".nickname") %>
+        <%= f.text_field :nickname, required: true, autocapitalize: "none", spellcheck: false, "aria-invalid": current_user.errors.include?(:nickname) %>
+        <% current_user.errors.full_messages_for(:nickname).each do |message| %>
+          <p class="field-error"><%= message %></p>
+        <% end %>
+        <p class="hint"><%= t(".nickname_hint") %> <%= link_to person_url(current_user.nickname_was || current_user.nickname), person_path(current_user.nickname_was || current_user.nickname) %></p>
       </div>
 
       <%= f.fields_for :ui_settings, current_ui do |s| %>
