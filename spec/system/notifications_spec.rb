@@ -57,4 +57,38 @@ describe "Notifications" do
 
     expect(page).to have_current_path(question_path(question))
   end
+
+  specify "user follows a person and gets notified about their answers" do
+    bob = create(:user, name: "Bob", nickname: "bob")
+
+    visit person_path("bob")
+
+    click_on "Follow"
+
+    expect(page).to have_button "Following"
+
+    new_question = create(:question, title: "Song of the year")
+    deliver(:reply, question: new_question, user: bob, body: "<p>Bohemian Rhapsody</p>")
+
+    visit root_path
+
+    click_on "Notifications"
+
+    within "#notifications" do
+      expect(page).to have_text "Bob answered"
+      expect(page).to have_text "Song of the year"
+
+      click_on "Bob answered"
+    end
+
+    expect(page).to have_current_path(question_path(new_question))
+    expect(page).to have_text "Bohemian Rhapsody"
+
+    visit edit_profile_path
+
+    click_on "Following"
+
+    expect(page).to have_current_path(edit_profile_path)
+    expect(page).to have_text "You do not follow anyone yet"
+  end
 end

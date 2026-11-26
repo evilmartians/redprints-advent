@@ -79,6 +79,7 @@ en:
       content_locale: "Content language"
       week_start: "First day of the week"
       save: "Save"
+      followees: "You follow"
       notifications: "Notifications"
       accounts: "Connected accounts"
       connected: "Connected"
@@ -87,6 +88,8 @@ en:
       disconnect: "Disconnect"
     update:
       updated: "Profile updated"
+    followees:
+      empty: "You do not follow anyone yet. Follow people on their profile pages."
     notification_settings:
       questions: "Email me when a question opens"
       reactions: "Notify me when someone reacts to my posts"
@@ -160,11 +163,14 @@ en:
     destroy:
       deleted: "Your comment is deleted"
   people:
-    show:
+    profile:
       replies: "Recent answers"
       no_replies: "No answers yet"
     header:
       joined: "Joined %{date}"
+    follow:
+      follow: "Follow"
+      following: "Following"
     reply:
       day: "Day %{day} ·"
   notifications:
@@ -185,6 +191,7 @@ en:
       to_your_comment: "to your comment"
       commented_on_your_reply: "commented on your reply"
       commented_on_reply: "commented on %{author}’s reply"
+      answered: "answered"
       in: "in “%{title}”"
       ago: "%{time} ago"
       mark_read: "Mark as read"

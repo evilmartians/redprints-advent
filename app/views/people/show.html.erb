@@ -1,42 +1,4 @@
 <% content_for :title, @user.name %>
+<% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
 
-<style scoped>
-  @layer components {
-    .person {
-      display: grid;
-      gap: var(--space-8);
-      max-width: var(--width-content);
-      margin-inline: auto;
-      padding-block: var(--space-8);
-    }
-
-    .replies {
-      display: grid;
-      gap: var(--space-4);
-    }
-
-    .title {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg-leading);
-      font-weight: 600;
-    }
-
-    .empty {
-      color: var(--color-text-secondary);
-    }
-  }
-</style>
-
-<section class="person">
-  <%= render "people/header", user: @user %>
-
-  <div class="replies">
-    <h2 class="title"><%= t(".replies") %></h2>
-
-    <% if @replies.present? %>
-      <%= render partial: "people/reply", collection: @replies %>
-    <% else %>
-      <p class="empty"><%= t(".no_replies") %></p>
-    <% end %>
-  </div>
-</section>
+<%= render "people/profile", user: @user, following: @following, replies: @replies %>

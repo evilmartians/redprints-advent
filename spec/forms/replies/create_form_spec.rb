@@ -19,6 +19,14 @@ describe Replies::CreateForm do
       expect { form.save }.to change(user.reply_subscriptions.active, :count).by(1)
     end
 
+    specify "notifies the followers of the author" do
+      follower = create(:user)
+      follower.follows.create!(followee: user)
+
+      expect { form.save }.to change(follower.notifications, :count).by(1)
+        .and not_change(user.notifications, :count)
+    end
+
     context "without body" do
       let(:body) { "" }
 

@@ -122,6 +122,8 @@
             <%= render partial: "reactions/icon", collection: records.map(&:kind).uniq, as: :kind %>
           </span>
           <%= t(".to_your_#{target.model_name.element}") %>
+        <% elsif records.first.is_a?(Reply) %>
+          <%= t(".answered") %>
         <% elsif target.reply.user_id == newest.recipient_id %>
           <%= t(".commented_on_your_reply") %>
         <% else %>

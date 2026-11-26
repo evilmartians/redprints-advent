@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_26_191325) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_26_201150) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -140,6 +140,15 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_191325) do
     t.index ["user_id"], name: "index_reply_subscriptions_on_user_id"
   end
 
+  create_table "user_follows", force: :cascade do |t|
+    t.integer "follower_id", null: false
+    t.integer "followee_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["followee_id"], name: "index_user_follows_on_followee_id"
+    t.index ["follower_id", "followee_id"], name: "index_user_follows_on_follower_id_and_followee_id", unique: true
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.string "provider", null: false
     t.string "uid", null: false
@@ -177,5 +186,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_191325) do
   add_foreign_key "replies", "users"
   add_foreign_key "reply_subscriptions", "replies"
   add_foreign_key "reply_subscriptions", "users"
+  add_foreign_key "user_follows", "users", column: "followee_id"
+  add_foreign_key "user_follows", "users", column: "follower_id"
   add_foreign_key "user_oauth_providers", "users"
 end

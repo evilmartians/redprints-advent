@@ -1,4 +1,6 @@
 class ProfilesController < ApplicationController
+  before_action :load_followees, only: [:edit, :update]
+
   def edit
   end
 
@@ -11,6 +13,10 @@ class ProfilesController < ApplicationController
   end
 
   private
+
+  def load_followees
+    @followees = current_user.followees.with_attached_avatar.order(:name)
+  end
 
   def profile_params
     params.expect(user: [:name, :nickname, ui_settings: [:content_locale, :week_start]])

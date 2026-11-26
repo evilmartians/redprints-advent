@@ -11,6 +11,7 @@ module Notifications
 
       render_as_viewer(groups: [
         [build_reaction_notification(reactable: reply, user: bob, created_at: 5.minutes.ago, id: 900_501)],
+        [build_reply_notification(reply: build_reply(user: carol), created_at: 20.minutes.ago, id: 900_701)],
         [
           build_reaction_notification(reactable: reply, user: carol, kind: "heart", created_at: 2.hours.ago, id: 900_502),
           build_reaction_notification(reactable: reply, user: dave, kind: "like", created_at: 3.hours.ago, id: 900_503),

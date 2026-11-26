@@ -51,7 +51,10 @@ Rails.application.routes.draw do
 
   resources :reactions, only: [:destroy]
 
-  get "people/@:nickname", to: "people#show", as: :person, constraints: {nickname: /[a-z0-9_-]+/}
+  scope "people/@:nickname", constraints: {nickname: /[a-z0-9_-]+/} do
+    get "/", to: "people#show", as: :person
+    resource :follow, only: [:create, :destroy], module: :people, as: :person_follow
+  end
 
   resources :notifications, only: [:index, :show, :destroy] do
     collection do

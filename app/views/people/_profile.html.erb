@@ -1,0 +1,55 @@
+<%# locals: (user:, following:, replies:, followable: user != current_user) -%>
+
+<style scoped>
+  @layer components {
+    .person {
+      display: grid;
+      gap: var(--space-8);
+      max-width: var(--width-content);
+      margin-inline: auto;
+      padding-block: var(--space-8);
+    }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .replies {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .title {
+      font-size: var(--text-lg);
+      line-height: var(--text-lg-leading);
+      font-weight: 600;
+    }
+
+    .empty {
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<section class="person">
+  <div class="top">
+    <%= render "people/header", user: user %>
+    <% if followable %>
+      <%= render "people/follow", user: user, following: following %>
+    <% end %>
+  </div>
+
+  <div class="replies">
+    <h2 class="title"><%= t(".replies") %></h2>
+
+    <% if replies.present? %>
+      <%= render partial: "people/reply", collection: replies %>
+    <% else %>
+      <p class="empty"><%= t(".no_replies") %></p>
+    <% end %>
+  </div>
+</section>

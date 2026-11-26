@@ -27,6 +27,9 @@ describe "/notifications" do
           deliver(:reaction, reactable: comment, user: create(:user, :with_avatar))
           create(:subscription, reply: other_reply, user:)
           deliver(:comment, reply: other_reply, user: create(:user, :with_avatar))
+          followee = create(:user, :with_avatar)
+          user.follows.create!(followee:)
+          deliver(:reply, question:, user: followee)
         end
       end
 

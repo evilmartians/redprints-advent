@@ -8,6 +8,10 @@ class User < ApplicationRecord
   has_many :reply_subscriptions, class_name: "Reply::Subscription", dependent: :delete_all
   has_many :notifications, as: :recipient, dependent: :destroy, class_name: "Noticed::Notification"
   has_many :oauth_providers, dependent: :delete_all
+  has_many :follows, class_name: "User::Follow", foreign_key: :follower_id, inverse_of: :follower, dependent: :delete_all
+  has_many :followees, through: :follows
+  has_many :reverse_follows, class_name: "User::Follow", foreign_key: :followee_id, inverse_of: :followee, dependent: :delete_all
+  has_many :followers, through: :reverse_follows
 
   has_one_attached :avatar do |attachable|
     attachable.variant :thumb, resize_to_fill: [128, 128]

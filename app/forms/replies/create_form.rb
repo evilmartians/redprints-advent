@@ -5,6 +5,7 @@ module Replies
     attribute :body
 
     validate :reply_is_valid
+    after_commit :notify_followers
 
     attr_reader :question, :user, :locale, :reply
 
@@ -30,6 +31,10 @@ module Replies
 
     def reply_is_valid
       merge_errors!(reply) unless reply.valid?
+    end
+
+    def notify_followers
+      ReplyNotifier.with(record: reply).deliver
     end
   end
 end

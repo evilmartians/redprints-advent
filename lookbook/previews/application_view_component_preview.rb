@@ -70,6 +70,12 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     end
   end
 
+  def build_reply_notification(reply:, created_at: 1.hour.ago, id: 900_700)
+    ReplyNotifier::Notification.new(event: ReplyNotifier.new(record: reply), recipient: viewer, recipient_id: viewer.id, created_at:).tap do |notification|
+      notification.id = id
+    end
+  end
+
   def image_html(filename) = ActionText::Attachment.from_attachable(fixture_blob(filename)).to_html
 
   def build_repliers
