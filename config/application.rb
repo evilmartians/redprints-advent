@@ -80,6 +80,7 @@ module RedprintsAdvent
     end
 
     config.solid_queue.connects_to = {database: {writing: :queue}}
+    config.solid_queue.silence_polling = true
     config.mission_control.jobs.base_controller_class = "AdminController"
     config.mission_control.jobs.http_basic_auth_enabled = false
 
