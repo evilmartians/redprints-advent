@@ -1,0 +1,25 @@
+<%# locals: (user:) -%>
+
+<style scoped>
+  @layer components {
+    .options {
+      display: grid;
+      gap: var(--space-3);
+    }
+  }
+</style>
+
+<%= form_with scope: :notification_settings, url: profile_notification_settings_path, method: :patch, class: "form" do |f| %>
+  <div class="options">
+    <label class="checkbox">
+      <%= f.check_box :no_questions, {checked: !user.notification_settings.no_questions?}, "0", "1" %>
+      <%= t(".questions") %>
+    </label>
+    <label class="checkbox">
+      <%= f.check_box :no_reactions, {checked: !user.notification_settings.no_reactions?}, "0", "1" %>
+      <%= t(".reactions") %>
+    </label>
+  </div>
+
+  <%= f.submit t(".save"), class: "button" %>
+<% end %>

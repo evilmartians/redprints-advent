@@ -10,7 +10,9 @@ describe Question::PublishJob do
     today_question = create(:question, publish_date: "#{year}-12-04", active: false)
     create(:question, publish_date: "#{year}-12-05", active: false)
 
-    create_list(:user, 2)
+    create(:user, notification_bits: 0)
+    create(:user, notification_bits: User::NotificationSettings::NO_REACTIONS)
+    create(:user, notification_bits: User::NotificationSettings::NO_QUESTIONS)
 
     travel_to Time.utc(year, 12, 3, 23, 5, 0) do
       expect { described_class.perform_now }.to change(Question.active, :count).by(1)

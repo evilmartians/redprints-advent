@@ -21,4 +21,6 @@ class User < ApplicationRecord
   validates :ui_settings, store_model: {merge_errors: true}
 
   def notification_feed = NotificationFeed.new(self)
+
+  def notification_settings = NotificationSettings.new(notification_bits)
 end

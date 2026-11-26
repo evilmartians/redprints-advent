@@ -5,6 +5,8 @@ class Question
         question.update!(active: true)
 
         User.find_each do |user|
+          next if user.notification_settings.no_questions?
+
           QuestionMailer.with(user:, question:).published.deliver_later
         end
       end

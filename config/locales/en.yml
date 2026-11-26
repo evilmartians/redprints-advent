@@ -75,6 +75,7 @@ en:
       content_locale: "Content language"
       week_start: "First day of the week"
       save: "Save"
+      notifications: "Notifications"
       accounts: "Connected accounts"
       connected: "Connected"
       not_connected: "Not connected"
@@ -82,6 +83,12 @@ en:
       disconnect: "Disconnect"
     update:
       updated: "Profile updated"
+    notification_settings:
+      questions: "Email me when a question opens"
+      reactions: "Notify me when someone reacts to my posts"
+      save: "Save"
+      update:
+        updated: "Notification settings updated"
     oauth_providers:
       create:
         connected: "%{provider} account connected"

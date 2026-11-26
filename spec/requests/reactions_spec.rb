@@ -19,6 +19,12 @@ describe "/reactions" do
       expect { request }.to change(reply.user.notifications, :count).by(1)
     end
 
+    specify "when the author turned off reaction notifications" do
+      reply.user.update!(notification_bits: User::NotificationSettings::NO_REACTIONS)
+
+      expect { request }.not_to change(Noticed::Notification, :count)
+    end
+
     specify "with own reply" do
       reply.update!(user:)
 

@@ -28,6 +28,7 @@ Rails.application.routes.draw do
 
   resource :profile, only: [:edit, :update] do
     resources :oauth_providers, only: [:destroy], module: :profiles
+    resource :notification_settings, only: [:update], module: :profiles
   end
 
   draw :dev
