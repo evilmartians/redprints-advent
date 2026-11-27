@@ -1,29 +1,6 @@
 {
   "ignored_warnings": [
     {
-      "warning_type": "Remote Code Execution",
-      "warning_code": 24,
-      "fingerprint": "4d461992c6462348b07c69e6406325b19a94044f165f16f96a439fcdf2a747c7",
-      "check_name": "UnsafeReflection",
-      "message": "Unsafe reflection method `constantize` called on parameter value",
-      "file": "app/controllers/reactions_controller.rb",
-      "line": 20,
-      "link": "https://brakemanscanner.org/docs/warning_types/remote_code_execution/",
-      "code": "params[:reactable].classify.constantize",
-      "render_path": null,
-      "location": {
-        "type": "method",
-        "class": "ReactionsController",
-        "method": "set_reactable"
-      },
-      "user_input": "params[:reactable].classify",
-      "confidence": "High",
-      "cwe_id": [
-        470
-      ],
-      "note": "False negative: we use default route params, params[:reactable] is controlled by us"
-    },
-    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "c9d708ef37341ad8967192a6bfbba11657a31fdc999e3a99ed4b692a67c94ab6",
@@ -40,6 +17,29 @@
         "method": "create"
       },
       "user_input": "params.require(:auth_magic_link)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "False negative (.from calls no SQL)"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "673fe6fb7a4e1f8a919d578a62656cf54876f72f931f52067fce73954c7b4a9f",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/comments_controller.rb",
+      "line": 4,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Comments::CreateForm.with(:reply => Reply.active.find(params[:reply_id]), :user => current_user, :locale => current_ui.content_locale).from(params.require(:comment))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CommentsController",
+        "method": "create"
+      },
+      "user_input": "params.require(:comment)",
       "confidence": "Medium",
       "cwe_id": [
         89
@@ -68,6 +68,52 @@
         352
       ],
       "note": ""
+    },
+    {
+      "warning_type": "Remote Code Execution",
+      "warning_code": 24,
+      "fingerprint": "4d461992c6462348b07c69e6406325b19a94044f165f16f96a439fcdf2a747c7",
+      "check_name": "UnsafeReflection",
+      "message": "Unsafe reflection method `constantize` called on parameter value",
+      "file": "app/controllers/reactions_controller.rb",
+      "line": 20,
+      "link": "https://brakemanscanner.org/docs/warning_types/remote_code_execution/",
+      "code": "params[:reactable].classify.constantize",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ReactionsController",
+        "method": "set_reactable"
+      },
+      "user_input": "params[:reactable].classify",
+      "confidence": "High",
+      "cwe_id": [
+        470
+      ],
+      "note": "False negative: we use default route params, params[:reactable] is controlled by us"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "84c0d76dd85de9bb1f08331d06ebded824ed7f6f35edd6373fbb534da5eda22f",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/replies_controller.rb",
+      "line": 4,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Replies::CreateForm.with(:question => Question.active.find(params[:question_id]), :user => current_user, :locale => current_ui.content_locale).from(params.require(:reply))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "RepliesController",
+        "method": "create"
+      },
+      "user_input": "params.require(:reply)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "False negative (.from calls no SQL)"
     }
   ],
   "brakeman_version": "8.1.1"
