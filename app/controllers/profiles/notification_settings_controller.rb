@@ -1,7 +1,7 @@
 module Profiles
   class NotificationSettingsController < ApplicationController
     def update
-      notification_bits = User::NotificationSettings.bits_from_hash(params.expect(notification_settings: [:no_questions, :no_reactions]))
+      notification_bits = User::NotificationSettings.bits_from_hash(params.expect(notification_settings: [:no_questions, :no_reactions, :no_digest]))
       current_user.update!(notification_bits:)
 
       redirect_to edit_profile_path, notice: t(".updated")

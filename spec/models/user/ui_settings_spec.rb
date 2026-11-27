@@ -7,7 +7,20 @@ describe User::UISettings do
     end
   end
 
+  describe "#ui_locale" do
+    it "falls back to the default when the config no longer has the stored locale" do
+      expect(described_class.new(ui_locale: "de").ui_locale).to eq("en")
+    end
+  end
+
   describe ".from_locale" do
+    it "picks a supported UI locale" do
+      AppConfig.with(ui_locales: %w[en de]) do
+        expect(described_class.from_locale("de-AT").ui_locale).to eq("de")
+        expect(described_class.from_locale("fr-FR").ui_locale).to eq("en")
+      end
+    end
+
     it "picks the content locale and the first day of the week" do
       settings = described_class.from_locale("es-MX")
 

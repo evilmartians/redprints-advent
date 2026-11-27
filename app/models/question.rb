@@ -24,6 +24,7 @@ class Question < ApplicationRecord
   scope :december, -> { where(publish_date: AppConfig.advent_dates) }
   scope :active, -> { where(active: true) }
   scope :with_user_info, WithUserQuery
+  scope :unvisited_by, ->(user, since:) { active.where(publish_date: since.to_date.next_day..).where.not(id: user.question_visits.select(:question_id)) }
 
   def visit!(user)
     user_visits.upsert({user_id: user.id, updated_at: Time.current}, unique_by: [:question_id, :user_id])

@@ -24,6 +24,15 @@ describe "/profile" do
       expect(user.ui_settings).to have_attributes(content_locale: "es", week_start: 0)
     end
 
+    specify "UI locale" do
+      AppConfig.with(ui_locales: %w[en de]) do
+        form_params[:ui_settings][:ui_locale] = "de"
+
+        is_expected.to redirect_to("/profile/edit")
+        expect(user.reload.ui_settings.ui_locale).to eq("de")
+      end
+    end
+
     specify "nickname" do
       form_params[:nickname] = "kraken"
 

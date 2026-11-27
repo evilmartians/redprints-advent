@@ -1,6 +1,41 @@
 require "rails_helper"
 
 describe ApplicationController do
+  context "UI locale" do
+    controller do
+      skip_authentication
+
+      def index
+        render plain: I18n.locale
+      end
+    end
+
+    around { |ex| AppConfig.with(ui_locales: %w[en de], &ex) }
+
+    it "uses the default UI locale" do
+      get :index
+
+      expect(response.body).to eq("en")
+    end
+
+    it "uses a supported language from Accept-Language" do
+      request.headers["Accept-Language"] = "de-DE"
+
+      get :index
+
+      expect(response.body).to eq("de")
+    end
+
+    it "uses the user settings" do
+      user = create(:user, ui_settings: {ui_locale: "de"})
+      cookies.signed[:session_token] = user.auth_token
+
+      get :index
+
+      expect(response.body).to eq("de")
+    end
+  end
+
   context "Personalized" do
     controller do
       skip_authentication

@@ -76,6 +76,7 @@ en:
       name: "Name"
       nickname: "Nickname"
       nickname_hint: "Your public profile:"
+      ui_locale: "Interface language"
       content_locale: "Content language"
       week_start: "First day of the week"
       save: "Save"
@@ -93,6 +94,7 @@ en:
     notification_settings:
       questions: "Email me when a question opens"
       reactions: "Notify me when someone reacts to my posts"
+      digest: "Email me a digest of new questions and answers from people I follow"
       save: "Save"
       update:
         updated: "Notification settings updated"
@@ -111,6 +113,15 @@ en:
       subject: "%{app}: day %{day} is open!"
       title: "Day %{day} is open"
       link: "Answer the question of day %{day}"
+  digest_mailer:
+    missed:
+      subject: "%{app}: what you missed"
+      title: "What you missed"
+      questions: "New questions"
+      replies: "New answers from people you follow"
+      day: "Day %{day}: %{title}"
+      link: "Open the calendar"
+      settings: "You get this email every two days. Turn it off in your profile settings."
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"

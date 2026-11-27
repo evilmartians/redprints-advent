@@ -27,6 +27,21 @@ describe Question do
     end
   end
 
+  describe ".unvisited_by" do
+    let_it_be(:user) { create(:user) }
+
+    around { |ex| travel_to(Time.zone.local(AppConfig.advent_year, 12, 10, 9), &ex) }
+
+    specify "active questions opened after the day of `since` and not visited" do
+      fresh = create(:question, publish_day: 9)
+      create(:question, publish_day: 8)
+      create(:question, publish_day: 10, active: false)
+      create(:question, publish_day: 11).visit!(user)
+
+      expect(described_class.unvisited_by(user, since: 2.days.ago)).to eq([fresh])
+    end
+  end
+
   describe "#publish_date" do
     specify "ensures uniqueness" do
       create(:question, publish_day: "12")

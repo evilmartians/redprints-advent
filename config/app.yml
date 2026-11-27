@@ -21,7 +21,7 @@ default: &default
 
   # Content locales: the languages of questions, replies, and their translations.
   # The first one is the default (the original language of questions).
-  # The UI language is a separate setting: the files in config/locales.
+  # The UI language is a separate setting: see ui_locales.
   content_locales:
     - en # English
     - es # Spanish
@@ -32,6 +32,11 @@ default: &default
     - ja # Japanese
     - pt # Portuguese
     - zh # Chinese
+
+  # UI locales: the languages of the interface (each one needs its file in config/locales).
+  # The first one is the default. With more than one, users pick the UI language on the profile page.
+  ui_locales:
+    - en # English
 
   # Who can create an account via OAuth (GitHub, Google):
   #   open: anyone

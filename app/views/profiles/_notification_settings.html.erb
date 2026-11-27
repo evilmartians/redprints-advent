@@ -19,6 +19,10 @@
       <%= f.check_box :no_reactions, {checked: !user.notification_settings.no_reactions?}, "0", "1" %>
       <%= t(".reactions") %>
     </label>
+    <label class="checkbox">
+      <%= f.check_box :no_digest, {checked: !user.notification_settings.no_digest?}, "0", "1" %>
+      <%= t(".digest") %>
+    </label>
   </div>
 
   <%= f.submit t(".save"), class: "button" %>

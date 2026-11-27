@@ -24,4 +24,12 @@ describe User::NotificationSettings do
       expect(described_class.new(described_class::NO_QUESTIONS)).not_to be_no_reactions
     end
   end
+
+  describe "#no_digest?" do
+    specify do
+      expect(described_class.new(0)).not_to be_no_digest
+      expect(described_class.new(described_class::NO_DIGEST)).to be_no_digest
+      expect(described_class.new(described_class::NO_REACTIONS)).not_to be_no_digest
+    end
+  end
 end

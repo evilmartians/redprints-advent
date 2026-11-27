@@ -97,6 +97,13 @@
       </div>
 
       <%= f.fields_for :ui_settings, current_ui do |s| %>
+        <% if AppConfig.multiple_ui_locales? %>
+          <div class="field">
+            <%= s.label :ui_locale, t(".ui_locale") %>
+            <%= s.select :ui_locale, AppConfig.ui_locales.map { [CLDRLite.language_name(it), it] } %>
+          </div>
+        <% end %>
+
         <div class="field">
           <%= s.label :content_locale, t(".content_locale") %>
           <%= s.select :content_locale, AppConfig.content_locales.map { [CLDRLite.language_name(it), it] } %>

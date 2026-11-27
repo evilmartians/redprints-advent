@@ -15,6 +15,7 @@ class Reply < ApplicationRecord
   translates :body
 
   scope :latest, LatestQuery
+  scope :missed_from_followees, MissedFromFolloweesQuery
   scope :active, -> { joins(:question).merge(Question.active) }
 
   validates :body, presence: true
