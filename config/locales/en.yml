@@ -216,9 +216,9 @@ en:
         confetti: "Celebrate"
         robot: "Beep boop"
   questions:
-    index:
+    calendar:
       title: "December %{year}"
-    show:
+    question:
       back: "Back to calendar"
       answers:
         zero: "Answers"

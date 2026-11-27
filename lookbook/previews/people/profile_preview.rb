@@ -1,6 +1,7 @@
 module People
   class ProfilePreview < ApplicationViewComponentPreview
     self.default_preview_template = "people/profile_preview/default"
+    layout "lookbook/page_preview"
 
     # @!group States
     def default = render_as_viewer(user: bob, following: false, replies:)

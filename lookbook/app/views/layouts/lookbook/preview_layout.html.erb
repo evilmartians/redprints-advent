@@ -9,7 +9,11 @@
 
   <body>
     <main class="container main">
-      <%= yield %>
+      <% if params.dig(:lookbook, :display, :viewport) == "mobile" && params[:_frame].blank? %>
+        <%= render "lookbook/phone" %>
+      <% else %>
+        <%= yield %>
+      <% end %>
     </main>
   </body>
 </html>

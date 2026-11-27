@@ -64,6 +64,7 @@ linter:
     style-no-literal-values:
       exclude:
         - lookbook/app/views/layouts/lookbook/mailer_preview.html.erb
+        - lookbook/app/views/lookbook/_phone.html.erb
 
   # # Exit with error code when diagnostics of this severity or higher are present
   # # Valid values: error (default), warning, info, hint

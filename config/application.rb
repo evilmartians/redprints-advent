@@ -93,7 +93,7 @@ module RedprintsAdvent
       config.paths["app/controllers"] << Rails.root.join("lookbook/app/controllers")
       config.view_component.previews.paths << Rails.root.join("lookbook/previews")
       config.lookbook.preview_controller = "LookbookController"
-      config.lookbook.preview_display_options = {theme: %w[light dark]}
+      config.lookbook.preview_display_options = {theme: %w[light dark], viewport: %w[desktop mobile]}
     end
   end
 end

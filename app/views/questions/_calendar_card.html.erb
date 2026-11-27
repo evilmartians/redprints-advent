@@ -92,6 +92,18 @@
       view-transition-name: var(--title-transition);
     }
 
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .star {
+      display: flex;
+      font-size: var(--icon-sm);
+      color: var(--color-indicator);
+    }
+
     .repliers {
       display: flex;
       align-items: center;
@@ -127,14 +139,23 @@
     <div class="overlay">
       <span class="number"><%= date.day %></span>
       <h3 class="title"><%= question.localized_title(current_ui.content_locale) %></h3>
-      <% if question.replies_count.positive? %>
-        <div class="repliers">
-          <div class="avatars">
-            <% question.latest_replies.each do |reply| %>
-              <span class="stacked"><%= render "users/avatar", user: reply.user, size: :sm %></span>
-            <% end %>
-          </div>
-          <span><%= question.replies_count %></span>
+      <% if question.replies_count.positive? || answered %>
+        <div class="meta">
+          <% if question.replies_count.positive? %>
+            <div class="repliers">
+              <div class="avatars">
+                <% question.latest_replies.each do |reply| %>
+                  <span class="stacked"><%= render "users/avatar", user: reply.user, size: :sm %></span>
+                <% end %>
+              </div>
+              <span><%= question.replies_count %></span>
+            </div>
+          <% else %>
+            <span></span>
+          <% end %>
+          <% if answered %>
+            <span class="star"><%= svg "tabler/filled/star" %></span>
+          <% end %>
         </div>
       <% else %>
         <span></span>
