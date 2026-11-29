@@ -5,8 +5,6 @@ x-app: &app
       RUBY_VERSION: '4.0.10'
   image: redprints-advent-dev:1.0.1
   working_dir: ${PWD}
-  environment: &env
-    RAILS_ENV: ${RAILS_ENV:-}
   tmpfs:
     - /tmp:exec # exec is needed for some CLIs (e.g., tailwindcss)
     - ${PWD}/tmp/pids
@@ -38,7 +36,6 @@ x-backend: &backend
     - ./.bashrc:/root/.bashrc:ro
     - ./lefthook-local.stub.yml:/${PWD}/lefthook-local.yml:ro
   environment: &backend_environment
-    <<: *env
     MALLOC_ARENA_MAX: 2
     WEB_CONCURRENCY: ${WEB_CONCURRENCY:-0}
     SOLID_QUEUE_IN_PUMA: 1
