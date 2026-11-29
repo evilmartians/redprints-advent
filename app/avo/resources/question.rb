@@ -12,17 +12,27 @@ class Avo::Resources::Question < Avo::BaseResource
 
   class TranslateAction < Avo::BaseAction
     self.name = "Translate"
-    self.message = "Translates the title and the body into all the content languages with the LLM. It replaces the translations and corrects the original language."
+    self.message = "Translates the title and the body into all the content languages with the LLM. It replaces the translations and corrects the original language in about a minute."
 
     def handle(query:, **)
-      failed = query.select do |question|
-        TranslatorAgent.translate!(question, to: AppConfig.content_locales)
-        false
-      rescue RubyLLM::Error, ActiveRecord::RecordInvalid
-        true
-      end
+      query.each { Question::TranslateJob.perform_later(it) }
 
-      failed.empty? ? succeed("Translated") : error("Could not translate: #{failed.map(&:title).to_sentence}")
+      succeed "Translating. Reload the page in a minute."
+    end
+  end
+
+  class GenerateCoverAction < Avo::BaseAction
+    self.name = "Generate cover"
+    self.message = "Generates a new cover with the LLM from the title, the body, and your instructions. The new cover replaces the current one in about a minute."
+
+    def fields
+      field :prompt, as: :textarea, help: "Extra instructions for the image (optional)"
+    end
+
+    def handle(query:, fields:, **)
+      query.each { Question::GenerateCoverJob.perform_later(it, fields[:prompt]) }
+
+      succeed "Generating the cover. Reload the page in a minute."
     end
   end
 
@@ -48,5 +58,6 @@ class Avo::Resources::Question < Avo::BaseResource
   def actions
     action PublishAction
     action TranslateAction
+    action GenerateCoverAction
   end
 end

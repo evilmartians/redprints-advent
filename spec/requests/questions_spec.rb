@@ -17,7 +17,7 @@ describe "/questions" do
     end
 
     it "shows only active questions" do
-      create(:question, title: "Not yet", active: false)
+      create(:question, title: "Not yet", active: false, publish_day: 2)
 
       is_expected.to have_http_status(:ok)
       expect(response.body).not_to include("Not yet")

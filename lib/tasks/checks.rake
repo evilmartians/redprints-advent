@@ -12,7 +12,7 @@ namespace :checks do
   namespace :llm do
     desc "Check the cover model (LLMConfig.cover_*) with a short text request, no image generation"
     task :cover, [:prompt] => [:environment] do |_t, args|
-      message = RubyLLM.chat(**LLMConfig.cover_config).with_max_output_tokens(10).ask(
+      message = RubyLLM.chat(model: LLMConfig.cover_model).with_max_output_tokens(10).ask(
         args.fetch(:prompt) + "\n" \
        "Respond with a single word (10 chars max)"
       )

@@ -9,7 +9,7 @@
           <% @field.attribute_names.select { translation.fields[it].present? }.each do |name| %>
             <div class="grid gap-1">
               <span class="text-sm"><%= @field.record.class.human_attribute_name(name) %></span>
-              <div class="lexxy-content"><%= @field.rich_text?(name) ? sanitized(translation.fields[name]) : translation.fields[name] %></div>
+              <div class="lexxy-field lexxy-content"><%= @field.rich_text?(name) ? sanitized(translation.fields[name]) : translation.fields[name] %></div>
             </div>
           <% end %>
         </section>

@@ -7,7 +7,9 @@
           <div class="grid gap-1">
             <%= label_tag input_name(locale, name), @field.record.class.human_attribute_name(name), class: "text-sm" %>
             <% if @field.rich_text?(name) %>
-              <%= helpers.rich_textarea_tag input_name(locale, name), @field.translated_value(locale, name), attachments: "false", class: "lexxy-content" %>
+              <div class="lexxy-field relative block w-full">
+                <%= helpers.rich_textarea_tag input_name(locale, name), @field.translated_value(locale, name), attachments: "false", class: "lexxy-content" %>
+              </div>
             <% else %>
               <%= text_field_tag input_name(locale, name), @field.translated_value(locale, name), class: classes("w-full") %>
             <% end %>
