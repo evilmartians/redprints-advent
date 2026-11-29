@@ -95,5 +95,7 @@ module RedprintsAdvent
       config.lookbook.preview_controller = "LookbookController"
       config.lookbook.preview_display_options = {theme: %w[light dark], viewport: %w[desktop mobile]}
     end
+
+    config.turbo.signed_stream_verifier_key = AnyCable.config.secret
   end
 end

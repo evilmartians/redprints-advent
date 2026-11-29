@@ -51,6 +51,66 @@ files:
   source: layered-rails-skills@3.1.0
   source_sha: 2e34670e5d558bdebd6a29fb8bd35526e66feae50bb1a0a7560079c770f1e822
   installed_at: '2026-11-18T09:24:20Z'
+- path: ".claude/skills/anycable-rails/SKILL.md"
+  artifact: skill
+  source: anycable-rails-core@1.6.2
+  source_sha: b9e38fddad748518005372e23cac0bdf73c37350942a2c2c053f8ab57f77bb6a
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/deployment.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 4c69ab18600c9b81c90ff18eee54bd16c023345bce773d6c20929855538a2d51
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/hotwire.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 57c607462a673e8707382d99c5bf7b2e2c127eadf52ae811b471c52216216530
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/installation.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: d42a77f76b794f6c9f06ffbb5c564bd3a45ee347fd14618140288b0195f5255a
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/live-checks.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 192e72aee77391f998b80f80f1d2aaa7240ca1060e25b00d8d81c5b6d1e6d6a8
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/personalization.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 92bab4373728c88d1c8595853688bd9d4afa71d20065459969a478e9b036a1bc
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/presence.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 61f154c95f8a6c20687ec4406dca345892326423b440423a1815a8b03e3366fa
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/realtime-features.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 10065cae9f6204e6be48c627811972531ab539cab50b0c03d5e25292a3f7bd4e
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/testing.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 8e2d78e5646d2506550655d57279216d394c8515a34e0de7c8a1d38fbaa66b23
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/references/troubleshooting.md"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: d0e7edf71c0d917f59ff62c61d7ef6ae11658d00186bcf66dde7f85094412629
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/scenarios/channel.yml"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 0abe23656d6d998a8d38dbeb3b5242326c596acf102e524cb021cd98041bd16f
+  installed_at: '2026-11-29T20:26:19Z'
+- path: ".claude/skills/anycable-rails/scenarios/signed-stream.yml"
+  artifact: skill_support
+  source: anycable-rails-core@1.6.2
+  source_sha: 20645a94600098342574d65e7409f7581b586592d8618ad7e42d6228756ba183
+  installed_at: '2026-11-29T20:26:19Z'
 - path: ".claude/skills/anyway-config/SKILL.md"
   artifact: skill
   source: anyway_config@2.9.1

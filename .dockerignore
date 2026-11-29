@@ -49,3 +49,6 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Ignore the development AnyCable server config (production uses ANYCABLE_* env vars).
+/anycable.toml

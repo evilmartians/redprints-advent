@@ -47,3 +47,4 @@ db/test
 .hyperdrive/discover_cache.json
 .zed/
 /config/credentials/*.key
+bin/dist

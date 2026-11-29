@@ -1,2 +1,4 @@
 #!/usr/bin/env ruby
+ENV["ANYCABLE_IN_PUMA"] ||= "1"
+
 exec "./bin/rails", "server", *ARGV

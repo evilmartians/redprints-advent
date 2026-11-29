@@ -34,6 +34,9 @@ port ENV.fetch("PORT", 3000)
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
 
+# Run the AnyCable server together with Puma (keep it before Solid Queue: Puma runs the stop hooks in this order)
+plugin :anycable if ENV["ANYCABLE_IN_PUMA"]
+
 if ENV["SOLID_QUEUE_IN_PUMA"]
   plugin :solid_queue
 
