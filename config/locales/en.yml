@@ -215,6 +215,14 @@ en:
         bulb: "Insightful"
         confetti: "Celebrate"
         robot: "Beep boop"
+  translations:
+    content:
+      translate: "Translate"
+      translating: "Translating…"
+      translated: "Translated from %{language}"
+      show_original: "Show original"
+  errors:
+    llm_unavailable: "The AI service is not available right now. Try again later."
   questions:
     calendar:
       title: "December %{year}"

@@ -41,10 +41,12 @@ Rails.application.routes.draw do
   resources :questions, only: [:show] do
     resources :replies, only: [:create, :update, :destroy], shallow: true do
       resources :reactions, only: [:create], defaults: {reactable: "reply"}
+      resource :translation, only: [:create], defaults: {localizable: "reply"}
       resource :subscription, only: [:create, :destroy], module: :replies
 
       resources :comments, only: [:create, :update, :destroy] do
         resources :reactions, only: [:create], defaults: {reactable: "comment"}
+        resource :translation, only: [:create], defaults: {localizable: "comment"}
       end
     end
   end

@@ -53,13 +53,13 @@ day_3_question = Question.create!(
 day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")
 
 # Replies
-Reply.create!(
+alice_reply = Reply.create!(
   body: "<p>Here is my first photo: breakfast on January 1st!</p><p>🍳</p>",
   question: day_1_question,
   user: alice
 )
 
-Reply.create!(
+bob_reply = Reply.create!(
   body: "I visited the <strong>Hermitage</strong>, highly recommend it",
   question: day_2_question,
   user: bob
@@ -68,5 +68,20 @@ Reply.create!(
 Reply.create!(
   body: "I have a tradition: I take no photos on the first day of the year 😁",
   question: day_1_question,
+  user: carol
+)
+
+# Comments in other languages (the "Translate" button shows them in the reader's language)
+Comment.create!(
+  body: "<p>¡Qué buena pinta! Yo empecé el año con churros y chocolate 🍫</p>",
+  original_locale: "es",
+  reply: alice_reply,
+  user: bob
+)
+
+Comment.create!(
+  body: "<p>Эрмитаж — мой любимый музей! Обязательно загляните в зал импрессионистов.</p>",
+  original_locale: "ru",
+  reply: bob_reply,
   user: carol
 )

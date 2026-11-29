@@ -43,6 +43,9 @@ gem "pretender"
 # Notifications [https://github.com/excid3/noticed]
 gem "noticed", "~> 3.2"
 
+# LLM-backed features [https://rubyllm.com/]
+gem "ruby_llm", "~> 2.2"
+
 # UI previews at /dev/lookbook [https://lookbook.build]
 gem "lookbook", ">= 2.2.0", require: false
 # Preview helpers for Lookbook (render partials with templates) [https://github.com/palkan/view_component-contrib]
@@ -132,6 +135,7 @@ group :test do
   gem "test-prof"
   gem "with_model"
   gem "n_plus_one_control"
+  gem "ruby_llm-test"
 
   # System tests
   gem "capybara"

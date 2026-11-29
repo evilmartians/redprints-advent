@@ -112,8 +112,8 @@
     <% end %>
   </div>
 
-  <div class="content">
-    <%= reply.localized_rich_body(current_ui.content_locale) %>
+  <div class="content" id="<%= dom_id(reply, :content) %>">
+    <%= render "translations/content", record: reply %>
   </div>
 
   <% if editable %>

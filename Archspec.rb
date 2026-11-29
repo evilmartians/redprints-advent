@@ -9,6 +9,7 @@ architecture :layered, layers: {
     app/jobs/**/*.rb
   ],
   application: %w[
+    app/agents/**/*.rb
     app/forms/**/*.rb
     app/mailers/**/*.rb
     app/notifiers/**/*.rb

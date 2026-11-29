@@ -88,6 +88,57 @@ describe Localizable do
           expect(rich_record).not_to respond_to(:localized_body)
         end
       end
+
+      describe "#translatable_fields" do
+        it "returns the HTML of a rich text field" do
+          expect(rich_record.translatable_fields).to eq([{name: "body", value: "<p>This is <strong>test</strong></p>"}])
+        end
+      end
+
+      describe "an update of a translatable field" do
+        it "drops the translations of a rich text field" do
+          rich_record.update!(body: "<p>New text</p>")
+
+          expect(rich_record.reload.translations).to be_empty
+        end
+      end
+    end
+  end
+
+  describe "#translatable_fields" do
+    it "returns the plain fields" do
+      expect(record.translatable_fields).to eq([{name: "body", value: "This is test"}])
+    end
+  end
+
+  describe "#add_translated_field" do
+    it "adds a field to the translation into the locale" do
+      record.add_translated_field("body", "Das ist ein Test", "de")
+      record.add_translated_field("body", "Это проверка", "ru")
+      record.save!
+
+      expect(record.reload.localized_body("de")).to eq("Das ist ein Test")
+      expect(record.localized_body("ru")).to eq("Это проверка")
+    end
+  end
+
+  describe "an update of a translatable field" do
+    it "drops the translations" do
+      record.update!(body: "New text")
+
+      expect(record.reload.translations).to be_empty
+    end
+
+    it "keeps the translations when they change too" do
+      record.update!(body: "New text", translations: [{locale: "ru", fields: {body: "Новый текст"}}])
+
+      expect(record.reload.translations.map(&:locale)).to eq(%w[ru])
+    end
+
+    it "keeps the translations when another field changes" do
+      record.update!(name: "Bar")
+
+      expect(record.reload.translations.map(&:locale)).to eq(%w[ru])
     end
   end
 end

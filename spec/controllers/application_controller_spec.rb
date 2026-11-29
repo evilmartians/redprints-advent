@@ -1,6 +1,34 @@
 require "rails_helper"
 
 describe ApplicationController do
+  context "LLM errors" do
+    controller do
+      def index
+        raise RubyLLM::ServiceUnavailableError, "Overloaded"
+      end
+    end
+
+    let(:user) { create(:user) }
+
+    before { cookies.signed[:session_token] = user.auth_token }
+
+    it "redirects back with an alert" do
+      request.headers["Referer"] = "http://test.host/questions/1"
+
+      get :index
+
+      expect(response).to redirect_to("http://test.host/questions/1")
+      expect(flash[:alert]).to eq(I18n.t("errors.llm_unavailable"))
+    end
+
+    it "updates the flash with a Turbo Stream" do
+      get :index, format: :turbo_stream
+
+      expect(response).to have_http_status(:service_unavailable)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+    end
+  end
+
   context "UI locale" do
     controller do
       skip_authentication

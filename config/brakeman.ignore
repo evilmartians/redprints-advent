@@ -114,6 +114,52 @@
         89
       ],
       "note": "False negative (.from calls no SQL)"
+    },
+    {
+      "warning_type": "Dynamic Render Path",
+      "warning_code": 15,
+      "fingerprint": "d02a607b62cfbbe1a62121370b71e692893def97ae4b946ba0d705711ace0391",
+      "check_name": "Render",
+      "message": "Render path contains parameter value",
+      "file": "app/controllers/translations_controller.rb",
+      "line": 8,
+      "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
+      "code": "render(action => \"#{(params[:localizable].classify.constantize.all or params[:localizable].classify.constantize.joins(:question).merge(Question.active)).find(params[(params[:localizable].classify.constantize.model_name.singular_route_key + \"_id\")]).model_name.plural}/translations/create\", {})",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "TranslationsController",
+        "method": "create"
+      },
+      "user_input": "params[:localizable].classify.constantize.all",
+      "confidence": "Medium",
+      "cwe_id": [
+        22
+      ],
+      "note": "False negative: we use default route params, params[:localizable] is controlled by us"
+    },
+    {
+      "warning_type": "Remote Code Execution",
+      "warning_code": 24,
+      "fingerprint": "6bec328746f61b85373fc66a4a3abe4942797088645e17337ec2f4ad5e5dc28d",
+      "check_name": "UnsafeReflection",
+      "message": "Unsafe reflection method `constantize` called on parameter value",
+      "file": "app/controllers/translations_controller.rb",
+      "line": 20,
+      "link": "https://brakemanscanner.org/docs/warning_types/remote_code_execution/",
+      "code": "params[:localizable].classify.constantize",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "TranslationsController",
+        "method": "set_localizable"
+      },
+      "user_input": "params[:localizable].classify",
+      "confidence": "High",
+      "cwe_id": [
+        470
+      ],
+      "note": "False negative: we use default route params, params[:localizable] is controlled by us"
     }
   ],
   "brakeman_version": "8.1.1"

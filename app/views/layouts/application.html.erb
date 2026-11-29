@@ -31,7 +31,7 @@
       <%= render "layouts/impersonation", user: current_user %>
     <% end %>
     <%= render "layouts/header" %>
-    <%= render "layouts/flash" %>
+    <div id="flash"><%= render "layouts/flash" %></div>
 
     <main class="container main">
       <%= yield %>

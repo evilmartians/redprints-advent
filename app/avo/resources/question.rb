@@ -10,6 +10,22 @@ class Avo::Resources::Question < Avo::BaseResource
     end
   end
 
+  class TranslateAction < Avo::BaseAction
+    self.name = "Translate"
+    self.message = "Translates the title and the body into all the content languages with the LLM. It replaces the translations and corrects the original language."
+
+    def handle(query:, **)
+      failed = query.select do |question|
+        TranslatorAgent.translate!(question, to: AppConfig.content_locales)
+        false
+      rescue RubyLLM::Error, ActiveRecord::RecordInvalid
+        true
+      end
+
+      failed.empty? ? succeed("Translated") : error("Could not translate: #{failed.map(&:title).to_sentence}")
+    end
+  end
+
   self.default_sort_column = :publish_date
   self.default_sort_direction = :desc
 
@@ -31,5 +47,6 @@ class Avo::Resources::Question < Avo::BaseResource
 
   def actions
     action PublishAction
+    action TranslateAction
   end
 end
