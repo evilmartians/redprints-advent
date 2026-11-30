@@ -16,7 +16,7 @@ Run the commands from the project root. For the Docker setup (dip, and how agent
 - **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
 - **Check architecture**: `bundle exec archspec check`
 
-Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec on `pre-push`. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
+Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec, the Lookbook previews check, and Brakeman on `pre-push`. A check runs only when the files of its `glob` change. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks on the changed and the new files (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
 
 ## Dev URLs
 
@@ -56,7 +56,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 - Models do not read `Current` and do not get the `request` or `params`. The controller extracts plain values from the request and passes them as explicit arguments (`User::UISettings.from_locale(locale)`, `question.localized_title(current_ui.content_locale)`).
 - Do not put business logic in controllers. Controllers are HTTP glue.
 - Do not invent methods on existing classes when Rails has a convention for it (attribute defaults, `normalizes`, model validations, `find_or_create_by`). Inline a private method that only one caller uses.
-- A form object does one operation and follows the reference form objects (MA, CFP, anycable-saaqs). It does not answer questions for controllers (no `registered?`) and does not switch between operations (no `connecting?`). A different operation gets its own form or its own controller action, or a plain model call when one model update is enough (connect an OAuth account: `current_user.oauth_providers.find_or_create_by`).
+- A form object does one operation and follows the form object pattern of the `layered-rails` skill (`.claude/skills/layered-rails/references/patterns/form-objects.md`), as `Replies::CreateForm` does. It does not answer questions for controllers (no `registered?`) and does not switch between operations (no `connecting?`). A different operation gets its own form or its own controller action, or a plain model call when one model update is enough (connect an OAuth account: `current_user.oauth_providers.find_or_create_by`).
 - Models keep data, not presentation. Store raw values (for example, a day number, not a day name).
 - Fix an archspec violation in the code. Do not suppress it.
 
@@ -90,7 +90,7 @@ Read [STYLE.md](STYLE.md) before you change a template or a stylesheet. Short ve
 - No `capture`: extract reusable markup into a partial (`shared/`). Do not make a helper for logic that only one template uses.
 - Icons: the `svg` helper of `avo-icons` (Tabler set).
 
-**Previews.** Lookbook previews live in `lookbook/previews/`, in the folder of the partial (`users/avatar_preview.rb` for `users/_avatar`). A preview class (`ApplicationViewComponentPreview`) has one method for each state, grouped with `# @!group`; each method calls `render_with(...)`, and the `<name>_preview/default.html.erb` template renders the partial with these locals. Build the records in memory with the helpers of `ApplicationViewComponentPreview` (`build_user`, `build_question`, `build_reply`); do not read the development database (an exception: the digest email preview reads it, as in MA, because its mailer loads the records by id). Email previews inherit `ApplicationMailerPreview` (`render_email`). The core styles (buttons, form controls, design tokens) have previews in `lookbook/previews/core/`, with one template for each scenario (`core/buttons_preview/variants.html.erb`); the tokens previews read the token names from `tokens.css`. When you add a global class or a token group, update these previews. When you add a partial or a new state of it, add or update its preview, and run `bin/rails lookbook:spec`. The "theme" display option in Lookbook switches light and dark, and the "viewport" option shows a preview in a phone-sized frame (mobile). A page (the calendar, the question page, the profile) has a partial with the page body and a whole-page preview with `layout "lookbook/page_preview"` (the app header around the page).
+**Previews.** Lookbook previews live in `lookbook/previews/`, in the folder of the partial (`users/avatar_preview.rb` for `users/_avatar`). A preview class (`ApplicationViewComponentPreview`) has one method for each state, grouped with `# @!group`; each method calls `render_with(...)`, and the `<name>_preview/default.html.erb` template renders the partial with these locals. Build the records in memory with the helpers of `ApplicationViewComponentPreview` (`build_user`, `build_question`, `build_reply`); do not read the development database (an exception: the digest email preview reads it, because its mailer loads the records by id). Email previews inherit `ApplicationMailerPreview` (`render_email`). The core styles (buttons, form controls, design tokens) have previews in `lookbook/previews/core/`, with one template for each scenario (`core/buttons_preview/variants.html.erb`); the tokens previews read the token names from `tokens.css`. When you add a global class or a token group, update these previews. When you add a partial or a new state of it, add or update its preview, and run `bin/rails lookbook:spec`. The "theme" display option in Lookbook switches light and dark, and the "viewport" option shows a preview in a phone-sized frame (mobile). A page (the calendar, the question page, the profile) has a partial with the page body and a whole-page preview with `layout "lookbook/page_preview"` (the app header around the page).
 
 Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the UI/CSS model (a new token group, a new pattern), update STYLE.md.
 
@@ -168,6 +168,25 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 - Do not test Avo itself in the browser.
 - Do not add pending examples.
 - Do not add custom spec helpers for config.
+
+## Reviewing a change
+
+Do these steps before you report a feature or a fix as done.
+
+1. **Run the specs.** The Stop hook does not run them:
+   - `bundle exec rspec`;
+   - `bundle exec rspec spec/system`, when you change a user flow or a page.
+
+   When Brakeman reports a false positive, add it to `config/brakeman.ignore` with a note.
+2. **Make sure that each new test can fail.** Break the code once, run the test, and restore the code.
+3. **Do a layered review.** Run the `layered-rails` review (the `/layered-rails-review` skill, or the `layered-rails-reviewer` agent) on the changed files. In the request, give the design decisions that the user made, so that the review does not argue against them. Apply the fixes, or tell the user why you did not apply a fix. After large fixes, run the review again.
+4. **Use the checklist of the area:**
+   - live features (Turbo Streams, AnyCable): the checklist of the `anycable-rails` skill;
+   - configuration: the `anyway-config` skill;
+   - templates and styles: STYLE.md, and the Lookbook previews of the changed partials;
+   - emails: `app/views/mailers/email.css.spec.md`;
+   - pages with lists: the N+1 tests (see "Testing").
+5. **Report.** Tell the user what you changed, what you checked, what you did not check, and the open questions.
 
 ## Docs style
 

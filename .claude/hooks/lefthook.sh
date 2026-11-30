@@ -18,13 +18,8 @@ fi
 
 export LEFTHOOK_OUTPUT="failure,execution_out"
 
-# All files in the working tree, new files too (`--all-files` gives only the tracked ones)
-file_args=()
-while IFS= read -r file; do
-  [[ -e "$file" ]] && file_args+=(--file "$file")
-done < <(git ls-files --cached --others --exclude-standard)
-
-if ! output=$(lefthook run validate "${file_args[@]}" --no-tty --colors off 2>&1); then
+# The `validate` hook lists the changed and the new files itself (its `files` option in lefthook.yml)
+if ! output=$(lefthook run validate --no-tty --colors off 2>&1); then
   {
     echo "Lefthook checks failed (the \`validate\` hook in lefthook.yml). Fix the problems below, then finish:"
     echo "$output"
