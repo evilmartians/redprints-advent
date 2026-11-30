@@ -1,7 +1,7 @@
 class Question < ApplicationRecord
   include Localizable
 
-  has_many :replies, -> { order(created_at: :asc) }, dependent: :destroy
+  has_many :replies, dependent: :destroy
   has_many :latest_replies, -> { latest(3) }, class_name: "Reply", inverse_of: :question
   has_many :user_visits, dependent: :delete_all
 

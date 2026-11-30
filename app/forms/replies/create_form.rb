@@ -6,6 +6,7 @@ module Replies
 
     validate :reply_is_valid
     after_commit :notify_followers
+    after_commit :broadcast_new_reply
 
     attr_reader :question, :user, :locale, :reply
 
@@ -35,6 +36,12 @@ module Replies
 
     def notify_followers
       ReplyNotifier.with(record: reply).deliver
+    end
+
+    def broadcast_new_reply
+      AnyCable::Rails.broadcasting_to_others do
+        Turbo::StreamsChannel.broadcast_remove_to(question, :replies, target: "new_replies_marker")
+      end
     end
   end
 end

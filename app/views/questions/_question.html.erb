@@ -101,14 +101,17 @@
   <section class="replies">
     <h2 class="answers"><%= t(".answers", count: question.replies_count) %></h2>
 
+    <% unless reply %>
+      <%= render "replies/new", reply: question.replies.new %>
+    <% end %>
+
+    <%= turbo_stream_from question, :replies %>
+    <%= render "questions/new_replies", question: %>
+
     <%= render partial: "replies/reply", collection: replies %>
 
     <% if replies.empty? %>
       <p class="no-answers"><%= t(".no_answers") %></p>
-    <% end %>
-
-    <% unless reply %>
-      <%= render "replies/new", reply: question.replies.new %>
     <% end %>
   </section>
 </article>

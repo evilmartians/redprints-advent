@@ -225,6 +225,8 @@ en:
   errors:
     llm_unavailable: "The AI service is not available right now. Try again later."
   questions:
+    new_replies:
+      show: "New replies"
     calendar:
       title: "December %{year}"
     question:

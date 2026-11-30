@@ -27,11 +27,16 @@ describe Replies::CreateForm do
         .and not_change(user.notifications, :count)
     end
 
+    specify "shows the new replies banner to the other viewers of the question" do
+      expect { form.save }.to have_broadcasted_turbo_stream_to(question, :replies, action: :remove, target: "new_replies_marker")
+    end
+
     context "without body" do
       let(:body) { "" }
 
       specify do
-        expect { form.save }.not_to change(Reply, :count)
+        expect { form.save }.to not_change(Reply, :count)
+          .and not_have_broadcasted_to("#{question.to_gid_param}:replies")
         expect(form.errors).to include(:body)
       end
     end
