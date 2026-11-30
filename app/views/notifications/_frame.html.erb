@@ -1,0 +1,15 @@
+<%# locals: () -%>
+
+<style scoped>
+  @layer components {
+    .loading {
+      padding: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<turbo-frame id="notifications_list" src="<%= notifications_path %>" loading="lazy">
+  <p class="loading"><%= t(".loading") %></p>
+</turbo-frame>

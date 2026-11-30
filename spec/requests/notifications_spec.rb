@@ -47,6 +47,10 @@ describe "/notifications" do
       is_expected.to redirect_to("/questions/#{question.id}")
     end
 
+    specify "updates the bell in the other tabs" do
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
+    end
+
     specify "of a comment" do
       create(:subscription, reply:, user:)
       event = deliver(:comment, reply:, user: another_user)
@@ -66,19 +70,42 @@ describe "/notifications" do
   describe "DELETE /:id" do
     let(:request) { delete notification_path(notification) }
 
+    specify "from the dropdown: updates the bell and the list in the response" do
+      delete notification_path(notification), as: :turbo_stream
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(notification.reload.read_at).to be_present
+    end
+
     specify do
       expect { request }.to change { notification.reload.read_at }.from(nil)
       is_expected.to redirect_to("/notifications")
       expect(response).to have_http_status(:see_other)
+    end
+
+    specify "updates the bell in the other tabs" do
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
     end
   end
 
   describe "DELETE /" do
     let(:request) { delete notifications_path }
 
+    specify "from the dropdown: updates the bell and the list in the response" do
+      delete notifications_path, as: :turbo_stream
+
+      expect(response).to have_http_status(:ok)
+      expect(user.notifications.unread).to be_empty
+    end
+
     specify do
       expect { request }.to change { user.notifications.unread.count }.from(1).to(0)
       is_expected.to redirect_to("/notifications")
+    end
+
+    specify "updates the bell in the other tabs" do
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
     end
   end
 end

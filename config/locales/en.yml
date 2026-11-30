@@ -187,6 +187,7 @@ en:
   notifications:
     bell:
       title: "Notifications"
+    frame:
       loading: "Loading notifications…"
     list:
       title: "Notifications"

@@ -26,6 +26,9 @@ development:
 # https://docs.anycable.io/rails/getting_started?id=testing-with-anycable
 test:
   <<: *default
+  secret: "test"
+  # System specs run the AnyCable server behind Thruster (capybara-thruster, spec/system_helper.rb)
+  websocket_url: "ws://localhost:3002/cable"
 
 production:
   <<: *default

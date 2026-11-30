@@ -50,4 +50,10 @@ Rails.application.configure do
 
   # Precompiled assets for system specs go to public/assets-test, not to public/assets of development
   config.assets.prefix = "/assets-test"
+
+  config.action_cable.mount_path = nil
+
+  config.after_initialize do
+    config.action_cable.url = ActionCable.server.config.url = AnyCable.config.websocket_url
+  end
 end

@@ -139,6 +139,7 @@ group :test do
   gem "with_model"
   gem "n_plus_one_control"
   gem "ruby_llm-test"
+  gem "capybara-thruster"
 
   # System tests
   gem "capybara"

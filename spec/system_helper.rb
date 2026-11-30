@@ -1,14 +1,30 @@
 require "rails_helper"
 
 require "capybara/cuprite"
+require "capybara/thruster"
 require "capybara/email/rspec"
 
 # Don't wait too long in `have_xyz` matchers
 Capybara.default_max_wait_time = 2
 # Specify the port to use (for easier debugging)
 Capybara.server_port = 3002
-# Use Puma with multiple threads to speed up assets serving
-Capybara.server = :puma, {Silent: true, Threads: "5:5"}
+# Run Puma (with multiple threads to speed up assets serving) behind Thruster with the AnyCable server
+Capybara.server = :thruster, {
+  debug: ENV["DEBUG"] == "1",
+  puma_options: {Silent: true, Threads: "5:5"},
+  env: {
+    "ANYCABLE_SECRET" => "test",
+    "ANYCABLE_BROADCAST_ADAPTER" => "http",
+    "ANYCABLE_HTTP_BROADCAST_PORT" => "8090",
+    "ANYCABLE_TURBO_STREAMS" => "true",
+    "ANYCABLE_NORPC" => "true",
+    "ANYCABLE_JWT_FORCE" => "true",
+    "ANYCABLE_PRESETS" => "broker"
+  }
+}
+# Connect AnyCable to the Capybara Thruster server
+AnyCable.config.http_broadcast_url = "http://localhost:8090/_broadcast"
+AnyCable::Rails.extend_adapter!(ActionCable.server.pubsub)
 
 # Make sure host and port are set correctly in the app
 Rails.application.default_url_options[:host] = ActionMailer::Base.default_url_options[:host] = Capybara.server_host

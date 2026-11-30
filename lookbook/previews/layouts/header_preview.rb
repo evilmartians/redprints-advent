@@ -6,7 +6,7 @@ module Layouts
     def guest = render_with
 
     def signed_in
-      LookbookController::Current.user = build_user(avatar: "alien.jpeg")
+      LookbookController::Current.user = build_user(avatar: "alien.jpeg", id: 900_100)
       render_with
     end
     # @!endgroup
