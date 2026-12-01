@@ -1,7 +1,7 @@
 require "rails_helper"
 
 describe PurgeUnattachedBlobsJob do
-  let(:image) { Rails.root.join("spec/fixtures/images/cat.jpeg") }
+  let(:image) { Rails.root.join("spec/fixtures/images/pixel.jpeg") }
 
   it "purges unattached blobs older than two days" do
     old_blob = ActiveStorage::Blob.create_and_upload!(io: image.open, filename: "old.jpeg", record: nil).tap { it.update!(created_at: 3.days.ago) }

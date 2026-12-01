@@ -5,7 +5,7 @@ FactoryBot.define do
     sequence(:nickname) { "user_#{it}" }
 
     trait :with_avatar do
-      avatar { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/cat.jpeg"), "image/jpeg") }
+      avatar { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
     end
   end
 end

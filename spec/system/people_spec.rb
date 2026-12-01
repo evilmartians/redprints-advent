@@ -4,7 +4,7 @@ describe "People" do
   let_it_be(:user) { create(:user, name: "Kraken") }
   let_it_be(:question) { create(:question, title: "Show us your workplace", publish_day: 4) }
   let_it_be(:bob) { create(:user, name: "Bob Cat", nickname: "bob") }
-  let_it_be(:reply) { create(:reply, question:, user: bob, body: "<p>My desk this morning:</p>#{embed_fixture("images/1.jpeg")}") }
+  let_it_be(:reply) { create(:reply, question:, user: bob, body: "<p>My desk this morning:</p>#{embed_fixture("images/pixel.jpeg")}") }
 
   before { sign_in_as(user) }
 

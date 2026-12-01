@@ -15,7 +15,7 @@ FactoryBot.define do
       cover { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/#{cover_path}"), "image/jpeg") }
 
       transient do
-        cover_path { "1.jpeg" }
+        cover_path { "pixel.jpeg" }
       end
     end
   end

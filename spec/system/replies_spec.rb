@@ -22,7 +22,7 @@ describe "Replies" do
       editor.send_keys("My pick is ")
       editor.toggle_command("bold")
       editor.send_keys("Cat is all you need")
-      editor.attach_image(Rails.root.join("spec/fixtures/images/cat.jpeg"))
+      editor.attach_image(Rails.root.join("spec/fixtures/images/pixel.jpeg"))
     end
 
     scroll_to find_button("Save")
