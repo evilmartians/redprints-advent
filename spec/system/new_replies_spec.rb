@@ -19,14 +19,15 @@ describe "Live updates of a question" do
     using_session(:bob) do
       sign_in_as(bob)
       visit question_path(question)
+      expect(page).to have_turbo_stream_connected(question, :live)
 
       click_on "Leave your answer"
       with_editor(".new-reply") { it.send_keys("The Master and Margarita") }
       click_on "Save"
-
-      expect(page).to have_no_button "Leave your answer"
-      expect(page).to have_no_link "New replies"
     end
+
+    expect(page).to have_link "New replies"
+    using_session(:bob) { expect(page).to have_no_link "New replies" }
 
     click_on "New replies"
 
