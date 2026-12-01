@@ -177,6 +177,10 @@ ru:
       subscribed: "Вы подписаны"
       hint: "Получать уведомления о новых комментариях"
   comments:
+    thread:
+      typing_one: "%{name} печатает"
+      typing_two: "%{first} и %{second} печатают"
+      typing_all: "Все печатают"
     comments:
       reply: "Ответить"
       count: "Комментарии (%{count})"

@@ -154,6 +154,7 @@
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;
+    --width-ellipsis: 3ch;
     --height-dropdown: min(70dvh, 32rem);
     --height-lightbox-image: calc(100dvh - var(--space-16));
     --container-padding: var(--space-4);

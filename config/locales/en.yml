@@ -177,6 +177,10 @@ en:
       subscribed: "Subscribed"
       hint: "Get notified about new comments"
   comments:
+    thread:
+      typing_one: "%{name} is typing"
+      typing_two: "%{first} and %{second} are typing"
+      typing_all: "Everyone is typing"
     comments:
       reply: "Reply"
       count: "Comments (%{count})"

@@ -177,6 +177,10 @@ es:
       subscribed: "Suscrito"
       hint: "Recibe avisos de nuevos comentarios"
   comments:
+    thread:
+      typing_one: "%{name} está escribiendo"
+      typing_two: "%{first} y %{second} están escribiendo"
+      typing_all: "Todos están escribiendo"
     comments:
       reply: "Responder"
       count: "Comentarios (%{count})"
