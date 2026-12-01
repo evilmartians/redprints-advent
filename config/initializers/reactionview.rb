@@ -34,3 +34,10 @@ ReActionView.configure do |config|
   # See https://herb-tools.dev/language/scoped-styles
   config.engine.visitors.use(Herb::Engine::ScopedStyle::Visitor.new(deliver: :hoist))
 end
+
+# `<%# herb:region comment %>` numbers the client-state regions of a partial (and of the partials inside it) from
+# its key, not from the render order: a partial that a Turbo Frame or a Turbo Stream renders on its own gets the
+# same region ids as on the page, and does not collide with the regions of the page
+Rails.application.config.after_initialize do
+  ReActionView.config.engine.visitors.use(HerbExt::RegionVisitor.new)
+end
