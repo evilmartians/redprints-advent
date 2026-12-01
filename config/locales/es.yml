@@ -46,6 +46,8 @@ es:
         title: "Iniciar sesión"
         subtitle: "Inicia sesión para abrir el calendario de adviento"
         or: "o recibe un enlace de acceso por correo"
+        about_text: "Un calendario de adviento de preguntas: una pregunta nueva cada día de diciembre. Responde, lee lo que comparten los demás, comenta y conoce un poco mejor a quienes te rodean."
+        about_link: "Más sobre el adviento →"
     magic_links:
       form:
         email: "Correo electrónico"
@@ -146,6 +148,7 @@ es:
     header:
       toggle_theme: "Cambiar tema"
       profile: "Perfil"
+      about: "Acerca de"
       log_out: "Cerrar sesión"
     flash:
       close: "Cerrar"

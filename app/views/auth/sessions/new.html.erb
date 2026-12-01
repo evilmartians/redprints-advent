@@ -1,5 +1,7 @@
 <% content_for :title, t(".title") %>
 
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
   @layer components {
     .auth {
@@ -31,6 +33,27 @@
       font-size: var(--text-sm);
       text-align: center;
     }
+
+    .intro {
+      display: grid;
+      gap: var(--space-2);
+      padding-block-start: var(--space-6);
+      border-block-start: var(--border-thin) solid var(--color-border);
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      line-height: var(--text-sm-leading);
+      text-align: center;
+    }
+
+    .name {
+      color: var(--color-text);
+      font-size: var(--text-base);
+      font-weight: 700;
+    }
+
+    .more {
+      color: var(--color-brand);
+    }
   }
 </style>
 
@@ -45,4 +68,10 @@
   <p class="separator"><%= t(".or") %></p>
 
   <%= render "auth/magic_links/form", form: @magic_link_form %>
+
+  <aside class="intro">
+    <h2 class="name"><%= AppConfig.app_name %></h2>
+    <p><%= t(".about_text") %></p>
+    <%= link_to t(".about_link"), about_path, class: "more" %>
+  </aside>
 </section>

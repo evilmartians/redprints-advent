@@ -46,6 +46,8 @@ en:
         title: "Sign in"
         subtitle: "Sign in to open the advent calendar"
         or: "or get a sign-in link by email"
+        about_text: "An advent calendar of questions: a new question every day in December. Answer, read what others share, comment, and get to know each other a little better."
+        about_link: "More about the advent →"
     magic_links:
       form:
         email: "Email"
@@ -146,6 +148,7 @@ en:
     header:
       toggle_theme: "Toggle theme"
       profile: "Profile"
+      about: "About"
       log_out: "Log out"
     flash:
       close: "Close"

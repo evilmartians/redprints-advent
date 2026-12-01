@@ -78,6 +78,11 @@
     <% end %>
 
     <div class="actions">
+      <%= link_to about_path, class: "toggle", title: t(".about") do %>
+        <%= svg "tabler/outline/help-circle" %>
+        <span class="sr-only"><%= t(".about") %></span>
+      <% end %>
+
       <button type="button" class="toggle" title="<%= t(".toggle_theme") %>" data-controller="theme" data-action="theme#toggle">
         <span class="sun"><%= svg "tabler/outline/sun" %></span>
         <span class="moon"><%= svg "tabler/outline/moon" %></span>

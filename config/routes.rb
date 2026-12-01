@@ -26,6 +26,8 @@ Rails.application.routes.draw do
     post ":provider", to: ->(_env) { [404, {}, ["Not Found"]] }, as: :oauth
   end
 
+  get "about", to: "about#index"
+
   resource :profile, only: [:edit, :update] do
     resources :oauth_providers, only: [:destroy], module: :profiles
     resource :notification_settings, only: [:update], module: :profiles
