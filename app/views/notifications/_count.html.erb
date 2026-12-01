@@ -21,8 +21,6 @@
   }
 </style>
 
-<span id="notifications_count">
-  <% if count.positive? %>
-    <span class="count"><%= (count > 9) ? "9+" : count %></span>
-  <% end %>
-</span>
+<% if count.positive? %>
+  <span class="count"><%= (count > 9) ? "9+" : count %></span>
+<% end %>

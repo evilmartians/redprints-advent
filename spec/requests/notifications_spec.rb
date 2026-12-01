@@ -48,7 +48,7 @@ describe "/notifications" do
     end
 
     specify "updates the bell in the other tabs" do
-      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :update, target: "notifications_count")
     end
 
     specify "of a comment" do
@@ -85,7 +85,7 @@ describe "/notifications" do
     end
 
     specify "updates the bell in the other tabs" do
-      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :update, target: "notifications_count")
     end
   end
 
@@ -105,7 +105,7 @@ describe "/notifications" do
     end
 
     specify "updates the bell in the other tabs" do
-      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
+      expect { request }.to have_broadcasted_turbo_stream_to(user, :notifications, action: :update, target: "notifications_count")
     end
   end
 end

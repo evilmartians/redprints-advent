@@ -119,6 +119,6 @@
   <% end %>
 
   <div class="footer">
-    <%= render "reactions/reactions", reactable: comment, size: :xs %>
+    <div id="<%= dom_id(comment, :reactions) %>"><%= render "reactions/reactions", reactable: comment, size: :xs %></div>
   </div>
 </div>

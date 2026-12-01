@@ -9,8 +9,8 @@ describe ApplicationNotifier do
 
     specify "updates the bell of the recipient" do
       expect { perform_enqueued_jobs { deliver(:reaction, reactable: reply) } }
-        .to have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_count")
-        .and have_broadcasted_turbo_stream_to(user, :notifications, action: :replace, target: "notifications_list")
+        .to have_broadcasted_turbo_stream_to(user, :notifications, action: :update, target: "notifications_count")
+        .and have_broadcasted_turbo_stream_to(user, :notifications, action: :update, target: "notifications")
     end
 
     specify "not for a recipient who turned off the notifications" do

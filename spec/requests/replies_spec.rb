@@ -22,7 +22,7 @@ describe "/replies" do
       expect { subject }.not_to change(Reply, :count)
       is_expected.to have_http_status(:unprocessable_content)
       expect(response.media_type).to eq(Mime[:turbo_stream])
-      expect(response.body).to include('target="form_reply"', "Body can&#39;t be blank")
+      expect(response.body).to include('target="form_container_reply"', "Body can&#39;t be blank")
     end
   end
 

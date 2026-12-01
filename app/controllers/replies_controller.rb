@@ -6,8 +6,8 @@ class RepliesController < ApplicationController
     if form.save
       redirect_to question_path(question)
     else
-      render turbo_stream: turbo_stream.replace(
-        helpers.dom_id(form, :form),
+      render turbo_stream: turbo_stream.update(
+        helpers.dom_id(form, :form_container),
         partial: "replies/form",
         locals: {reply: form}
       ), status: :unprocessable_content
@@ -21,8 +21,8 @@ class RepliesController < ApplicationController
     if reply.update(reply_params)
       redirect_to question_path(question)
     else
-      render turbo_stream: turbo_stream.replace(
-        helpers.dom_id(reply, :form),
+      render turbo_stream: turbo_stream.update(
+        helpers.dom_id(reply, :form_container),
         partial: "replies/form",
         locals: {reply:}
       ), status: :unprocessable_content

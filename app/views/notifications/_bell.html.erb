@@ -54,7 +54,7 @@
 
 <button type="button" class="bell" popovertarget="notifications" title="<%= t(".title") %>">
   <%= svg "tabler/outline/bell" %>
-  <%= render "notifications/count", count: %>
+  <span id="notifications_count"><%= render "notifications/count", count: %></span>
   <span class="sr-only"><%= t(".title") %></span>
 </button>
 

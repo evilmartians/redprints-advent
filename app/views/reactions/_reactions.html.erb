@@ -81,7 +81,7 @@
 <% picked = reactable.reactions.group_by(&:kind) %>
 <% kinds = Reaction.kinds.keys %>
 
-<div class="reactions" id="<%= dom_id(reactable, :reactions) %>" style="--reaction-size: var(--control-<%= size %>); --reaction-gap: var(--space-<%= (size == :xs) ? 1 : 2 %>); --picker-anchor: --<%= dom_id(reactable, :reaction_picker) %>">
+<div class="reactions" style="--reaction-size: var(--control-<%= size %>); --reaction-gap: var(--space-<%= (size == :xs) ? 1 : 2 %>); --picker-anchor: --<%= dom_id(reactable, :reaction_picker) %>">
   <% kinds.each do |kind| %>
     <%# herb:key kind %>
     <% reactions = picked[kind] || [] %>

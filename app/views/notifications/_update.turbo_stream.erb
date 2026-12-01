@@ -1,4 +1,4 @@
 <%# locals: (count:) -%>
 
-<%= turbo_stream.replace "notifications_count", partial: "notifications/count", locals: {count:} %>
-<%= turbo_stream.replace "notifications_list", partial: "notifications/frame" %>
+<%= turbo_stream.update "notifications_count", partial: "notifications/count", locals: {count:} %>
+<%= turbo_stream.update "notifications", partial: "notifications/frame" %>
