@@ -124,7 +124,8 @@
       }
     }
 
-    .item:is(:hover, :has(:focus-visible)) .who {
+    /* The tooltip shows only with people in it (the list is empty until the server confirms your own reaction) */
+    .item:is(:hover, :has(:focus-visible)) .who:has(> *) {
       display: grid;
     }
 

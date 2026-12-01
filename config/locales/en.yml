@@ -150,6 +150,8 @@ en:
       leave_answer: "Leave your answer"
     reply:
       edit: "Edit"
+      edited: "edited"
+      edited_at: "Edited %{time}"
       delete: "Delete"
       confirm_delete: "Delete your answer?"
     destroy:
@@ -165,6 +167,8 @@ en:
       loading: "Loading comments…"
     comment:
       edit: "Edit"
+      edited: "edited"
+      edited_at: "Edited %{time}"
       delete: "Delete"
       confirm_delete: "Delete your comment?"
     form:

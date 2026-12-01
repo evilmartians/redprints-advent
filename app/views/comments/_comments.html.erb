@@ -25,12 +25,17 @@
       background: none;
       color: var(--color-text-secondary);
       font-size: var(--text-sm);
+      line-height: var(--text-sm-leading);
       cursor: pointer;
       transition: var(--transition-colors);
 
       &:hover {
         color: var(--color-text);
       }
+    }
+
+    .label {
+      display: contents;
     }
 
     .panel:is([data-open-comments="false"] *) {

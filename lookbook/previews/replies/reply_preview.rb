@@ -5,6 +5,8 @@ module Replies
     # @!group States
     def default = render_as_viewer(reply: build_reply, editable: false, subscribed: false)
 
+    def edited = render_as_viewer(reply: build_reply(edited_at: Time.zone.local(AppConfig.advent_year, 12, 1, 18, 45)), editable: false, subscribed: false)
+
     def with_avatar = render_as_viewer(reply: build_reply(user: build_user(name: "Bob", avatar: "cat.jpeg")), editable: false, subscribed: false)
 
     def long = render_as_viewer(reply: build_reply(body: "<p>I work from a small room under the roof.</p><p>In winter, it is the warmest room in the house, and I can see the snow on the trees from my desk.</p>"), editable: false, subscribed: false)

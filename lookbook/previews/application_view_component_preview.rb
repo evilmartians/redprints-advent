@@ -34,8 +34,8 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     question
   end
 
-  def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.", reactions: [], comments: [])
-    Reply.new(user:, body:, reactions:, comments:, comments_count: comments.size, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5)).tap do |reply|
+  def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.", reactions: [], comments: [], edited_at: nil)
+    Reply.new(user:, body:, reactions:, comments:, comments_count: comments.size, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5), edited_at:).tap do |reply|
       reply.id = 900_001
       reply.define_singleton_method(:persisted?) { true }
     end
@@ -48,8 +48,8 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     reactions.each.with_index(900_200) { |reaction, id| reaction.id = id }
   end
 
-  def build_comment(user: build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101), body: "Kitchen tables are the best desks!", reactions: [], id: 900_301)
-    Comment.new(user:, body:, reactions:, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 17, 20)).tap do |comment|
+  def build_comment(user: build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101), body: "Kitchen tables are the best desks!", reactions: [], id: 900_301, reply: build_reply, edited_at: nil)
+    Comment.new(user:, body:, reactions:, reply:, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 17, 20), edited_at:).tap do |comment|
       comment.id = id
       comment.define_singleton_method(:persisted?) { true }
       comment.define_singleton_method(:question) { reply&.question }

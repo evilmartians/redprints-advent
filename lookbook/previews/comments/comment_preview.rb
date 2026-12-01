@@ -11,6 +11,8 @@ module Comments
 
     def own = render_as_viewer(comment: build_comment(user: viewer), editable: true)
 
+    def edited = render_as_viewer(comment: build_comment(edited_at: Time.zone.local(AppConfig.advent_year, 12, 1, 18, 45)), editable: false)
+
     def own_with_reactions = render_as_viewer(comment: build_comment(user: viewer, reactions: build_reactions(like: [build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101)], bulb: [build_user(name: "Carol", id: 900_102)])), editable: true)
     # @!endgroup
   end

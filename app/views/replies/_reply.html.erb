@@ -102,6 +102,9 @@
       <span class="name"><%= reply.user.name %></span>
     <% end %>
     <time class="date" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>
+    <% if reply.edited_at %>
+      <span class="date" title="<%= t(".edited_at", time: l(reply.edited_at, format: :reply)) %>"><%= t(".edited") %></span>
+    <% end %>
     <% if editable %>
       <div class="actions">
         <button type="button" class="action" title="<%= t(".edit") %>" data-herb-toggle="editing_reply"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>

@@ -94,6 +94,9 @@
       <span class="name"><%= comment.user.name %></span>
     <% end %>
     <time class="date" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at, format: :reply) %></time>
+    <% if comment.edited_at %>
+      <span class="date" title="<%= t(".edited_at", time: l(comment.edited_at, format: :reply)) %>"><%= t(".edited") %></span>
+    <% end %>
     <% if editable %>
       <div class="actions">
         <button type="button" class="action" title="<%= t(".edit") %>" data-herb-toggle="editing_comment"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>

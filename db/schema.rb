@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_26_201150) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_01_170334) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -56,6 +56,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_201150) do
     t.json "translations", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "edited_at"
     t.index ["reply_id"], name: "index_comments_on_reply_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
@@ -125,6 +126,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_26_201150) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "comments_count", default: 0, null: false
+    t.datetime "edited_at"
     t.index ["question_id", "user_id"], name: "index_replies_on_question_id_and_user_id", unique: true
     t.index ["question_id"], name: "index_replies_on_question_id"
     t.index ["user_id"], name: "index_replies_on_user_id"

@@ -1,4 +1,5 @@
 class Reply < ApplicationRecord
+  include Editable
   include Localizable
 
   belongs_to :question, counter_cache: true

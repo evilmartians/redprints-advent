@@ -14,3 +14,11 @@
     --lexxy-color-link: var(--color-brand);
   }
 }
+
+@layer vendor {
+  /* Lexxy reads the editor height from the `rows` attribute with typed `attr()`. Safari has no typed `attr()` yet and
+     falls back to 8 lines, so set the height for each `rows` value that a form uses */
+  lexxy-editor[rows="3"] {
+    --lexxy-editor-rows: 3lh;
+  }
+}

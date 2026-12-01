@@ -66,6 +66,7 @@ describe "Comments" do
       within "#comment_#{comment.id}" do
         expect(page).to have_css(".content", text: "Read it twice (and loved it)")
         expect(page).to have_no_editor
+        expect(page).to have_css(".author", text: "edited")
       end
 
       accept_confirm do
