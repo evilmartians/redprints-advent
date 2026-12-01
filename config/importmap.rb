@@ -3,6 +3,7 @@
 pin "application"
 pin "cable"
 pin "morphing"
+pin "editor"
 pin "turbo-herb"
 pin_all_from "app/javascript/behaviors", under: "behaviors"
 pin "@hotwired/stimulus", to: "stimulus.min.js"

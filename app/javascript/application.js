@@ -6,6 +6,7 @@ import cable from "cable"
 start(cable, { delayedUnsubscribe: true, requestSocketIDHeader: true })
 
 import "morphing"
+import "editor"
 import "controllers"
 import "reactionview"
 import "turbo-herb"

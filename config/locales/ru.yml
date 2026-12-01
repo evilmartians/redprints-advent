@@ -147,6 +147,14 @@ ru:
       toggle_theme: "Сменить тему"
       profile: "Профиль"
       log_out: "Выйти"
+    flash:
+      close: "Закрыть"
+  shared:
+    lightbox:
+      title: "Просмотр изображения"
+      close: "Закрыть"
+      previous: "Предыдущее"
+      next: "Следующее"
   replies:
     form:
       submit: "Сохранить"

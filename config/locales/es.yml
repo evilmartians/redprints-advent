@@ -147,6 +147,14 @@ es:
       toggle_theme: "Cambiar tema"
       profile: "Perfil"
       log_out: "Cerrar sesión"
+    flash:
+      close: "Cerrar"
+  shared:
+    lightbox:
+      title: "Visor de imágenes"
+      close: "Cerrar"
+      previous: "Anterior"
+      next: "Siguiente"
   replies:
     form:
       submit: "Guardar"

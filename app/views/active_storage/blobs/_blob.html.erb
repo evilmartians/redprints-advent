@@ -23,7 +23,9 @@
 
 <figure class="attachment">
   <% if blob.representable? %>
-    <%= image_tag url_for(blob.representation(resize_to_limit: in_gallery ? [800, 600] : [1024, 768])), alt: blob.try(:caption).presence || "", loading: "lazy", class: "image" %>
+    <a href="<%= url_for(blob.representation(resize_to_limit: [2048, 2048])) %>">
+      <%= image_tag url_for(blob.representation(resize_to_limit: in_gallery ? [800, 600] : [1024, 768])), alt: blob.try(:caption).presence || "", loading: "lazy", class: "image" %>
+    </a>
   <% end %>
   <% if (caption = blob.try(:caption).presence) %>
     <figcaption class="caption"><%= caption %></figcaption>

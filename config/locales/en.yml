@@ -147,6 +147,14 @@ en:
       toggle_theme: "Toggle theme"
       profile: "Profile"
       log_out: "Log out"
+    flash:
+      close: "Close"
+  shared:
+    lightbox:
+      title: "Image viewer"
+      close: "Close"
+      previous: "Previous"
+      next: "Next"
   replies:
     form:
       submit: "Save"

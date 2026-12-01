@@ -2,17 +2,31 @@
 
 <style scoped>
   @layer components {
-    .flash {
+    .flash:popover-open {
+      position: fixed;
+      inset: calc(var(--control-md) + var(--space-8) + var(--space-3)) auto auto 50%;
+      translate: -50% 0;
       display: grid;
       gap: var(--space-2);
-      padding-block: var(--space-4);
+      width: min(var(--width-dropdown), calc(100% - var(--space-8)));
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      overflow: visible;
     }
 
     .message {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-3);
       padding: var(--space-3) var(--space-4);
       border: var(--border-thin) solid var(--color-border);
       border-radius: var(--radius);
-      background-color: var(--color-surface-muted);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-lg);
+      color: var(--color-text);
       font-size: var(--text-sm);
       line-height: var(--text-sm-leading);
     }
@@ -22,16 +36,32 @@
       background-color: var(--color-error-surface);
       color: var(--color-error);
     }
+
+    .close {
+      display: inline-flex;
+      padding: 0;
+      border: none;
+      background: none;
+      color: inherit;
+      font-size: var(--icon-sm);
+      cursor: pointer;
+    }
   }
 </style>
 
 <% if flash[:notice] || flash[:alert] %>
-  <div class="container flash" data-turbo-temporary>
+  <div class="flash" popover="manual" data-toast data-turbo-temporary>
     <% if flash[:notice] %>
-      <p class="message" role="status"><%= flash[:notice] %></p>
+      <div class="message" role="status" data-toast-message data-dismiss-after="5000">
+        <span><%= flash[:notice] %></span>
+        <button type="button" class="close" title="<%= t(".close") %>" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
+      </div>
     <% end %>
     <% if flash[:alert] %>
-      <p class="message alert" role="alert"><%= flash[:alert] %></p>
+      <div class="message alert" role="alert" data-toast-message>
+        <span><%= flash[:alert] %></span>
+        <button type="button" class="close" title="<%= t(".close") %>" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
+      </div>
     <% end %>
   </div>
 <% end %>
