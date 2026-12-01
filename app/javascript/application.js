@@ -12,6 +12,7 @@ import "reactionview"
 
 import { Runtime } from "reactionview"
 import { defineBehaviors } from "behaviors"
+import "herb_ext/turbo_streams"
 
 defineBehaviors(Runtime.start({ state: { debounce: 150 } }))
 import "lexxy"

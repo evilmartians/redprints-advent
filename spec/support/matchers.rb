@@ -8,7 +8,7 @@ module Turbo::HaveBroadcastedToTurboMatcher
     target = target.respond_to?(:to_key) ? ActionView::RecordIdentifier.dom_id(target) : target
 
     have_broadcasted_to(stream_name_from(streamables))
-      .with(a_string_matching(%(turbo-stream action="#{action}" target="#{target}")))
+      .with(a_string_matching(/<turbo-stream(?=[^>]*\saction="#{Regexp.escape(action.to_s)}")(?=[^>]*\starget="#{Regexp.escape(target.to_s)}")/))
   end
 end
 

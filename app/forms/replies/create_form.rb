@@ -40,7 +40,7 @@ module Replies
 
     def broadcast_new_reply
       AnyCable::Rails.broadcasting_to_others do
-        Turbo::StreamsChannel.broadcast_remove_to(question, :replies, target: "new_replies_marker")
+        Turbo::StreamsChannel.broadcast_remove_to(question, :live, target: "new_replies_marker")
       end
     end
   end

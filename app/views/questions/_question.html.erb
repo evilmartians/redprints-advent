@@ -105,7 +105,7 @@
       <%= render "replies/new", reply: question.replies.new %>
     <% end %>
 
-    <%= turbo_stream_from question, :replies %>
+    <%= turbo_stream_from question, :live %>
     <%= render "questions/new_replies", question: %>
 
     <%= render partial: "replies/reply", collection: replies %>

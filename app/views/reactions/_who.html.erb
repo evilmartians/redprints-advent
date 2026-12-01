@@ -1,0 +1,28 @@
+<%# locals: (reactions:) -%>
+
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+
+<style scoped>
+  @layer components {
+    .user {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+</style>
+
+<% reactions.each do |reaction| %>
+  <%= link_to person_path(reaction.user.nickname), class: "user" do %>
+    <%= render "users/avatar", user: reaction.user, size: :sm %>
+    <span><%= reaction.user.name %></span>
+  <% end %>
+<% end %>

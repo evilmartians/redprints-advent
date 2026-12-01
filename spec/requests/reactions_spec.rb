@@ -16,6 +16,11 @@ describe "/reactions" do
       expect(response.media_type).to eq(Mime[:turbo_stream])
     end
 
+    specify "updates the reactions of the other viewers of the question" do
+      expect { request }.to have_broadcasted_turbo_stream_to(question, :live, action: :herb_state, target: "reaction_heart_reply_#{reply.id}")
+        .and have_broadcasted_turbo_stream_to(question, :live, action: :update, target: "who_heart_reply_#{reply.id}")
+    end
+
     specify "notifies the author" do
       expect { request }.to change(reply.user.notifications, :count).by(1)
     end
@@ -29,7 +34,8 @@ describe "/reactions" do
     specify "with own reply" do
       reply.update!(user:)
 
-      expect { request }.not_to change(Reaction, :count)
+      expect { request }.to not_change(Reaction, :count)
+        .and not_have_broadcasted_to("#{question.to_gid_param}:live")
       is_expected.to have_http_status(:unprocessable_content)
     end
 
@@ -59,6 +65,7 @@ describe "/reactions" do
 
     specify do
       expect { request }.to change(comment.reactions.where(user:, kind: "bulb"), :count).by(1)
+        .and have_broadcasted_turbo_stream_to(question, :live, action: :herb_state, target: "reaction_bulb_comment_#{comment.id}")
       is_expected.to have_http_status(:ok)
     end
   end
@@ -70,6 +77,8 @@ describe "/reactions" do
 
     specify do
       expect { request }.to change(Reaction, :count).by(-1)
+        .and have_broadcasted_turbo_stream_to(question, :live, action: :herb_state, target: "reaction_like_reply_#{reply.id}")
+        .and have_broadcasted_to("#{question.to_gid_param}:live").with(a_string_including(%(values="{&quot;reaction_count&quot;:0}")))
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq(Mime[:turbo_stream])
     end
