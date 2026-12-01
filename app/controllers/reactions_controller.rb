@@ -4,15 +4,12 @@ class ReactionsController < ApplicationController
   def create
     reaction = @reactable.reactions.create!(reaction_params.merge(user: current_user))
     ReactionNotifier.with(record: reaction).deliver
-
-    redirect_to question_path(@reactable.question)
   end
 
   def destroy
     reaction = current_user.reactions.find(params[:id])
     reaction.destroy!
-
-    redirect_to question_path(reaction.reactable.question), status: :see_other
+    @reactable = reaction.reactable
   end
 
   private

@@ -8,11 +8,12 @@ describe "/reactions" do
     let(:form_params) { {kind: "heart"} }
     let(:params) { {reaction: form_params} }
 
-    let(:request) { post reply_reactions_path(reply), params: }
+    let(:request) { post reply_reactions_path(reply), params:, headers: {"Accept" => Mime[:turbo_stream].to_s} }
 
     specify do
       expect { request }.to change(reply.reactions.where(user:, kind: "heart"), :count).by(1)
-      is_expected.to redirect_to("/questions/#{question.id}")
+      is_expected.to have_http_status(:ok)
+      expect(response.media_type).to eq(Mime[:turbo_stream])
     end
 
     specify "notifies the author" do
@@ -54,23 +55,23 @@ describe "/reactions" do
 
     let(:params) { {reaction: {kind: "bulb"}} }
 
-    let(:request) { post comment_reactions_path(comment), params: }
+    let(:request) { post comment_reactions_path(comment), params:, headers: {"Accept" => Mime[:turbo_stream].to_s} }
 
     specify do
       expect { request }.to change(comment.reactions.where(user:, kind: "bulb"), :count).by(1)
-      is_expected.to redirect_to("/questions/#{question.id}")
+      is_expected.to have_http_status(:ok)
     end
   end
 
   describe "DELETE /reactions/:id" do
     let!(:reaction) { create(:reaction, reactable: reply, user:) }
 
-    let(:request) { delete reaction_path(reaction) }
+    let(:request) { delete reaction_path(reaction), headers: {"Accept" => Mime[:turbo_stream].to_s} }
 
     specify do
       expect { request }.to change(Reaction, :count).by(-1)
-      is_expected.to redirect_to("/questions/#{question.id}")
-      expect(response).to have_http_status(:see_other)
+      is_expected.to have_http_status(:ok)
+      expect(response.media_type).to eq(Mime[:turbo_stream])
     end
 
     context "when someone else's reaction" do
