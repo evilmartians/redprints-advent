@@ -17,6 +17,11 @@ document.addEventListener("turbo:before-morph-element", (event) => {
   if (event.target.localName !== "lexxy-editor" || !newElement) return
 
   event.preventDefault()
+
+  // The new editor is shorter until it initializes: keep the old height, or the page jumps (Safari has no scroll anchoring)
+  newElement.style.minHeight = `${event.target.offsetHeight}px`
+  newElement.addEventListener("lexxy:initialize", () => newElement.style.removeProperty("min-height"), { once: true })
+
   event.target.replaceWith(newElement)
 })
 
