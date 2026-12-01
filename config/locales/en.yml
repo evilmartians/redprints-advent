@@ -209,6 +209,7 @@ en:
       mark_read: "Mark as read"
   reactions:
     reactions:
+      add: "Add reaction"
       kinds:
         like: "Like"
         heart: "Love"

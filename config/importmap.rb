@@ -3,6 +3,7 @@
 pin "application"
 pin "cable"
 pin "morphing"
+pin "behaviors"
 pin "scoped_styles"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"

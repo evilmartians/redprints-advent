@@ -1,4 +1,5 @@
 import { Runtime } from "reactionview"
+import { defineBehaviors } from "behaviors"
 
 // Page refreshes morph the page (`turbo_refreshes_with method: :morph`). Keep the client state that the server does not know,
 // as in https://evilmartians.com/chronicles/hotwire-rails-summit-interactive-multi-step-forms-peak-ux
@@ -25,6 +26,12 @@ document.addEventListener("turbo:before-morph-element", (event) => {
   event.target.replaceWith(newElement)
 })
 
+// A page refresh (a visit to the current URL) runs without a view transition: Turbo would draw the page as snapshots
+// for a moment, and a snapshot loses live effects (the header blur blinks). The new page brings the meta tag back
+document.addEventListener("turbo:visit", (event) => {
+  if (event.detail.url === window.location.href) document.querySelector('meta[name="view-transition"]')?.remove()
+})
+
 // The Herb runtime does not follow a morph (a click on a `data-herb-*` button after a morph hangs the page):
 // stop it before the morph and start it again on the new DOM
 document.addEventListener("turbo:before-render", (event) => {
@@ -32,5 +39,5 @@ document.addEventListener("turbo:before-render", (event) => {
 })
 
 document.addEventListener("turbo:morph", () => {
-  Runtime.start({state: {debounce: 150}})
+  defineBehaviors(Runtime.start({state: {debounce: 150}}))
 })

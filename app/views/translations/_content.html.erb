@@ -24,13 +24,13 @@
       }
     }
 
-    /* Turbo marks the form busy while the translation runs */
+    /* Turbo marks the form busy while the translation runs (and the whole page during a visit: ignore that) */
     .busy,
-    .idle:is([aria-busy="true"] *) {
+    .idle:is(form[aria-busy="true"] *) {
       display: none;
     }
 
-    .busy:is([aria-busy="true"] *) {
+    .busy:is(form[aria-busy="true"] *) {
       display: inline;
     }
 
@@ -38,7 +38,7 @@
       display: inline-flex;
     }
 
-    .icon:is([aria-busy="true"] *) {
+    .icon:is(form[aria-busy="true"] *) {
       @media (prefers-reduced-motion: no-preference) {
         animation: twinkle 1s ease-in-out infinite;
       }

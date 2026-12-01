@@ -1,0 +1,15 @@
+<style scoped>
+  @layer components {
+    .frame {
+      padding-top: var(--space-16);
+    }
+  }
+</style>
+
+<div class="frame">
+  <%= render "reactions/reactions", reactable:, size: %>
+</div>
+
+<script type="module" nonce="<%= request.content_security_policy_nonce %>">
+  document.querySelector("[popover]").showPopover()
+</script>

@@ -16,6 +16,11 @@ module Reactions
     def own_reply_without_reactions = render_as_viewer(reactable: build_reply(user: viewer), size: :sm)
     # @!endgroup
 
+    def open_picker
+      LookbookController::Current.user = viewer
+      render_with_template(template: "reactions/reactions_preview/open_picker", locals: {reactable: build_reply(reactions: build_reactions(like: [bob, viewer], heart: [carol])), size: :sm})
+    end
+
     private
 
     def bob = build_user(name: "Bob", avatar: "cat.jpeg", id: 900_101)

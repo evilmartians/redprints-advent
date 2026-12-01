@@ -12,6 +12,16 @@
       position: relative;
     }
 
+    /* A kind that nobody picked has no chip; picking it shows the chip right away (the counter is client state) */
+    .item:is([data-reaction-count="0"]) {
+      display: none;
+    }
+
+    /* The hovered or focused chip (its counter and the tooltip of who reacted) is above the next one */
+    .item:is(:hover, :focus-within) {
+      z-index: 1;
+    }
+
     .toggle {
       display: flex;
       align-items: center;
@@ -117,8 +127,13 @@
       }
     }
 
-    .item:is(:hover, :focus-within) .who {
+    .item:is(:hover, :has(:focus-visible)) .who {
       display: grid;
+    }
+
+    /* A click hides the tooltip until the pointer leaves the chip (the reactions behavior sets the attribute) */
+    .item:is([data-who-hidden]) .who {
+      display: none;
     }
 
     .user {
@@ -136,7 +151,7 @@
   }
 </style>
 
-<div class="item">
+<div class="item" id="<%= dom_id(reactable, "reaction_#{kind}") %>" data-reaction-count="<%= reaction_count %>" data-turbo-morph-permanent-attrs="data-who-hidden">
   <% if readonly %>
     <span class="chip" tabindex="0" title="<%= t("reactions.reactions.kinds.#{kind}") %>">
       <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
@@ -144,7 +159,7 @@
     </span>
   <% else %>
     <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
-      <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t("reactions.reactions.kinds.#{kind}") %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-herb-toggle="pressed_reaction" data-herb-increment="reaction_count" data-herb-by="<%= pressed ? -1 : 1 %>">
+      <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t("reactions.reactions.kinds.#{kind}") %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-reaction-pick="<%= dom_id(reactable, "reaction_#{kind}") %>">
         <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
       </button>
     <% end %>

@@ -9,4 +9,9 @@ import "morphing"
 import "scoped_styles"
 import "controllers"
 import "reactionview"
+
+import { Runtime } from "reactionview"
+import { defineBehaviors } from "behaviors"
+
+defineBehaviors(Runtime.start({ state: { debounce: 150 } }))
 import "lexxy"
