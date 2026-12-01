@@ -19,9 +19,8 @@ default: &default
   # The number of days in the advent calendar: 24 (December 1–24) or 31 (December 1–31)
   advent_days: 31
 
-  # Content locales: the languages of questions, replies, and their translations.
-  # The first one is the default (the original language of questions).
-  # The UI language is a separate setting: see ui_locales.
+  # Content locales: the languages that questions, replies, and comments can be translated into.
+  # The UI languages are a separate setting: config.i18n.available_locales in config/application.rb.
   content_locales:
     - en # English
     - es # Spanish
@@ -32,11 +31,6 @@ default: &default
     - ja # Japanese
     - pt # Portuguese
     - zh # Chinese
-
-  # UI locales: the languages of the interface (each one needs its file in config/locales).
-  # The first one is the default. With more than one, users pick the UI language on the profile page.
-  ui_locales:
-    - en # English
 
   # Who can create an account via OAuth (GitHub, Google):
   #   open: anyone

@@ -1,7 +1,7 @@
 class RepliesController < ApplicationController
   def create
     question = Question.active.find(params[:question_id])
-    form = Replies::CreateForm.with(question:, user: current_user, locale: current_ui.content_locale).from(params.require(:reply))
+    form = Replies::CreateForm.with(question:, user: current_user).from(params.require(:reply))
 
     if form.save
       redirect_to question_path(question)

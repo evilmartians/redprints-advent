@@ -26,13 +26,13 @@
     {
       "warning_type": "SQL Injection",
       "warning_code": 0,
-      "fingerprint": "673fe6fb7a4e1f8a919d578a62656cf54876f72f931f52067fce73954c7b4a9f",
+      "fingerprint": "0b3c14eca37a4c91fa0c16f6cae3fd2e355d4b2b03b8efd0901b4c402e175beb",
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "app/controllers/comments_controller.rb",
-      "line": 4,
+      "line": 12,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
-      "code": "Comments::CreateForm.with(:reply => Reply.active.find(params[:reply_id]), :user => current_user, :locale => current_ui.content_locale).from(params.require(:comment))",
+      "code": "Comments::CreateForm.with(:reply => Reply.active.find(params[:reply_id]), :user => current_user).from(params.require(:comment))",
       "render_path": null,
       "location": {
         "type": "method",
@@ -118,13 +118,13 @@
     {
       "warning_type": "SQL Injection",
       "warning_code": 0,
-      "fingerprint": "84c0d76dd85de9bb1f08331d06ebded824ed7f6f35edd6373fbb534da5eda22f",
+      "fingerprint": "237f098e9e9702f0cffc5108900f35758d370da5d646b1b25d03abc5363f3428",
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "app/controllers/replies_controller.rb",
       "line": 4,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
-      "code": "Replies::CreateForm.with(:question => Question.active.find(params[:question_id]), :user => current_user, :locale => current_ui.content_locale).from(params.require(:reply))",
+      "code": "Replies::CreateForm.with(:question => Question.active.find(params[:question_id]), :user => current_user).from(params.require(:reply))",
       "render_path": null,
       "location": {
         "type": "method",
@@ -160,29 +160,6 @@
         89
       ],
       "note": "False negative (.from calls no SQL)"
-    },
-    {
-      "warning_type": "Dynamic Render Path",
-      "warning_code": 15,
-      "fingerprint": "d02a607b62cfbbe1a62121370b71e692893def97ae4b946ba0d705711ace0391",
-      "check_name": "Render",
-      "message": "Render path contains parameter value",
-      "file": "app/controllers/translations_controller.rb",
-      "line": 8,
-      "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
-      "code": "render(action => \"#{(params[:localizable].classify.constantize.all or params[:localizable].classify.constantize.joins(:question).merge(Question.active)).find(params[(params[:localizable].classify.constantize.model_name.singular_route_key + \"_id\")]).model_name.plural}/translations/create\", {})",
-      "render_path": null,
-      "location": {
-        "type": "method",
-        "class": "TranslationsController",
-        "method": "create"
-      },
-      "user_input": "params[:localizable].classify.constantize.all",
-      "confidence": "Medium",
-      "cwe_id": [
-        22
-      ],
-      "note": "False negative: we use default route params, params[:localizable] is controlled by us"
     },
     {
       "warning_type": "Remote Code Execution",

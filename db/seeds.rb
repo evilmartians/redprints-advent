@@ -48,7 +48,8 @@ day_1_question = Question.create!(
   active: true,
   translations: [
     translation("es", title: "La primera foto del año", body: "<p>Comparte tu <strong>primera foto</strong> de #{year} y unas palabras sobre ella.</p>")
-  ]
+  ],
+  original_locale: "en"
 )
 day_1_question.cover.attach(io: fixture_file("1.jpeg"), filename: "1.jpeg")
 
@@ -62,7 +63,8 @@ album_question = Question.create!(
     translation("de", title: "Album des Jahres", body: "<p>Was hast du dieses Jahr am meisten gehört oder welches in diesem Jahr veröffentlichte Album hat dich nicht enttäuscht?</p>"),
     translation("fr", title: "Album de l'année", body: "<p>Qu'est-ce que tu as le plus écouté cette année, ou quel album sorti cette année ne t'a pas déçu ?</p>"),
     translation("ru", title: "Альбом года", body: "<p>Что вы слушали чаще всего в этом году или какой альбом, вышедший в этом году, вас не разочаровал?</p>")
-  ]
+  ],
+  original_locale: "en"
 )
 album_question.cover.attach(io: fixture_file("4.jpeg"), filename: "4.jpeg")
 
@@ -73,7 +75,8 @@ day_2_question = Question.create!(
   active: true,
   translations: [
     translation("es", title: "Museos", body: "<p>¿Qué museo o exposición interesante visitaste este año? Cuéntanos:</p><ul><li>qué es y dónde está,</li><li>por qué todos deberían verlo.</li></ul>")
-  ]
+  ],
+  original_locale: "en"
 )
 day_2_question.cover.attach(io: fixture_file("2.jpeg"), filename: "2.jpeg")
 
@@ -81,7 +84,8 @@ day_3_question = Question.create!(
   title: "Code theme",
   body: "<p>Which color theme did you use in your editor most of the time this year? Need ideas? Look at <a href=\"https://vscodethemes.com\">vscodethemes.com</a>.</p>",
   publish_date: Date.new(year, 12, 15),
-  active: true
+  active: true,
+  original_locale: "en"
 )
 day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")
 
@@ -89,19 +93,22 @@ day_3_question.cover.attach(io: fixture_file("3.jpeg"), filename: "3.jpeg")
 alice_reply = Reply.create!(
   body: "<p>Here is my first photo: breakfast on January 1st!</p><p>🍳</p>",
   question: day_1_question,
-  user: alice
+  user: alice,
+  original_locale: "en"
 )
 
 bob_reply = Reply.create!(
   body: "I visited the <strong>Hermitage</strong>, highly recommend it",
   question: day_2_question,
-  user: bob
+  user: bob,
+  original_locale: "en"
 )
 
 Reply.create!(
   body: "I have a tradition: I take no photos on the first day of the year 😁",
   question: day_1_question,
-  user: carol
+  user: carol,
+  original_locale: "en"
 )
 
 # Comments in other languages (the "Translate" button shows them in the reader's language)
@@ -123,7 +130,8 @@ Comment.create!(
 dave_pic = Reply.create!(
   body: "<p>A soap bubble, shot on New Year's morning with a macro lens 🫧</p>#{image("1.jpeg")}",
   question: day_1_question,
-  user: dave
+  user: dave,
+  original_locale: "en"
 )
 
 erin_pic = Reply.create!(
@@ -136,19 +144,22 @@ erin_pic = Reply.create!(
 frank_theme = Reply.create!(
   body: "<p><strong>One Dark Pro</strong>, as every year. Here is my setup:</p>#{image("3.jpeg")}",
   question: day_3_question,
-  user: frank
+  user: frank,
+  original_locale: "en"
 )
 
 carol_theme = Reply.create!(
   body: "<p>Solarized Light. Yes, light. I code in the sun ☀️</p>",
   question: day_3_question,
-  user: carol
+  user: carol,
+  original_locale: "en"
 )
 
 frank_museum = Reply.create!(
   body: "<p>The <strong>Computer History Museum</strong> in Mountain View: they have a working PDP-1.</p>",
   question: day_2_question,
-  user: frank
+  user: frank,
+  original_locale: "en"
 )
 
 album_replies = {
@@ -156,7 +167,7 @@ album_replies = {
   bob => "<p>I mostly listened to <strong>lo-fi beats</strong> while I coded. Does it count as an album? 🎧</p>",
   dave => "<p>An old one: <em>Selected Ambient Works</em>. It still sounds like the future.</p>#{image("4.jpeg")}",
   frank => "<p>The soundtrack of the game I played all winter. Better than the game itself.</p>"
-}.to_h { |user, body| [user, Reply.create!(body:, question: album_question, user:)] }
+}.to_h { |user, body| [user, Reply.create!(body:, question: album_question, user:, original_locale: "en")] }
 
 album_replies[erin] = Reply.create!(
   body: "<p>Este año escuché mucho flamenco moderno. ¡Os lo recomiendo!</p>",

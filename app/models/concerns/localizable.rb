@@ -5,9 +5,7 @@ module Localizable
     class_attribute :translatable_attributes, instance_writer: false, default: [].freeze
 
     attribute :translations, Translation.to_array_type
-    attribute :original_locale, :string, default: -> { AppConfig.default_content_locale }
-
-    validates :original_locale, presence: true
+    validates :original_locale, inclusion: {in: -> { AppConfig.content_locales }}, allow_nil: true
 
     before_update :drop_translations, if: :stale_translations?
   end

@@ -19,13 +19,13 @@ describe Localizable do
 
   let!(:record) do
     LocoMoco.create!(
-      body: "This is test", name: "Foo", translations: [{locale: "ru", fields: {body: "Это тест"}}]
+      body: "This is test", name: "Foo", original_locale: "en", translations: [{locale: "ru", fields: {body: "Это тест"}}]
     ).reload # ensure it's reloaded to clear the dirty tracking
   end
 
   describe "#original_locale" do
-    it "uses the default content locale" do
-      expect(record.original_locale).to eq("en")
+    it "is empty until the language is known" do
+      expect(LocoMoco.new.original_locale).to be_nil
     end
   end
 

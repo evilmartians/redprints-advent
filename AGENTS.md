@@ -66,10 +66,10 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 **Localization.** There are two kinds of locales:
 
-- **Content locales** (`AppConfig.content_locales`): the languages of questions, replies, and their translations. A record keeps its original text and its translations (`Localizable`: `localized_<field>(locale)`, `localized_rich_<field>(locale)` for rich text). Always pass the locale explicitly.
-- **UI locales**: Rails I18n and the files in `config/locales`.
+- **Content locales** (`AppConfig.content_locales`): the languages that questions, replies, and comments can be translated into. A record keeps its original text and its translations (`Localizable`: `localized_<field>(locale)`, `localized_rich_<field>(locale)` for rich text). Always pass the locale explicitly. The original language (`original_locale`) is empty until it is known: the translator detects it, an admin sets it for a question. The "Translate" button runs `TranslationJob`, and the job sends the result to the user's stream (`[record, user]`).
+- **UI locales**: Rails I18n, `config.i18n.available_locales` in `config/application.rb`, a file in `config/locales` for each one (`rails-i18n` has the Rails strings). Add a key to every locale file.
 
-**User settings.** A user has a content locale and a first day of the week. Views read them through `current_ui`: the settings of the current user, or, for guests, the settings from the `Accept-Language` header. A new user gets the settings from the request.
+**User settings.** A user has a UI locale, a content locale (empty: the UI locale), a first day of the week, and the choice to show translations automatically. Views read them through `current_ui`: the settings of the current user, or, for guests, the settings from the `Accept-Language` header. A new user gets the settings from the request.
 
 **Authentication.** Every page requires a login (the `Authenticated` concern). Users sign in with OAuth (GitHub, Google; each one is optional), magic links, or invitations from an admin; outside production, with the developer login. The config sets who can create an account via OAuth. A user can connect more OAuth accounts on the profile page.
 

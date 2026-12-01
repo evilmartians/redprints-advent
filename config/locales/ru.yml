@@ -1,0 +1,258 @@
+ru:
+  activemodel:
+    errors:
+      models:
+        auth/oauth:
+          attributes:
+            base:
+              registration_closed: "Регистрация с этим аккаунтом недоступна. Попросите приглашение"
+  activerecord:
+    attributes:
+      user/oauth_provider:
+        uid: "Этот аккаунт"
+        provider: "Этот сервис"
+    errors:
+      models:
+        user/oauth_provider:
+          attributes:
+            uid:
+              taken: "привязан к другому пользователю"
+            provider:
+              taken: "уже привязан к другому аккаунту. Сначала отвяжите его"
+        question:
+          attributes:
+            publish_date:
+              not_in_advent_year: "должна быть в %{year} году"
+              not_in_december: "должна быть в декабре"
+              after_advent: "должна быть с 1 по %{days} декабря"
+        reaction:
+          own_reactable: "Нельзя реагировать на свои публикации"
+  time:
+    formats:
+      # 3 дек., 16:05
+      reply: "%-d %b, %H:%M"
+      # ноября 2026
+      month_year: "%B %Y"
+  auth:
+    signed_in: "Вы вошли"
+    providers:
+      developer: "Вход для разработчика"
+      github: "GitHub"
+      google_oauth2: "Google"
+    oauth_buttons:
+      sign_in_with: "Войти через %{provider}"
+    sessions:
+      new:
+        title: "Вход"
+        subtitle: "Войдите, чтобы открыть адвент-календарь"
+        or: "или получите ссылку для входа по почте"
+    magic_links:
+      form:
+        email: "Эл. почта"
+        submit: "Прислать ссылку"
+      sent:
+        title: "Проверьте почту"
+        body: "Мы отправили вам письмо со ссылкой для входа."
+        note: "Письмо придёт, только если аккаунт с этим адресом существует."
+      show:
+        invalid: "Ссылка для входа недействительна или устарела"
+    registrations:
+      invalid: "Ссылка-приглашение недействительна или устарела"
+      registered: "Аккаунт с этим адресом уже есть. Войдите, чтобы продолжить."
+      new:
+        title: "Добро пожаловать в %{app}!"
+        subtitle: "Вас пригласили как %{email}. Укажите своё имя, чтобы закончить."
+        name: "Имя"
+        submit: "Присоединиться"
+      create:
+        welcome: "Добро пожаловать! Чтобы входить потом, можно привязать аккаунт GitHub или Google."
+    omniauth:
+      create:
+        failed: "Не удалось войти: %{errors}"
+  profiles:
+    edit:
+      title: "Профиль"
+      settings: "Настройки"
+      name: "Имя"
+      nickname: "Никнейм"
+      nickname_hint: "Ваш публичный профиль:"
+      ui_locale: "Язык интерфейса"
+      ui_locale_hint: "Язык меню, кнопок и писем."
+      content_locale: "Язык контента"
+      content_locale_hint: "Язык, на который переводятся вопросы, ответы и комментарии."
+      content_locale_blank: "Как у интерфейса"
+      auto_translate_content: "Показывать переводы автоматически"
+      auto_translate_content_hint: "Если у публикации есть перевод на ваш язык контента, показывать перевод вместо оригинала."
+      week_start: "Первый день недели"
+      save: "Сохранить"
+      followees: "Ваши подписки"
+      notifications: "Уведомления"
+      accounts: "Привязанные аккаунты"
+      connected: "Привязан"
+      not_connected: "Не привязан"
+      connect: "Привязать"
+      disconnect: "Отвязать"
+    update:
+      updated: "Профиль обновлён"
+    followees:
+      empty: "Вы пока ни на кого не подписаны. Подписаться можно на странице профиля человека."
+    notification_settings:
+      questions: "Присылать письмо, когда открывается вопрос"
+      reactions: "Уведомлять о реакциях на мои публикации"
+      digest: "Присылать сводку новых вопросов и ответов от тех, на кого я подписан(-а)"
+      save: "Сохранить"
+      update:
+        updated: "Настройки уведомлений обновлены"
+    oauth_providers:
+      create:
+        connected: "Аккаунт %{provider} привязан"
+      destroy:
+        disconnected: "Аккаунт %{provider} отвязан"
+  application_mailer:
+    check:
+      subject: "Тестовое письмо от %{app} [%{env}]"
+      title: "Это тестовое письмо"
+      link: "Открыть приложение"
+  question_mailer:
+    published:
+      subject: "%{app}: день %{day} открыт!"
+      title: "День %{day} открыт"
+      link: "Ответить на вопрос дня %{day}"
+  digest_mailer:
+    missed:
+      subject: "%{app}: что вы пропустили"
+      title: "Что вы пропустили"
+      questions: "Новые вопросы"
+      replies: "Новые ответы от тех, на кого вы подписаны"
+      day: "День %{day}: %{title}"
+      link: "Открыть календарь"
+      settings: "Это письмо приходит раз в два дня. Отключить его можно в настройках профиля."
+  user_mailer:
+    magic_link:
+      subject: "Ссылка для входа в %{app}"
+      title: "Вход"
+      greeting: "Здравствуйте, %{name}!"
+      body: "Нажмите на ссылку ниже, чтобы войти. Ссылка действует %{minutes} мин."
+      link: "Войти"
+    invitation:
+      subject: "Приглашение в %{app}"
+      title: "Добро пожаловать в %{app}!"
+      body: "Вас пригласили в адвент-календарь. Нажмите на ссылку ниже, чтобы создать аккаунт. Ссылка действует %{days} дн."
+      link: "Принять приглашение"
+  layouts:
+    impersonation:
+      viewing_as: "Вы смотрите приложение как %{name}"
+      stop: "Выйти"
+    header:
+      toggle_theme: "Сменить тему"
+      profile: "Профиль"
+      log_out: "Выйти"
+  replies:
+    form:
+      submit: "Сохранить"
+      cancel: "Отмена"
+    new:
+      leave_answer: "Ответить"
+    reply:
+      edit: "Изменить"
+      edited: "изменено"
+      edited_at: "Изменено %{time}"
+      delete: "Удалить"
+      confirm_delete: "Удалить ваш ответ?"
+    destroy:
+      deleted: "Ваш ответ удалён"
+    subscription:
+      subscribe: "Подписаться"
+      subscribed: "Вы подписаны"
+      hint: "Получать уведомления о новых комментариях"
+  comments:
+    comments:
+      reply: "Ответить"
+      count: "Комментарии (%{count})"
+      loading: "Загружаем комментарии…"
+    comment:
+      edit: "Изменить"
+      edited: "изменено"
+      edited_at: "Изменено %{time}"
+      delete: "Удалить"
+      confirm_delete: "Удалить ваш комментарий?"
+    form:
+      placeholder: "Написать ответ…"
+      submit: "Ответить"
+      save: "Сохранить"
+      cancel: "Отмена"
+    destroy:
+      deleted: "Ваш комментарий удалён"
+  users:
+    mention_prompt:
+      empty: "Никого не нашлось"
+  people:
+    profile:
+      replies: "Последние ответы"
+      no_replies: "Ответов пока нет"
+    header:
+      joined: "С нами с %{date}"
+    follow:
+      follow: "Подписаться"
+      following: "Вы подписаны"
+    reply:
+      day: "День %{day} ·"
+  notifications:
+    bell:
+      title: "Уведомления"
+    frame:
+      loading: "Загружаем уведомления…"
+    list:
+      title: "Уведомления"
+      read_all: "Отметить все как прочитанные"
+      empty: "Нет новых уведомлений"
+    notification:
+      others:
+        one: "ещё %{count} человек"
+        few: "ещё %{count} человека"
+        many: "ещё %{count} человек"
+        other: "ещё %{count} человека"
+      more: "+%{count}"
+      reacted: "отреагировал(-а)"
+      to_your_reply: "на ваш ответ"
+      to_your_comment: "на ваш комментарий"
+      commented_on_your_reply: "откомментировал(-а) ваш ответ"
+      commented_on_reply: "откомментировал(-а) ответ %{author}"
+      answered: "ответил(-а)"
+      mentioned_you_in_reply: "упомянул(-а) вас в ответе"
+      mentioned_you_in_comment: "упомянул(-а) вас в комментарии"
+      in: "в вопросе «%{title}»"
+      ago: "%{time} назад"
+      mark_read: "Отметить как прочитанное"
+  reactions:
+    reactions:
+      add: "Добавить реакцию"
+      kinds:
+        like: "Нравится"
+        heart: "Обожаю"
+        laugh: "Смешно"
+        bulb: "Полезно"
+        confetti: "Ура"
+        robot: "Бип-буп"
+  translations:
+    content:
+      translate: "Перевод"
+      translating: "Переводим…"
+      translated: "Переведено с языка: %{language}"
+      show_original: "Показать оригинал"
+  errors:
+    llm_unavailable: "Сервис ИИ сейчас недоступен. Попробуйте позже."
+  questions:
+    new_replies:
+      show: "Новые ответы"
+    calendar:
+      title: "Декабрь %{year}"
+    question:
+      back: "Назад к календарю"
+      answers:
+        zero: "Ответы"
+        one: "Ответы (%{count})"
+        few: "Ответы (%{count})"
+        many: "Ответы (%{count})"
+        other: "Ответы (%{count})"
+      no_answers: "Пока никто не ответил. Будьте первым!"

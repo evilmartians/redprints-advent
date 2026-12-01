@@ -1,0 +1,254 @@
+es:
+  activemodel:
+    errors:
+      models:
+        auth/oauth:
+          attributes:
+            base:
+              registration_closed: "No puedes registrarte con esta cuenta. Pide una invitación"
+  activerecord:
+    attributes:
+      user/oauth_provider:
+        uid: "Esta cuenta"
+        provider: "Este proveedor"
+    errors:
+      models:
+        user/oauth_provider:
+          attributes:
+            uid:
+              taken: "está conectada a otro usuario"
+            provider:
+              taken: "tiene otra cuenta conectada. Desconéctala primero"
+        question:
+          attributes:
+            publish_date:
+              not_in_advent_year: "debe publicarse en %{year}"
+              not_in_december: "debe publicarse en diciembre"
+              after_advent: "debe publicarse entre el 1 y el %{days} de diciembre"
+        reaction:
+          own_reactable: "No puedes reaccionar a tu propia publicación"
+  time:
+    formats:
+      # 3 dic, 16:05
+      reply: "%-d %b, %H:%M"
+      # noviembre de 2026
+      month_year: "%B de %Y"
+  auth:
+    signed_in: "Has iniciado sesión"
+    providers:
+      developer: "Acceso de desarrollador"
+      github: "GitHub"
+      google_oauth2: "Google"
+    oauth_buttons:
+      sign_in_with: "Entrar con %{provider}"
+    sessions:
+      new:
+        title: "Iniciar sesión"
+        subtitle: "Inicia sesión para abrir el calendario de adviento"
+        or: "o recibe un enlace de acceso por correo"
+    magic_links:
+      form:
+        email: "Correo electrónico"
+        submit: "Envíame un enlace"
+      sent:
+        title: "Revisa tu bandeja de entrada"
+        body: "Te enviamos un correo con un enlace de acceso."
+        note: "Solo lo enviamos si existe una cuenta con este correo."
+      show:
+        invalid: "El enlace de acceso no es válido o ha caducado"
+    registrations:
+      invalid: "El enlace de invitación no es válido o ha caducado"
+      registered: "Ya existe una cuenta con este correo. Inicia sesión para continuar."
+      new:
+        title: "¡Te damos la bienvenida a %{app}!"
+        subtitle: "Te invitaron como %{email}. Dinos tu nombre para terminar."
+        name: "Nombre"
+        submit: "Unirme"
+      create:
+        welcome: "¡Te damos la bienvenida! Puedes conectar una cuenta de GitHub o Google para iniciar sesión más adelante."
+    omniauth:
+      create:
+        failed: "Error de autenticación: %{errors}"
+  profiles:
+    edit:
+      title: "Perfil"
+      settings: "Ajustes"
+      name: "Nombre"
+      nickname: "Apodo"
+      nickname_hint: "Tu perfil público:"
+      ui_locale: "Idioma de la interfaz"
+      ui_locale_hint: "El idioma de los menús, los botones y los correos."
+      content_locale: "Idioma del contenido"
+      content_locale_hint: "El idioma al que se traducen las preguntas, las respuestas y los comentarios."
+      content_locale_blank: "Igual que la interfaz"
+      auto_translate_content: "Mostrar traducciones automáticamente"
+      auto_translate_content_hint: "Si una publicación tiene traducción a tu idioma de contenido, muestra la traducción en lugar del original."
+      week_start: "Primer día de la semana"
+      save: "Guardar"
+      followees: "Sigues a"
+      notifications: "Notificaciones"
+      accounts: "Cuentas conectadas"
+      connected: "Conectada"
+      not_connected: "No conectada"
+      connect: "Conectar"
+      disconnect: "Desconectar"
+    update:
+      updated: "Perfil actualizado"
+    followees:
+      empty: "Todavía no sigues a nadie. Sigue a otras personas desde su página de perfil."
+    notification_settings:
+      questions: "Envíame un correo cuando se abra una pregunta"
+      reactions: "Avísame cuando alguien reaccione a mis publicaciones"
+      digest: "Envíame un resumen de las nuevas preguntas y de las respuestas de las personas que sigo"
+      save: "Guardar"
+      update:
+        updated: "Ajustes de notificaciones actualizados"
+    oauth_providers:
+      create:
+        connected: "Cuenta de %{provider} conectada"
+      destroy:
+        disconnected: "Cuenta de %{provider} desconectada"
+  application_mailer:
+    check:
+      subject: "Correo de prueba de %{app} [%{env}]"
+      title: "Este es un correo de prueba"
+      link: "Abrir la app"
+  question_mailer:
+    published:
+      subject: "%{app}: ¡el día %{day} está abierto!"
+      title: "El día %{day} está abierto"
+      link: "Responde la pregunta del día %{day}"
+  digest_mailer:
+    missed:
+      subject: "%{app}: lo que te perdiste"
+      title: "Lo que te perdiste"
+      questions: "Nuevas preguntas"
+      replies: "Nuevas respuestas de personas que sigues"
+      day: "Día %{day}: %{title}"
+      link: "Abrir el calendario"
+      settings: "Recibes este correo cada dos días. Desactívalo en los ajustes de tu perfil."
+  user_mailer:
+    magic_link:
+      subject: "Tu enlace de acceso a %{app}"
+      title: "Iniciar sesión"
+      greeting: "Hola, %{name}:"
+      body: "Haz clic en el enlace de abajo para iniciar sesión. El enlace es válido durante %{minutes} minutos."
+      link: "Iniciar sesión"
+    invitation:
+      subject: "Te invitaron a %{app}"
+      title: "¡Te damos la bienvenida a %{app}!"
+      body: "Te invitaron a unirte al calendario de adviento. Haz clic en el enlace de abajo para crear tu cuenta. El enlace es válido durante %{days} días."
+      link: "Aceptar la invitación"
+  layouts:
+    impersonation:
+      viewing_as: "Estás viendo la app como %{name}"
+      stop: "Salir"
+    header:
+      toggle_theme: "Cambiar tema"
+      profile: "Perfil"
+      log_out: "Cerrar sesión"
+  replies:
+    form:
+      submit: "Guardar"
+      cancel: "Cancelar"
+    new:
+      leave_answer: "Deja tu respuesta"
+    reply:
+      edit: "Editar"
+      edited: "editada"
+      edited_at: "Editada el %{time}"
+      delete: "Eliminar"
+      confirm_delete: "¿Eliminar tu respuesta?"
+    destroy:
+      deleted: "Tu respuesta se eliminó"
+    subscription:
+      subscribe: "Suscribirme"
+      subscribed: "Suscrito"
+      hint: "Recibe avisos de nuevos comentarios"
+  comments:
+    comments:
+      reply: "Responder"
+      count: "Comentarios (%{count})"
+      loading: "Cargando comentarios…"
+    comment:
+      edit: "Editar"
+      edited: "editado"
+      edited_at: "Editado el %{time}"
+      delete: "Eliminar"
+      confirm_delete: "¿Eliminar tu comentario?"
+    form:
+      placeholder: "Escribe una respuesta…"
+      submit: "Responder"
+      save: "Guardar"
+      cancel: "Cancelar"
+    destroy:
+      deleted: "Tu comentario se eliminó"
+  users:
+    mention_prompt:
+      empty: "No se encontró a nadie"
+  people:
+    profile:
+      replies: "Respuestas recientes"
+      no_replies: "Todavía no hay respuestas"
+    header:
+      joined: "Se unió en %{date}"
+    follow:
+      follow: "Seguir"
+      following: "Siguiendo"
+    reply:
+      day: "Día %{day} ·"
+  notifications:
+    bell:
+      title: "Notificaciones"
+    frame:
+      loading: "Cargando notificaciones…"
+    list:
+      title: "Notificaciones"
+      read_all: "Marcar todo como leído"
+      empty: "Todavía no hay notificaciones nuevas"
+    notification:
+      others:
+        one: "1 persona más"
+        other: "%{count} personas más"
+      more: "+%{count}"
+      reacted: "reaccionó"
+      to_your_reply: "a tu respuesta"
+      to_your_comment: "a tu comentario"
+      commented_on_your_reply: "comentó tu respuesta"
+      commented_on_reply: "comentó la respuesta de %{author}"
+      answered: "respondió"
+      mentioned_you_in_reply: "te mencionó en una respuesta"
+      mentioned_you_in_comment: "te mencionó en un comentario"
+      in: "en «%{title}»"
+      ago: "hace %{time}"
+      mark_read: "Marcar como leída"
+  reactions:
+    reactions:
+      add: "Añadir reacción"
+      kinds:
+        like: "Me gusta"
+        heart: "Me encanta"
+        laugh: "Divertido"
+        bulb: "Interesante"
+        confetti: "Celebrar"
+        robot: "Bip bup"
+  translations:
+    content:
+      translate: "Traducir"
+      translating: "Traduciendo…"
+      translated: "Traducido de: %{language}"
+      show_original: "Ver original"
+  errors:
+    llm_unavailable: "El servicio de IA no está disponible ahora. Inténtalo más tarde."
+  questions:
+    new_replies:
+      show: "Nuevas respuestas"
+    calendar:
+      title: "Diciembre de %{year}"
+    question:
+      back: "Volver al calendario"
+      answers:
+        zero: "Respuestas"
+        one: "Respuestas (%{count})"
+        other: "Respuestas (%{count})"
+      no_answers: "Nadie ha respondido todavía. ¡Sé la primera persona!"

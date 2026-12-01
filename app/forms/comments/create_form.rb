@@ -4,17 +4,16 @@ module Comments
 
     after_commit :notify_subscribers
 
-    attr_reader :user, :locale
+    attr_reader :user
 
     def assign_context(**)
       super
       @user = context[:user]
-      @locale = context[:locale]
     end
 
     def assign_attributes(attrs)
       super
-      @comment = context[:reply].comments.build(body:, user:, original_locale: locale)
+      @comment = context[:reply].comments.build(body:, user:)
     end
 
     def submit!

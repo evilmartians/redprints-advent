@@ -9,7 +9,7 @@ class CommentsController < ApplicationController
 
   def create
     @reply = Reply.active.find(params[:reply_id])
-    form = Comments::CreateForm.with(reply: @reply, user: current_user, locale: current_ui.content_locale).from(params.require(:comment))
+    form = Comments::CreateForm.with(reply: @reply, user: current_user).from(params.require(:comment))
 
     if form.save
       @comment = form.comment

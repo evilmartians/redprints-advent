@@ -1,4 +1,4 @@
-<%# locals: (record:, locale: current_ui.content_locale) -%>
+<%# locals: (record:, locale: current_ui.content_locale, translated: current_ui.auto_translate_content, translating: false, failed: false) -%>
 
 <%# herb:region record %>
 
@@ -40,7 +40,7 @@
       display: inline-flex;
     }
 
-    .icon:is(form[aria-busy="true"] *) {
+    .icon:is(form[aria-busy="true"] *, .pending *) {
       @media (prefers-reduced-motion: no-preference) {
         animation: twinkle 1s ease-in-out infinite;
       }
@@ -50,6 +50,12 @@
       50% {
         opacity: 0.3;
       }
+    }
+
+    .failed {
+      margin-top: var(--space-2);
+      color: var(--color-error);
+      font-size: var(--text-xs);
     }
 
     .original {
@@ -79,19 +85,28 @@
   }
 </style>
 
-<%= record.localized_rich_body(locale) %>
+<% known = record.original_locale.present? %>
 
-<% if record.original_locale != locale %>
-  <% if record.translated_into?(locale) %>
-    <details class="original">
-      <summary class="summary">
-        <%= svg "tabler/outline/sparkles" %>
-        <span><%= t(".translated", language: CLDRLite.language_name(record.original_locale).upcase_first) %></span>
-        <span class="show"><%= t(".show_original") %></span>
-      </summary>
-      <div class="source" lang="<%= record.original_locale %>"><%= record.body %></div>
-    </details>
-  <% else %>
+<% if translated && known && record.original_locale != locale && record.translated_into?(locale) %>
+  <%= record.localized_rich_body(locale) %>
+
+  <details class="original">
+    <summary class="summary">
+      <%= svg "tabler/outline/sparkles" %>
+      <span><%= t(".translated", language: CLDRLite.language_name(record.original_locale).upcase_first) %></span>
+      <span class="show"><%= t(".show_original") %></span>
+    </summary>
+    <div class="source" lang="<%= record.original_locale %>"><%= record.body %></div>
+  </details>
+<% else %>
+  <%= record.body %>
+
+  <% if translating %>
+    <p class="translate pending">
+      <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
+      <span><%= t(".translating") %></span>
+    </p>
+  <% elsif !known || record.original_locale != locale %>
     <%= form_with url: polymorphic_path([record, :translation]) do %>
       <button type="submit" class="translate">
         <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
@@ -99,5 +114,9 @@
         <span class="busy"><%= t(".translating") %></span>
       </button>
     <% end %>
+  <% end %>
+
+  <% if failed %>
+    <p class="failed"><%= t("errors.llm_unavailable") %></p>
   <% end %>
 <% end %>

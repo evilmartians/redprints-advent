@@ -6,7 +6,7 @@ describe Comments::CreateForm do
   let_it_be(:user) { create(:user) }
 
   let(:body) { "<p>Same here</p>" }
-  let(:form) { described_class.with(reply:, user:, locale: "en").new(body:) }
+  let(:form) { described_class.with(reply:, user:).new(body:) }
 
   let_it_be(:subscription) { create(:subscription, reply:, user: author) }
 
@@ -14,7 +14,7 @@ describe Comments::CreateForm do
     specify do
       comment = form.save
 
-      expect(comment).to be_persisted.and have_attributes(reply:, user:, original_locale: "en")
+      expect(comment).to be_persisted.and have_attributes(reply:, user:, original_locale: nil)
     end
 
     specify "subscribes the commenter and notifies the subscribers" do

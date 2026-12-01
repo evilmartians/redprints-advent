@@ -7,14 +7,17 @@ describe "Translations" do
 
   before { sign_in_as(user) }
 
-  specify "user translates a reply" do
+  specify "user translates a reply in the background" do
     RubyLLM::Test.stub_response({source_locale: "ru", translations: [{locale: "en", name: "body", value: "<p>My desk is a kitchen table, and the view is great.</p>"}]})
 
     visit question_path(question)
 
-    within "#reply_#{reply.id}" do
-      click_on "Translate"
+    within("#reply_#{reply.id}") { click_on "Translate" }
+    within("#reply_#{reply.id}") { expect(page).to have_text "Translating…" }
 
+    perform_enqueued_jobs
+
+    within "#reply_#{reply.id}" do
       expect(page).to have_text "My desk is a kitchen table, and the view is great."
       expect(page).to have_no_button "Translate"
       expect(page).to have_no_text "Мой стол"
@@ -31,8 +34,52 @@ describe "Translations" do
     visit question_path(question)
 
     within("#reply_#{reply.id}") { click_on "Translate" }
+    within("#reply_#{reply.id}") { expect(page).to have_text "Translating…" }
 
-    expect(page).to have_text "The AI service is not available right now"
-    within("#reply_#{reply.id}") { expect(page).to have_text "Мой стол" }
+    perform_enqueued_jobs
+
+    within "#reply_#{reply.id}" do
+      expect(page).to have_text "The AI service is not available right now"
+      expect(page).to have_text "Мой стол"
+      expect(page).to have_button "Translate"
+    end
+  end
+
+  context "with a translation" do
+    before { reply.update!(translations: [{locale: "en", fields: {body: "<p>My desk is a kitchen table.</p>"}}]) }
+
+    specify "user shows it with a click" do
+      visit question_path(question)
+
+      within "#reply_#{reply.id}" do
+        expect(page).to have_text "Мой стол"
+
+        click_on "Translate"
+
+        expect(page).to have_text "My desk is a kitchen table."
+      end
+    end
+
+    specify "user sees it right away with automatic translations" do
+      user.update!(ui_settings: {auto_translate_content: true})
+
+      visit question_path(question)
+
+      within "#reply_#{reply.id}" do
+        expect(page).to have_text "My desk is a kitchen table."
+        expect(page).to have_css("summary", text: "Show original")
+      end
+    end
+  end
+
+  specify "the Translate button shows when the language is unknown or another one" do
+    same = create(:reply, question:, body: "<p>My desk is by the window.</p>", original_locale: "en")
+    unknown = create(:reply, question:, body: "<p>Mein Schreibtisch</p>")
+
+    visit question_path(question)
+
+    within("#reply_#{same.id}") { expect(page).to have_no_button "Translate" }
+    within("#reply_#{unknown.id}") { expect(page).to have_button "Translate" }
+    within("#reply_#{reply.id}") { expect(page).to have_button "Translate" }
   end
 end

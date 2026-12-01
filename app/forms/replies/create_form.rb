@@ -5,18 +5,17 @@ module Replies
     after_commit :notify_followers
     after_commit :broadcast_new_reply
 
-    attr_reader :question, :user, :locale
+    attr_reader :question, :user
 
     def assign_context(**)
       super
       @question = context[:question]
       @user = context[:user]
-      @locale = context[:locale]
     end
 
     def assign_attributes(attrs)
       super
-      @reply = question.replies.build(body:, user:, original_locale: locale)
+      @reply = question.replies.build(body:, user:)
     end
 
     def submit!

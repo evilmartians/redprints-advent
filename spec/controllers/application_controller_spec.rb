@@ -38,8 +38,6 @@ describe ApplicationController do
       end
     end
 
-    around { |ex| AppConfig.with(ui_locales: %w[en de], &ex) }
-
     it "uses the default UI locale" do
       get :index
 
@@ -47,20 +45,20 @@ describe ApplicationController do
     end
 
     it "uses a supported language from Accept-Language" do
-      request.headers["Accept-Language"] = "de-DE"
+      request.headers["Accept-Language"] = "ru-RU"
 
       get :index
 
-      expect(response.body).to eq("de")
+      expect(response.body).to eq("ru")
     end
 
     it "uses the user settings" do
-      user = create(:user, ui_settings: {ui_locale: "de"})
+      user = create(:user, ui_settings: {ui_locale: "es"})
       cookies.signed[:session_token] = user.auth_token
 
       get :index
 
-      expect(response.body).to eq("de")
+      expect(response.body).to eq("es")
     end
   end
 
@@ -78,7 +76,7 @@ describe ApplicationController do
     it "uses the defaults without Accept-Language" do
       get :index
 
-      expect(preferences).to eq(content_locale: AppConfig.default_content_locale, week_start: 1)
+      expect(preferences).to eq(content_locale: "en", week_start: 1)
     end
 
     it "uses the first supported language for content and its region for the week start" do
@@ -94,7 +92,7 @@ describe ApplicationController do
 
       get :index
 
-      expect(preferences).to eq(content_locale: AppConfig.default_content_locale, week_start: 6)
+      expect(preferences).to eq(content_locale: "en", week_start: 6)
     end
 
     it "uses the region of the language tag" do

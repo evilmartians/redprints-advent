@@ -3,23 +3,26 @@ class User::UISettings
 
   WEEK_START_DAYS = [1, 0, 6].freeze
 
-  attribute :content_locale, :string, default: -> { AppConfig.default_content_locale }
+  attribute :content_locale, :string
   attribute :week_start, :integer, default: 0
-  attribute :ui_locale, :string, default: -> { AppConfig.default_ui_locale }
+  attribute :ui_locale, :string, default: -> { I18n.default_locale.to_s }
+  attribute :auto_translate_content, :boolean, default: false
 
-  validates :content_locale, inclusion: {in: -> { AppConfig.content_locales }}, allow_nil: true
+  validates :content_locale, inclusion: {in: -> { AppConfig.content_locales }}, allow_blank: true
   validates :week_start, inclusion: {in: WEEK_START_DAYS}, allow_nil: true
-  validates :ui_locale, inclusion: {in: -> { AppConfig.ui_locales }}, allow_nil: true
+  validates :ui_locale, inclusion: {in: -> { I18n.available_locales.map(&:to_s) }}, allow_nil: true
 
-  def ui_locale = AppConfig.ui_locales.include?(super) ? super : AppConfig.default_ui_locale
+  def ui_locale = I18n.available_locales.map(&:to_s).include?(super) ? super : I18n.default_locale.to_s
+
+  def content_locale = super.presence || ui_locale
 
   def self.from_locale(locale)
     language = locale.to_s.split(/[-_]/).first&.downcase
 
     new(
-      content_locale: AppConfig.content_locales.include?(language) ? language : AppConfig.default_content_locale,
+      content_locale: (language if AppConfig.content_locales.include?(language)),
       week_start: CLDRLite.week_start_for(locale),
-      ui_locale: AppConfig.ui_locales.include?(language) ? language : AppConfig.default_ui_locale
+      ui_locale: (language if I18n.available_locales.map(&:to_s).include?(language))
     )
   end
 end

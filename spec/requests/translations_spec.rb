@@ -10,32 +10,24 @@ describe "/translation" do
   describe "POST /replies/:reply_id/translation" do
     let(:request) { post reply_translation_path(reply), as: :turbo_stream }
 
-    specify do
-      RubyLLM::Test.stub_response({source_locale: "en", translations: [{locale: "es", name: "body", value: "<p>¡Conocí a 14 marcianos este año!</p>"}]})
-
+    specify "translates in the background" do
+      expect { request }.to have_enqueued_job(TranslationJob).with(reply, "es", user)
       is_expected.to have_http_status(:ok)
-      expect(reply.reload.localized_rich_body("es").to_html).to eq("<p>¡Conocí a 14 marcianos este año!</p>")
-      expect(RubyLLM::Test.requests.size).to eq(1)
+      expect(RubyLLM::Test.requests).to be_empty
     end
 
     specify "already translated" do
-      reply.update!(translations: [{locale: "es", fields: {body: "<p>Hola</p>"}}])
+      reply.update!(original_locale: "en", translations: [{locale: "es", fields: {body: "<p>Hola</p>"}}])
 
+      expect { request }.not_to have_enqueued_job(TranslationJob)
       is_expected.to have_http_status(:ok)
-      expect(RubyLLM::Test.requests).to be_empty
     end
 
     specify "in the user's language" do
       reply.update!(original_locale: "es")
 
+      expect { request }.not_to have_enqueued_job(TranslationJob)
       is_expected.to have_http_status(:ok)
-      expect(RubyLLM::Test.requests).to be_empty
-    end
-
-    specify "LLM error" do
-      allow(TranslatorAgent).to receive(:translate!).and_raise(RubyLLM::RateLimitError.new("Rate limit"))
-
-      is_expected.to have_http_status(:service_unavailable)
     end
 
     context "when the question is not active" do
@@ -50,12 +42,8 @@ describe "/translation" do
   describe "POST /comments/:comment_id/translation" do
     let(:request) { post comment_translation_path(comment), as: :turbo_stream }
 
-    specify "corrects the original locale" do
-      RubyLLM::Test.stub_response({source_locale: "ru", translations: [{locale: "es", name: "body", value: "<p>Y yo solo me vi en el espejo</p>"}]})
-
-      is_expected.to have_http_status(:ok)
-      expect(comment.reload).to have_attributes(original_locale: "ru")
-      expect(comment.translations.map(&:locale)).to eq(%w[es])
+    specify do
+      expect { request }.to have_enqueued_job(TranslationJob).with(comment, "es", user)
     end
   end
 end

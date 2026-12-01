@@ -2,10 +2,11 @@ class TranslationsController < ApplicationController
   before_action :set_localizable
 
   def create
-    locale = current_ui.content_locale
-    TranslatorAgent.translate!(@localizable, to: [locale]) unless @localizable.translated_into?(locale)
+    @locale = current_ui.content_locale
+    return if @localizable.translated_into?(@locale)
 
-    render "#{@localizable.model_name.plural}/translations/create"
+    TranslationJob.perform_later(@localizable, @locale, current_user)
+    render :pending
   end
 
   private

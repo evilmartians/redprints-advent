@@ -19,6 +19,6 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    params.expect(user: [:name, :nickname, ui_settings: [:content_locale, :week_start, :ui_locale]])
+    params.expect(user: [:name, :nickname, ui_settings: [:content_locale, :week_start, :ui_locale, :auto_translate_content]])
   end
 end

@@ -1,24 +1,23 @@
 require "rails_helper"
 
 describe User::UISettings do
-  it "defaults to the first content locale" do
-    AppConfig.with(content_locales: %w[de fr]) do
-      expect(described_class.new.content_locale).to eq("de")
+  describe "#content_locale" do
+    it "falls back to the UI locale" do
+      expect(described_class.new(ui_locale: "ru").content_locale).to eq("ru")
+      expect(described_class.new(ui_locale: "ru", content_locale: "de").content_locale).to eq("de")
     end
   end
 
   describe "#ui_locale" do
-    it "falls back to the default when the config no longer has the stored locale" do
+    it "falls back to the default when I18n no longer has the stored locale" do
       expect(described_class.new(ui_locale: "de").ui_locale).to eq("en")
     end
   end
 
   describe ".from_locale" do
     it "picks a supported UI locale" do
-      AppConfig.with(ui_locales: %w[en de]) do
-        expect(described_class.from_locale("de-AT").ui_locale).to eq("de")
-        expect(described_class.from_locale("fr-FR").ui_locale).to eq("en")
-      end
+      expect(described_class.from_locale("ru-RU").ui_locale).to eq("ru")
+      expect(described_class.from_locale("fr-FR").ui_locale).to eq("en")
     end
 
     it "picks the content locale and the first day of the week" do
@@ -31,14 +30,14 @@ describe User::UISettings do
     it "falls back to the defaults" do
       settings = described_class.from_locale(nil)
 
-      expect(settings.content_locale).to eq(AppConfig.default_content_locale)
+      expect(settings.content_locale).to eq("en")
       expect(settings.week_start).to eq(1)
     end
 
-    it "uses the default content locale for an unsupported language" do
+    it "uses the UI locale for an unsupported content language" do
       settings = described_class.from_locale("ar-EG")
 
-      expect(settings.content_locale).to eq(AppConfig.default_content_locale)
+      expect(settings.content_locale).to eq("en")
       expect(settings.week_start).to eq(6)
     end
   end

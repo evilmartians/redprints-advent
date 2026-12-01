@@ -13,7 +13,7 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   around_action do |_, action|
-    I18n.with_locale(user ? user.ui_settings.ui_locale : AppConfig.default_ui_locale, &action)
+    I18n.with_locale(user ? user.ui_settings.ui_locale : I18n.default_locale, &action)
   end
 
   def check(email, body)

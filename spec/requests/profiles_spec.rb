@@ -25,12 +25,17 @@ describe "/profile" do
     end
 
     specify "UI locale" do
-      AppConfig.with(ui_locales: %w[en de]) do
-        form_params[:ui_settings][:ui_locale] = "de"
+      form_params[:ui_settings][:ui_locale] = "ru"
 
-        is_expected.to redirect_to("/profile/edit")
-        expect(user.reload.ui_settings.ui_locale).to eq("de")
-      end
+      is_expected.to redirect_to("/profile/edit")
+      expect(user.reload.ui_settings.ui_locale).to eq("ru")
+    end
+
+    specify "showing translations automatically" do
+      form_params[:ui_settings][:auto_translate_content] = "1"
+
+      is_expected.to redirect_to("/profile/edit")
+      expect(user.reload.ui_settings.auto_translate_content).to be(true)
     end
 
     specify "nickname" do

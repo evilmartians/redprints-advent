@@ -42,8 +42,10 @@ module RedprintsAdvent
     #
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # UI locales come from the files in config/locales (English by default).
+    # UI locales: the languages of the interface, each with its file in config/locales (rails-i18n has the Rails
+    # strings). With more than one, users pick the UI language on the profile page.
     # Content locales (questions, replies) are a separate setting: AppConfig.content_locales.
+    config.i18n.available_locales = %i[en ru es]
     config.i18n.default_locale = :en
 
     # Rails generators configuration
