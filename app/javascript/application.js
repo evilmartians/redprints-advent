@@ -6,13 +6,8 @@ import cable from "cable"
 start(cable, { delayedUnsubscribe: true, requestSocketIDHeader: true })
 
 import "morphing"
-import "scoped_styles"
 import "controllers"
 import "reactionview"
-
-import { Runtime } from "reactionview"
-import { defineBehaviors } from "behaviors"
-import "herb_ext/turbo_streams"
-
-defineBehaviors(Runtime.start({ state: { debounce: 150 } }))
+import "turbo-herb"
+import "behaviors"
 import "lexxy"

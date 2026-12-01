@@ -162,6 +162,7 @@ en:
     comments:
       reply: "Reply"
       count: "Comments (%{count})"
+      loading: "Loading comments…"
     comment:
       edit: "Edit"
       delete: "Delete"

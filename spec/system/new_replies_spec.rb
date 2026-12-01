@@ -12,7 +12,7 @@ describe "Live updates of a question" do
     sign_in_as(user)
     visit question_path(question)
 
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    expect(page).to have_turbo_stream_connected(question, :live)
     expect(page.text.index("Anna Karenina")).to be < page.text.index("War and Peace")
 
     using_session(:bob) do

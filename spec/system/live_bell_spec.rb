@@ -9,7 +9,7 @@ describe "Live bell" do
 
   specify "a new notification shows up and another tab syncs the read state" do
     visit root_path
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    expect(page).to have_turbo_stream_connected(user, :notifications)
 
     perform_enqueued_jobs { deliver(:reaction, reactable: reply, user: bob) }
 
@@ -18,7 +18,7 @@ describe "Live bell" do
     using_session(:other_tab) do
       sign_in_as(user)
       visit root_path
-      expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+      expect(page).to have_turbo_stream_connected(user, :notifications)
     end
 
     click_on "Notifications"
@@ -37,12 +37,12 @@ describe "Live bell" do
     using_session(:other_tab) do
       sign_in_as(user)
       visit root_path
-      expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+      expect(page).to have_turbo_stream_connected(user, :notifications)
       within("#notifications_count") { expect(page).to have_text "1" }
     end
 
     visit root_path
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    expect(page).to have_turbo_stream_connected(user, :notifications)
 
     click_on "Notifications"
     within("#notifications") { click_on "Mark all as read" }

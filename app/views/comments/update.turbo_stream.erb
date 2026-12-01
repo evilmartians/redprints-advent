@@ -1,0 +1,2 @@
+<%= turbo_stream.update dom_id(@comment, :content), partial: "translations/content", locals: {record: @comment} %>
+<%= turbo_stream.herb_state dom_id(@comment), editing_comment: false %>

@@ -44,7 +44,7 @@ Rails.application.routes.draw do
       resource :translation, only: [:create], defaults: {localizable: "reply"}
       resource :subscription, only: [:create, :destroy], module: :replies
 
-      resources :comments, only: [:create, :update, :destroy] do
+      resources :comments, only: [:index, :create, :update, :destroy] do
         resources :reactions, only: [:create], defaults: {reactable: "comment"}
         resource :translation, only: [:create], defaults: {localizable: "comment"}
       end

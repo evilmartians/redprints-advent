@@ -35,11 +35,20 @@ describe "Comments" do
 
     before_all { create_list(:comment, 2, reply:) }
 
-    specify "user edits and deletes a comment" do
+    specify "user reacts to the answer with the thread open, edits and deletes a comment" do
       visit question_path(question)
 
       within "#reply_#{reply.id}" do
         click_on "Comments (3)"
+        expect(page).to have_css("#comment_#{comment.id}")
+
+        within "#reactions_reply_#{reply.id}" do
+          click_on "Add reaction"
+          within("#reaction_picker_reply_#{reply.id}") { click_on "Love" }
+          expect(page).to have_css(".item form[action^='/reactions/'] button[title='Love'][aria-pressed='true']")
+        end
+
+        expect(page).to have_no_css("#reaction_heart_comment_#{comment.id}")
 
         within "#comment_#{comment.id}" do
           expect(page).to have_text "Read it twice"

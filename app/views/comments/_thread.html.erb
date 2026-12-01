@@ -1,0 +1,31 @@
+<%# locals: (reply:, comments:) -%>
+
+<style scoped>
+  @layer components {
+    .panel {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .thread {
+      display: grid;
+      gap: var(--space-4);
+      padding-left: var(--space-4);
+      border-left: var(--border-thick) solid var(--color-thread);
+
+      @media (width >= 40rem) {
+        padding-left: var(--space-6);
+      }
+
+      &:not(:has(> *)) {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<div class="panel">
+  <div class="thread" id="<%= dom_id(reply, :thread) %>"><%= render partial: "comments/comment", collection: comments %></div>
+
+  <%= render "comments/composer", reply: %>
+</div>

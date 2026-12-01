@@ -1,0 +1,21 @@
+<%# locals: (count:) -%>
+
+<style scoped>
+  @layer components {
+    .icon {
+      display: inline-flex;
+      font-size: var(--icon-sm);
+    }
+
+    .collapse:is([data-open-comments="false"] *),
+    .expand:is([data-open-comments="true"] *) {
+      display: none;
+    }
+  }
+</style>
+
+<% if count.positive? %>
+  <span class="icon expand"><%= svg "tabler/outline/chevron-down" %></span><span class="icon collapse"><%= svg "tabler/outline/chevron-up" %></span><%= t("comments.comments.count", count:) %>
+<% else %>
+  <span class="icon"><%= svg "tabler/outline/message-circle" %></span><%= t("comments.comments.reply") %>
+<% end %>
