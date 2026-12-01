@@ -1,4 +1,5 @@
 require "herb/engine/scoped_style/visitor"
+require "herb/engine/component_tags/visitor"
 
 # See https://reactionview.dev/reference/configuration
 ReActionView.configure do |config|
@@ -22,6 +23,11 @@ ReActionView.configure do |config|
       def warn(...) = nil
     end)
   end
+
+  # Component tags: `<Shared.Poll interval="30" />` renders the `shared/poll` partial with these locals.
+  # See https://herb-tools.dev/language/components
+  config.engine.parser_options = {dot_notation_tags: true}
+  config.engine.visitors.use(Herb::Engine::ComponentTags::Visitor.new)
 
   # Scoped styles: `<style scoped>` in a template styles only the markup of this template.
   # `:hoist` writes each block once per page (not once per render).
