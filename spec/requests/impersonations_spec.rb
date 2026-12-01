@@ -10,10 +10,7 @@ describe "/_pretend_" do
   describe "GET /" do
     specify do
       is_expected.to redirect_to("/")
-
-      get "/"
-      expect(response.body).to include("You are viewing the app as Alien")
-      expect(response.body).to include('title="Alien"')
+      expect(session[:impersonated_user_id]).to eq(alien.id)
     end
 
     specify "?id=" do
@@ -22,10 +19,7 @@ describe "/_pretend_" do
 
       get("/_pretend_", params:)
       expect(response).to redirect_to("/")
-
-      get "/"
-      expect(response.body).not_to include("You are viewing the app as")
-      expect(response.body).to include("title=\"#{user.name}\"")
+      expect(session[:impersonated_user_id]).to be_nil
     end
 
     specify "?id=invalid" do

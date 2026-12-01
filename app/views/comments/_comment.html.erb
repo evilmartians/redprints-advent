@@ -108,7 +108,7 @@
   </div>
 
   <div class="content" id="<%= dom_id(comment, :content) %>">
-    <%= render "translations/content", record: comment %>
+    <%= render "translations/content", record: comment, own: editable %>
   </div>
 
   <% if editable %>

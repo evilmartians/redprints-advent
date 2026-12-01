@@ -14,6 +14,7 @@ describe "Translations" do
 
     within("#reply_#{reply.id}") { click_on "Translate" }
     within("#reply_#{reply.id}") { expect(page).to have_text "Translating…" }
+    expect(page).to have_turbo_stream_connected(reply, user)
 
     perform_enqueued_jobs
 
@@ -35,6 +36,7 @@ describe "Translations" do
 
     within("#reply_#{reply.id}") { click_on "Translate" }
     within("#reply_#{reply.id}") { expect(page).to have_text "Translating…" }
+    expect(page).to have_turbo_stream_connected(reply, user)
 
     perform_enqueued_jobs
 
@@ -72,14 +74,16 @@ describe "Translations" do
     end
   end
 
-  specify "the Translate button shows when the language is unknown or another one" do
+  specify "the Translate button shows when the language is unknown or another one, and not on own answers" do
     same = create(:reply, question:, body: "<p>My desk is by the window.</p>", original_locale: "en")
     unknown = create(:reply, question:, body: "<p>Mein Schreibtisch</p>")
+    own = create(:reply, question:, user:, body: "<p>Mein Tisch</p>")
 
     visit question_path(question)
 
     within("#reply_#{same.id}") { expect(page).to have_no_button "Translate" }
     within("#reply_#{unknown.id}") { expect(page).to have_button "Translate" }
     within("#reply_#{reply.id}") { expect(page).to have_button "Translate" }
+    within("#reply_#{own.id}") { expect(page).to have_no_button "Translate" }
   end
 end

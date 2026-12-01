@@ -7,6 +7,8 @@ module Translations
 
     def other_language = render_as_viewer(record: russian_reply)
 
+    def own_post = render_as_viewer(record: russian_reply, own: true)
+
     def translated = render_as_viewer(record: russian_reply.tap { it.translations = [{locale: "en", fields: {"body" => "<p>My desk is a kitchen table, and the view is great.</p>"}}] })
     # @!endgroup
 

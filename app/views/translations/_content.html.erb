@@ -1,4 +1,4 @@
-<%# locals: (record:, locale: current_ui.content_locale, translated: current_ui.auto_translate_content, translating: false, failed: false) -%>
+<%# locals: (record:, locale: current_ui.content_locale, translated: current_ui.auto_translate_content, translating: false, failed: false, own: false) -%>
 
 <%# herb:region record %>
 
@@ -87,7 +87,7 @@
 
 <% known = record.original_locale.present? %>
 
-<% if translated && known && record.original_locale != locale && record.translated_into?(locale) %>
+<% if !own && translated && known && record.original_locale != locale && record.translated_into?(locale) %>
   <%= record.localized_rich_body(locale) %>
 
   <details class="original">
@@ -106,7 +106,7 @@
       <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
       <span><%= t(".translating") %></span>
     </p>
-  <% elsif !known || record.original_locale != locale %>
+  <% elsif !own && (!known || record.original_locale != locale) %>
     <%= form_with url: polymorphic_path([record, :translation]) do %>
       <button type="submit" class="translate">
         <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
