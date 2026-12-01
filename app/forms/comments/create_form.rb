@@ -7,6 +7,7 @@ module Comments
     validate :comment_is_valid
 
     after_commit :notify_subscribers
+    after_commit :broadcast_refresh
 
     attr_reader :reply, :user, :locale, :comment
 
@@ -36,6 +37,15 @@ module Comments
 
     def notify_subscribers
       CommentNotifier.with(record: comment).deliver
+    end
+
+    def broadcast_refresh
+      AnyCable::Rails.broadcasting_to_others do
+        AnyCable.broadcast_adapter.batching do
+          Turbo::StreamsChannel.broadcast_action_to(reply, :comments, action: :refresh_frame, target: ActionView::RecordIdentifier.dom_id(reply, :comments))
+          Turbo::StreamsChannel.broadcast_update_to(reply.question, :live, target: ActionView::RecordIdentifier.dom_id(reply, :comments_label), partial: "comments/label", locals: {count: reply.reload.comments_count})
+        end
+      end
     end
   end
 end

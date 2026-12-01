@@ -87,7 +87,7 @@
   }
 </style>
 
-<div class="comment" id="<%= dom_id(comment) %>" data-editing-comment="<%= editing_comment %>">
+<div class="comment" id="<%= dom_id(comment) %>" data-editing-comment="<%= editing_comment %>" data-turbo-morph-permanent-attrs="data-editing-comment">
   <div class="author">
     <%= link_to person_path(comment.user.nickname), class: "person" do %>
       <%= render "users/avatar", user: comment.user, size: :sm %>
@@ -110,7 +110,7 @@
 
   <% if editable %>
     <div class="editor">
-      <%= render "comments/form", comment: %>
+      <div id="<%= dom_id(comment, :edit_form) %>"><%= render "comments/form", comment: %></div>
       <div class="form-actions">
         <button type="button" class="button button-secondary" data-herb-set="editing_comment=false"><%= t("comments.form.cancel") %></button>
         <button type="submit" class="button" form="<%= dom_id(comment, :form) %>"><%= t("comments.form.save") %></button>

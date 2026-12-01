@@ -27,7 +27,9 @@
 </style>
 
 <div class="panel">
+  <%= turbo_stream_from reply, :comments %>
+
   <div class="thread" id="<%= dom_id(reply, :thread) %>"><%= render partial: "comments/comment", collection: comments %></div>
 
-  <%= render "comments/composer", reply: %>
+  <div id="<%= dom_id(reply, :composer) %>"><%= render "comments/composer", reply: %></div>
 </div>

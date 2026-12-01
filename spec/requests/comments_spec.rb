@@ -43,6 +43,8 @@ describe "/comments" do
     specify do
       expect { request }.to change(reply.comments.where(user:), :count).by(1)
         .and change(reply.subscriptions.where(user:), :count).by(1)
+        .and have_broadcasted_turbo_stream_to(reply, :comments, action: :refresh_frame, target: "comments_reply_#{reply.id}")
+        .and have_broadcasted_turbo_stream_to(question, :live, action: :update, target: "comments_label_reply_#{reply.id}")
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq(Mime[:turbo_stream])
     end
@@ -50,7 +52,8 @@ describe "/comments" do
     specify "without body" do
       form_params[:body] = ""
 
-      expect { request }.not_to change(Comment, :count)
+      expect { request }.to not_change(Comment, :count)
+        .and not_have_broadcasted_to("#{reply.to_gid_param}:comments")
       is_expected.to have_http_status(:unprocessable_content)
     end
 
@@ -73,6 +76,7 @@ describe "/comments" do
 
     specify do
       expect { request }.to change { comment.reload.body.to_plain_text }.to("New")
+        .and have_broadcasted_turbo_stream_to(reply, :comments, action: :refresh_frame, target: "comments_reply_#{reply.id}")
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq(Mime[:turbo_stream])
     end
@@ -80,6 +84,7 @@ describe "/comments" do
     specify "without body" do
       form_params[:body] = ""
 
+      expect { request }.not_to have_broadcasted_to("#{reply.to_gid_param}:comments")
       is_expected.to have_http_status(:unprocessable_content)
     end
 
@@ -100,6 +105,8 @@ describe "/comments" do
 
     specify do
       expect { request }.to change(Comment, :count).by(-1)
+        .and have_broadcasted_turbo_stream_to(reply, :comments, action: :refresh_frame, target: "comments_reply_#{reply.id}")
+        .and have_broadcasted_turbo_stream_to(question, :live, action: :update, target: "comments_label_reply_#{reply.id}")
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq(Mime[:turbo_stream])
     end

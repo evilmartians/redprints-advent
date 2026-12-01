@@ -5,7 +5,20 @@ import { Runtime } from "reactionview"
 // action that sets Herb client state
 
 const RUNTIME_OPTIONS = { state: { debounce: 150 } }
+const HERB_TEMPLATES = "template[data-herb-manifests], template[data-herb-dependencies], template[data-herb-region]"
 const startCallbacks = []
+
+// A starting runtime reads the Herb templates metadata (manifests, dependencies, parked regions) and removes it from the
+// page. Keep copies, so that a restart without a new page (a frame morph) can give them to the new runtime
+const knownTemplates = new Map()
+
+function rememberTemplates(templates) {
+  for (const template of templates) knownTemplates.set(template.outerHTML, template.cloneNode(true))
+}
+
+function restoreTemplates() {
+  document.body.append(...[...knownTemplates.values()].map((template) => template.cloneNode(true)))
+}
 
 // Runs the callback with the runtime now and after each restart (a restarted runtime forgets what was defined on it)
 export function onRuntimeStart(callback) {
@@ -16,6 +29,8 @@ export function onRuntimeStart(callback) {
 }
 
 function startRuntime() {
+  rememberTemplates(document.querySelectorAll(HERB_TEMPLATES))
+
   const runtime = Runtime.start(RUNTIME_OPTIONS)
 
   for (const callback of startCallbacks) callback(runtime)
@@ -31,11 +46,25 @@ document.addEventListener("turbo:before-render", (event) => {
 
 document.addEventListener("turbo:morph", startRuntime)
 
+// The same for a frame morph (a frame with `refresh="morph"` that reloads): the morph reuses the comment nodes that mark
+// Herb regions by their position, so a region that moved (for example, content that a Turbo Stream added) loses its markers
+const morphingFrames = new WeakSet()
+
+document.addEventListener("turbo:before-frame-morph", (event) => {
+  morphingFrames.add(event.target)
+  Runtime.get()?.stop()
+})
+
+document.addEventListener("turbo:frame-render", (event) => {
+  if (!morphingFrames.delete(event.target)) return
+
+  restoreTemplates()
+  startRuntime()
+})
+
 // A Turbo Frame takes only the <turbo-frame> of the response. Before the frame renders, add what the frame content
 // needs from the rest of the response: the scoped styles (in the head, once per definition) and the Herb templates
 // metadata (manifests, dependencies, parked regions; in the body), so the runtime knows the templates of the frame
-const HERB_TEMPLATES = "template[data-herb-manifests], template[data-herb-dependencies], template[data-herb-region]"
-
 const frameResponses = new WeakMap()
 
 document.addEventListener("turbo:before-fetch-response", (event) => {
@@ -66,6 +95,7 @@ function adoptFrameResponse(doc) {
   }
 
   const templates = [...doc.body.querySelectorAll(HERB_TEMPLATES)].filter((template) => !template.closest("turbo-frame"))
+  rememberTemplates(templates)
   document.body.append(...templates)
 }
 

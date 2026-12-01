@@ -17,8 +17,8 @@
   }
 </style>
 
-<div class="composer" id="<%= dom_id(reply, :composer) %>">
-  <%= render "comments/form", comment: Comment.new(reply:) %>
+<div class="composer">
+  <div id="<%= dom_id(reply, :new_comment_form) %>"><%= render "comments/form", comment: Comment.new(reply:) %></div>
   <div class="form-actions">
     <% if reply.comments_count.zero? %>
       <button type="button" class="button button-secondary" data-herb-set="open_comments=false"><%= t("comments.form.cancel") %></button>
