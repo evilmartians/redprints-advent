@@ -3,7 +3,7 @@ import "@hotwired/turbo"
 import { start } from "@anycable/turbo-stream"
 import cable from "cable"
 
-start(cable, { delayedUnsubscribe: true, requestSocketIDHeader: true })
+start(cable, { delayedUnsubscribe: true, requestSocketIDHeader: true, presence: true })
 
 import "morphing"
 import "editor"

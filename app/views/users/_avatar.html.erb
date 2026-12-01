@@ -1,4 +1,4 @@
-<%# locals: (user:, size: :md) -%>
+<%# locals: (user:, size: :md, title: user.name) -%>
 
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
@@ -30,7 +30,7 @@
   }
 </style>
 
-<span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)" title="<%= user.name %>">
+<span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)" title="<%= title %>">
   <% if user.avatar.attached? %>
     <%= image_tag url_for(user.avatar.variant(:thumb)), class: "image", alt: user.name %>
   <% else %>

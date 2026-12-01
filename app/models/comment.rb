@@ -7,7 +7,7 @@ class Comment < ApplicationRecord
   belongs_to :user
 
   has_one :question, through: :reply
-  has_many :reactions, as: :reactable, dependent: :delete_all
+  has_many :reactions, as: :reactable, dependent: :destroy
 
   has_many :noticed_events, as: :record, dependent: :destroy, class_name: "Noticed::Event"
   has_many :notifications, through: :noticed_events, class_name: "Noticed::Notification"

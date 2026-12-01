@@ -39,6 +39,13 @@ describe Reply do
       expect { last.destroy! }.to change { question.reload.last_reply_at }.to(first.created_at)
       expect { first.destroy! }.to change { question.reload.last_reply_at }.to(nil)
     end
+
+    it "deletes the notifications about its reactions" do
+      reply = create(:reply, question:)
+      deliver(:reaction, reactable: reply)
+
+      expect { reply.destroy! }.to change(Noticed::Notification, :count).to(0)
+    end
   end
 
   describe "#subscribe" do

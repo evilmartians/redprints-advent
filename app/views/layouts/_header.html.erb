@@ -78,6 +78,8 @@
     <% end %>
 
     <div class="actions">
+      <%= yield :presence %>
+
       <%= link_to about_path, class: "toggle", title: t(".about") do %>
         <%= svg "tabler/outline/help-circle" %>
         <span class="sr-only"><%= t(".about") %></span>

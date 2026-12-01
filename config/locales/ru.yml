@@ -153,6 +153,8 @@ ru:
     flash:
       close: "Закрыть"
   shared:
+    presence:
+      label: "Сейчас здесь"
     lightbox:
       title: "Просмотр изображения"
       close: "Закрыть"

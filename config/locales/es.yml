@@ -153,6 +153,8 @@ es:
     flash:
       close: "Cerrar"
   shared:
+    presence:
+      label: "Aquí ahora"
     lightbox:
       title: "Visor de imágenes"
       close: "Cerrar"

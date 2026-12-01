@@ -153,6 +153,8 @@ en:
     flash:
       close: "Close"
   shared:
+    presence:
+      label: "Here now"
     lightbox:
       title: "Image viewer"
       close: "Close"

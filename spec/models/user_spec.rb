@@ -43,4 +43,13 @@ describe User do
       expect(user.errors).to include(:nickname)
     end
   end
+
+  describe "#destroy" do
+    it "deletes the notifications about the user's reactions" do
+      user = create(:user)
+      deliver(:reaction, reactable: create(:reply), user:)
+
+      expect { user.destroy! }.to change(Noticed::Notification, :count).to(0)
+    end
+  end
 end
