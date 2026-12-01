@@ -27,6 +27,24 @@ describe Replies::CreateForm do
         .and not_change(user.notifications, :count)
     end
 
+    context "with a mention" do
+      let_it_be(:bob) { create(:user) }
+
+      let(:body) { "<p>Ask #{mention(bob)}</p>" }
+
+      specify "notifies and subscribes the mentioned user" do
+        expect { form.save }.to change(bob.notifications.where(type: "MentionNotifier::Notification"), :count).by(1)
+          .and change(bob.reply_subscriptions.active, :count).by(1)
+      end
+
+      specify "notifies a mentioned follower once, about the mention" do
+        bob.follows.create!(followee: user)
+
+        expect { form.save }.to change(bob.notifications, :count).by(1)
+        expect(bob.notifications.last.type).to eq("MentionNotifier::Notification")
+      end
+    end
+
     specify "shows the new replies banner to the other viewers of the question" do
       expect { form.save }.to have_broadcasted_turbo_stream_to(question, :live, action: :remove, target: "new_replies_marker")
     end

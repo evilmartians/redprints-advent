@@ -56,7 +56,7 @@ module Localizable
   end
 
   def localized_rich_text(name, locale)
-    original = public_send(name)
+    original = public_send(name)&.body
     return original if original_locale == locale.to_s
 
     translated = translation_for(locale)&.fields&.dig(name.to_s).presence

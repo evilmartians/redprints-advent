@@ -45,6 +45,14 @@ describe "/replies" do
       expect(reply.reload.body.to_plain_text).to eq "Old"
     end
 
+    specify "with a new mention" do
+      bob = create(:user)
+      form_params[:body] = "<p>New, #{mention(bob)}</p>"
+
+      expect { request }.to change(bob.notifications.where(type: "MentionNotifier::Notification"), :count).by(1)
+        .and change(reply.subscriptions.where(user: bob), :count).by(1)
+    end
+
     context "when someone else's reply" do
       let(:reply) { create(:reply, question:) }
 

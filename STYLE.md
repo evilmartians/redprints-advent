@@ -41,7 +41,7 @@ Add a utility class only when a template uses it.
 
 ## Scoped styles
 
-Herb (`config/initializers/reactionview.rb`) adds a `data-herb-scope-*` attribute to each element that a template writes, and the same attribute to each selector of its `<style scoped>` block. Herb writes each block once per page, in `<head>`.
+Herb (`config/initializers/reactionview.rb`) adds a `data-herb-scope-*` attribute to each element that a template writes, and the same attribute to each selector of its `<style scoped>` block. Herb writes each block once per page, in `<head>`. A Turbo Frame response brings the blocks of what it renders, and `app/javascript/turbo-herb.js` adds them to the page. A Turbo Stream response has no `<head>`, so its blocks are lost: a stream renders only partials that are already on the page. For new content, reload the frame (`refresh_frame`).
 
 ### Rules
 
@@ -49,6 +49,7 @@ Herb (`config/initializers/reactionview.rb`) adds a `data-herb-scope-*` attribut
 2. Put all rules of the block in `@layer components { ... }`. Rules outside a layer win over all layers, utilities too.
 3. Write static CSS. Herb does not scope a block with ERB in it.
 4. Use class selectors. CSS nesting is available (`&:hover`, `@media` inside a rule).
+5. Do not use a scoped block for markup inside rich text (the partials of Action Text attachments, such as a mention): Action Text removes the scope attributes when it renders an attachment, and Lexxy stores the editor markup as it is. Style it in `rich_text.css` by the content type of the attachment (`action-text-attachment[content-type="application/vnd.actiontext.mention"]`).
 
 ### What a scope reaches
 

@@ -2,7 +2,7 @@ module Replies
   class SubscriptionsController < ApplicationController
     def create
       reply = Reply.active.find(params[:reply_id])
-      reply.subscribe(current_user)
+      reply.subscribe(current_user, force: true)
 
       redirect_to question_path(reply.question_id)
     end

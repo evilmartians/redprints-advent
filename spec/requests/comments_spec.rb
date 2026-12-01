@@ -88,6 +88,14 @@ describe "/comments" do
       is_expected.to have_http_status(:unprocessable_content)
     end
 
+    specify "with a new mention" do
+      bob = create(:user)
+      form_params[:body] = "<p>New, #{mention(bob)}</p>"
+
+      expect { request }.to change(bob.notifications.where(type: "MentionNotifier::Notification"), :count).by(1)
+        .and change(reply.subscriptions.where(user: bob), :count).by(1)
+    end
+
     context "when someone else's comment" do
       let(:comment) { create(:comment, reply:) }
 

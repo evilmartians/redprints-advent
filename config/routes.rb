@@ -53,6 +53,8 @@ Rails.application.routes.draw do
 
   resources :reactions, only: [:destroy]
 
+  get "people/mentions", to: "people/mentions#index", as: :people_mentions
+
   scope "people/@:nickname", constraints: {nickname: /[a-z0-9_-]+/} do
     get "/", to: "people#show", as: :person
     resource :follow, only: [:create, :destroy], module: :people, as: :person_follow

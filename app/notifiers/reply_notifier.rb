@@ -1,5 +1,5 @@
 class ReplyNotifier < ApplicationNotifier
-  recipients { record.user.followers }
+  recipients { record.user.followers.where.not(id: record.mentionees.map(&:id)) }
 
   notification_methods do
     def target = record

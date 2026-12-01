@@ -7,10 +7,12 @@
       placeholder: t(".placeholder"),
       rows: 3,
       toolbar: "false",
-      attachments: "false",
+      "permitted-attachment-types": User::MENTION_CONTENT_TYPE,
       "code-blocks": "false",
       headings: "[]",
-      tables: "false" %>
+      tables: "false" do %>
+      <%= render "users/mention_prompt" %>
+    <% end %>
     <% comment.errors.full_messages_for(:body).each do |message| %>
       <p class="field-error"><%= message %></p>
     <% end %>

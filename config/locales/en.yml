@@ -178,6 +178,9 @@ en:
       cancel: "Cancel"
     destroy:
       deleted: "Your comment is deleted"
+  users:
+    mention_prompt:
+      empty: "Nobody found"
   people:
     profile:
       replies: "Recent answers"
@@ -209,6 +212,8 @@ en:
       commented_on_your_reply: "commented on your reply"
       commented_on_reply: "commented on %{author}’s reply"
       answered: "answered"
+      mentioned_you_in_reply: "mentioned you in a reply"
+      mentioned_you_in_comment: "mentioned you in a comment"
       in: "in “%{title}”"
       ago: "%{time} ago"
       mark_read: "Mark as read"

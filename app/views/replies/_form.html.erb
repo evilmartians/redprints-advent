@@ -4,11 +4,13 @@
   <div class="field">
     <%= f.rich_textarea :body,
       "aria-invalid": reply.errors.include?(:body),
-      "permitted-attachment-types": "image/jpeg image/png image/gif image/webp",
+      "permitted-attachment-types": "image/jpeg image/png image/gif image/webp #{User::MENTION_CONTENT_TYPE}",
       "remote-images": "false",
       headings: "[]",
       tables: "false",
-      toolbar: {upload: "image"}.to_json %>
+      toolbar: {upload: "image"}.to_json do %>
+      <%= render "users/mention_prompt" %>
+    <% end %>
     <% reply.errors.full_messages_for(:body).each do |message| %>
       <p class="field-error"><%= message %></p>
     <% end %>

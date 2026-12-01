@@ -18,7 +18,9 @@ class RepliesController < ApplicationController
     reply = current_user.replies.find(params[:id])
     question = reply.question
 
-    if reply.update(reply_params)
+    form = Replies::UpdateForm.with(reply:).from(params.require(:reply))
+
+    if form.save
       redirect_to question_path(question)
     else
       render turbo_stream: turbo_stream.update(
@@ -34,11 +36,5 @@ class RepliesController < ApplicationController
     reply.destroy!
 
     redirect_to question_path(reply.question), notice: t(".deleted"), status: :see_other
-  end
-
-  private
-
-  def reply_params
-    params.expect(reply: [:body])
   end
 end

@@ -1,5 +1,6 @@
 class Reply < ApplicationRecord
   include Editable
+  include Mentionable
   include Localizable
 
   belongs_to :question, counter_cache: true
@@ -21,7 +22,16 @@ class Reply < ApplicationRecord
 
   validates :body, presence: true
 
-  def subscribe(user) = subscriptions.upsert({user_id: user.id, active: true}, unique_by: %i[reply_id user_id])
+  def subscribe(*users, force: false)
+    rows = users.uniq.map { {user_id: it.id, active: true} }
+    return if rows.empty?
+
+    if force
+      subscriptions.upsert_all(rows, unique_by: %i[reply_id user_id])
+    else
+      subscriptions.insert_all(rows, unique_by: %i[reply_id user_id])
+    end
+  end
 
   def unsubscribe(user) = subscriptions.upsert({user_id: user.id, active: false}, unique_by: %i[reply_id user_id])
   validates :user_id, uniqueness: {scope: :question_id}

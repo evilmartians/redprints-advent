@@ -1,4 +1,8 @@
 class User < ApplicationRecord
+  include ActionText::Attachable
+
+  MENTION_CONTENT_TYPE = "application/vnd.actiontext.mention"
+
   has_secure_token :auth_token
 
   has_many :replies, dependent: :destroy
@@ -32,6 +36,12 @@ class User < ApplicationRecord
   def notification_feed = NotificationFeed.new(self)
 
   def notification_settings = NotificationSettings.new(notification_bits)
+
+  def attachable_content_type = MENTION_CONTENT_TYPE
+
+  def to_attachable_partial_path = "users/mention"
+
+  def to_editor_content_attachment_partial_path = "users/mention_editor"
 
   private
 

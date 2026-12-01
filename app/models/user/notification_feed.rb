@@ -10,7 +10,7 @@ class User::NotificationFeed
     author = {user: {avatar_attachment: :blob}}
     ActiveRecord::Associations::Preloader.new(records: records.grep(Reaction), associations: [author, {reactable: :question}]).call
     ActiveRecord::Associations::Preloader.new(records: records.grep(Comment), associations: [author, :rich_text_body, :question, {reply: :user}]).call
-    ActiveRecord::Associations::Preloader.new(records: records.grep(Reply), associations: [author, :question]).call
+    ActiveRecord::Associations::Preloader.new(records: records.grep(Reply), associations: [author, :rich_text_body, :question]).call
 
     notifications.group_by { group_key(it.record) || it.id }.values.first(limit)
   end

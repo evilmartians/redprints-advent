@@ -87,12 +87,16 @@ document.addEventListener("turbo:before-frame-render", (event) => {
   }
 })
 
-function adoptFrameResponse(doc) {
-  const styles = new Set([...document.head.querySelectorAll("style[data-herb-scoped-styles]")].map((style) => style.textContent))
+function adoptStyles(styles) {
+  const present = [...document.head.querySelectorAll("style[data-herb-scoped-styles]")].map((style) => style.textContent)
 
-  for (const style of doc.head.querySelectorAll("style[data-herb-scoped-styles]")) {
-    if (!styles.has(style.textContent)) document.head.append(style)
+  for (const style of styles) {
+    if (!present.some((css) => css.includes(style.textContent))) document.head.append(style)
   }
+}
+
+function adoptFrameResponse(doc) {
+  adoptStyles(doc.head.querySelectorAll("style[data-herb-scoped-styles]"))
 
   const templates = [...doc.body.querySelectorAll(HERB_TEMPLATES)].filter((template) => !template.closest("turbo-frame"))
   rememberTemplates(templates)

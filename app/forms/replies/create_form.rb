@@ -1,14 +1,11 @@
 module Replies
-  class CreateForm < ApplicationForm
+  class CreateForm < BaseForm
     self.model_name = "Reply"
 
-    attribute :body
-
-    validate :reply_is_valid
     after_commit :notify_followers
     after_commit :broadcast_new_reply
 
-    attr_reader :question, :user, :locale, :reply
+    attr_reader :question, :user, :locale
 
     def assign_context(**)
       super
@@ -23,16 +20,10 @@ module Replies
     end
 
     def submit!
-      reply.save!
-      reply.subscribe(user)
-      reply
+      super.tap { reply.subscribe(user) }
     end
 
     private
-
-    def reply_is_valid
-      merge_errors!(reply) unless reply.valid?
-    end
 
     def notify_followers
       ReplyNotifier.with(record: reply).deliver

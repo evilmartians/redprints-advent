@@ -6,8 +6,9 @@ describe "Comments" do
 
   before { sign_in_as(user) }
 
-  specify "user comments on an answer" do
+  specify "user comments on an answer and mentions someone" do
     reply = create(:reply, question:, body: "<p>War and Peace</p>")
+    bob = create(:user, name: "Bob Cat")
 
     visit question_path(question)
 
@@ -15,9 +16,13 @@ describe "Comments" do
       click_on "Reply"
 
       with_editor(".composer") do |editor|
-        editor.send_keys("Too long for a December read")
+        editor.send_keys("Too long for a December read, @Bo")
       end
+    end
 
+    find(".lexxy-prompt-menu__item", text: "Bob Cat").click
+
+    within "#reply_#{reply.id}" do
       within(".composer") do
         click_on "Reply"
       end
@@ -25,6 +30,8 @@ describe "Comments" do
       expect(page).to have_button "Comments (1)"
       expect(page).to have_css(".comment", text: "Kraken")
       expect(page).to have_css(".comment .content", text: "Too long for a December read")
+      expect(page).to have_link "@Bob Cat", href: "/people/@#{bob.nickname}"
+      within(".comment") { expect(page).to have_no_editor }
       expect(page).to have_no_css(".composer lexxy-editor", text: "Too long")
     end
   end

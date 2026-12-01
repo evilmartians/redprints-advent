@@ -47,6 +47,29 @@
       "note": "False negative (.from calls no SQL)"
     },
     {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "bba13166fe8fe65f956ee637d124f5ec1cdaa526aa8ad43214d5d68906d7793b",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/comments_controller.rb",
+      "line": 29,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Comments::UpdateForm.with(:comment => current_user.comments.find(params[:id])).from(params.require(:comment))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CommentsController",
+        "method": "update"
+      },
+      "user_input": "params.require(:comment)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "False negative (.from calls no SQL)"
+    },
+    {
       "warning_type": "HTTP Verb Confusion",
       "warning_code": 118,
       "fingerprint": "e14086523186318cd2c6566224f6763f24313b9706b418577c85d470980741fc",
@@ -107,6 +130,29 @@
         "type": "method",
         "class": "RepliesController",
         "method": "create"
+      },
+      "user_input": "params.require(:reply)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "False negative (.from calls no SQL)"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "3799368982f9c48d275c6b4a1c55b0c419ad347d1c82af13e54872403af194b2",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/replies_controller.rb",
+      "line": 21,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Replies::UpdateForm.with(:reply => current_user.replies.find(params[:id])).from(params.require(:reply))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "RepliesController",
+        "method": "update"
       },
       "user_input": "params.require(:reply)",
       "confidence": "Medium",

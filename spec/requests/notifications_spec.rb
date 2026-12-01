@@ -30,6 +30,8 @@ describe "/notifications" do
           followee = create(:user, :with_avatar)
           user.follows.create!(followee:)
           deliver(:reply, question:, user: followee)
+          deliver(:reply, question:, user: create(:user, :with_avatar), body: "<p>Hi #{mention(user)}</p>", via: MentionNotifier)
+          deliver(:comment, reply: other_reply, user: create(:user, :with_avatar), body: "<p>Hi #{mention(user)}</p>", via: MentionNotifier)
         end
       end
 

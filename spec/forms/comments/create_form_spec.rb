@@ -31,6 +31,32 @@ describe Comments::CreateForm do
       expect(off.reload).not_to be_active
     end
 
+    context "with a mention" do
+      let_it_be(:bob) { create(:user) }
+
+      let(:body) { "<p>Same here, #{mention(bob)}</p>" }
+
+      specify "notifies and subscribes the mentioned user" do
+        expect { form.save }.to change(bob.notifications.where(type: "MentionNotifier::Notification"), :count).by(1)
+          .and change(reply.subscriptions.active.where(user: bob), :count).by(1)
+      end
+
+      specify "notifies a mentioned subscriber once, about the mention" do
+        create(:subscription, reply:, user: bob)
+
+        expect { form.save }.to change(bob.notifications, :count).by(1)
+        expect(bob.notifications.last.type).to eq("MentionNotifier::Notification")
+      end
+
+      specify "keeps a subscription that is off" do
+        off = create(:subscription, reply:, user: bob, active: false)
+
+        form.save
+
+        expect(off.reload).not_to be_active
+      end
+    end
+
     specify "does not notify a subscription that is off" do
       subscription.update!(active: false)
 

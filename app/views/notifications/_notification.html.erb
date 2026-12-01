@@ -122,6 +122,8 @@
             <%= render partial: "reactions/icon", collection: records.map(&:kind).uniq, as: :kind %>
           </span>
           <%= t(".to_your_#{target.model_name.element}") %>
+        <% elsif newest.is_a?(MentionNotifier::Notification) %>
+          <%= t(".mentioned_you_in_#{target.model_name.element}") %>
         <% elsif records.first.is_a?(Reply) %>
           <%= t(".answered") %>
         <% elsif target.reply.user_id == newest.recipient_id %>
@@ -130,8 +132,8 @@
           <%= t(".commented_on_reply", author: target.reply.user.name) %>
         <% end %>
       </span>
-      <% if records.first.is_a?(Comment) %>
-        <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).to_plain_text.truncate(140) %></span>
+      <% if records.first.is_a?(Comment) || newest.is_a?(MentionNotifier::Notification) %>
+        <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).to_text_excerpt(length: 140) %></span>
       <% end %>
       <span class="where"><%= t(".in", title: newest.question.localized_title(current_ui.content_locale)) %></span>
       <time class="time" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>

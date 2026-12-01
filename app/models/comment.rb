@@ -1,5 +1,6 @@
 class Comment < ApplicationRecord
   include Editable
+  include Mentionable
   include Localizable
 
   belongs_to :reply, counter_cache: true

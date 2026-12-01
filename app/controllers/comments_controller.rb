@@ -1,5 +1,5 @@
 class CommentsController < ApplicationController
-  after_action :broadcast_refresh, only: %i[update destroy], if: -> { response.successful? }
+  after_action :broadcast_refresh, only: :destroy
 
   def index
     @reply = Reply.active.find(params[:reply_id])
@@ -26,7 +26,9 @@ class CommentsController < ApplicationController
   def update
     @comment = current_user.comments.find(params[:id])
 
-    unless @comment.update(comment_params)
+    form = Comments::UpdateForm.with(comment: @comment).from(params.require(:comment))
+
+    unless form.save
       render turbo_stream: turbo_stream.update(
         helpers.dom_id(@comment, :edit_form),
         partial: "comments/form",
@@ -54,9 +56,5 @@ class CommentsController < ApplicationController
         Turbo::StreamsChannel.broadcast_update_to(reply.question, :live, target: helpers.dom_id(reply, :comments_label), partial: "comments/label", locals: {count: reply.comments_count})
       end
     end
-  end
-
-  def comment_params
-    params.expect(comment: [:body])
   end
 end

@@ -21,4 +21,22 @@
   lexxy-editor[rows="3"] {
     --lexxy-editor-rows: 3lh;
   }
+
+  /* A mention (`users/_mention_editor` in the editor, `users/_mention` in the content): rich text loses the scope
+     attributes (Lexxy stores the editor markup as it is, Action Text sanitizes the rendered attachments), so the styles
+     are global */
+  action-text-attachment[content-type="application/vnd.actiontext.mention"] {
+    --lexxy-attachment-text-color: var(--color-brand);
+
+    font-weight: 500;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
 }

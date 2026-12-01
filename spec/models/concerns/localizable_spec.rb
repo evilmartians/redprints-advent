@@ -80,7 +80,7 @@ describe Localizable do
         end
 
         it "returns the original rich text if no translation" do
-          expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body)
+          expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body.body)
         end
 
         it "defines only the rich text reader for a rich text attribute" do

@@ -49,10 +49,22 @@ describe Reply do
       expect { reply.subscribe(user) }.to change(reply.subscriptions.active.where(user:), :count).by(1)
     end
 
-    specify "turns on a subscription that is off" do
+    specify "subscribes several users at once" do
+      other = create(:user)
+
+      expect { reply.subscribe(user, other, user) }.to change(reply.subscriptions.active, :count).by(2)
+    end
+
+    specify "keeps a subscription that is off" do
       subscription = create(:subscription, reply:, user:, active: false)
 
-      expect { reply.subscribe(user) }.to change { subscription.reload.active }.to(true)
+      expect { reply.subscribe(user) }.not_to change { subscription.reload.active }
+    end
+
+    specify "turns on a subscription that is off with force" do
+      subscription = create(:subscription, reply:, user:, active: false)
+
+      expect { reply.subscribe(user, force: true) }.to change { subscription.reload.active }.to(true)
     end
   end
 

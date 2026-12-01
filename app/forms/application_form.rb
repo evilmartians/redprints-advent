@@ -83,6 +83,8 @@ class ApplicationForm
 
   def with_transaction(&) = ApplicationRecord.transaction(&)
 
+  def dom_id(...) = ActionView::RecordIdentifier.dom_id(...)
+
   def submit!
     raise NotImplementedError
   end
