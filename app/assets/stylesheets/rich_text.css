@@ -11,6 +11,8 @@
     --lexxy-color-ink-inverted: var(--color-surface);
     --lexxy-color-accent-dark: var(--color-brand);
     --lexxy-color-accent-medium: var(--color-brand-hover);
+    --lexxy-color-accent-light: var(--color-control-muted-hover);
+    --lexxy-color-accent-lightest: var(--color-control-muted);
     --lexxy-color-link: var(--color-brand);
   }
 }
