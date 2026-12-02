@@ -61,9 +61,10 @@
 
 <div class="subscription" data-subscribed-reply="<%= subscribed_reply %>">
   <%= form_with url: reply_subscription_path(reply), method: (subscribed ? :delete : :post) do %>
-    <button type="submit" class="toggle" title="<%= t(".hint") %>" aria-pressed="<%= subscribed_reply %>" data-herb-toggle="subscribed_reply">
+    <button type="submit" class="toggle" aria-pressed="<%= subscribed_reply %>" data-herb-toggle="subscribed_reply">
       <span class="off"><span class="icon"><%= svg "tabler/outline/bell" %></span><%= t(".subscribe") %></span>
       <span class="on"><span class="icon"><%= svg "tabler/outline/bell-ringing" %></span><%= t(".subscribed") %></span>
+      <span class="sr-only"><%= t(".hint") %></span>
     </button>
   <% end %>
 </div>

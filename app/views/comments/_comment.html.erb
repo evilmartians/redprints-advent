@@ -95,12 +95,12 @@
     <% end %>
     <time class="date" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at, format: :reply) %></time>
     <% if comment.edited_at %>
-      <span class="date" title="<%= t(".edited_at", time: l(comment.edited_at, format: :reply)) %>"><%= t(".edited") %></span>
+      <span class="date"><%= t(".edited") %><span class="sr-only"> <%= l(comment.edited_at, format: :reply) %></span></span>
     <% end %>
     <% if editable %>
       <div class="actions">
-        <button type="button" class="action" title="<%= t(".edit") %>" data-herb-toggle="editing_comment"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>
-        <%= link_to comment_path(comment), class: "action", title: t(".delete"), data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete")} do %>
+        <button type="button" class="action" data-herb-toggle="editing_comment"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>
+        <%= link_to comment_path(comment), class: "action", data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete")} do %>
           <%= svg "tabler/outline/trash" %><span class="sr-only"><%= t(".delete") %></span>
         <% end %>
       </div>

@@ -10,11 +10,11 @@ describe "Impersonation" do
     visit impersonate_path(id: alien.signed_id(purpose: :impersonate))
 
     expect(page).to have_text "You are viewing the app as Alien"
-    expect(page).to have_css("header [title='Alien']")
+    expect(page).to have_css("header [aria-label='Alien']")
 
     click_on "Stop"
 
     expect(page).to have_no_text "You are viewing the app as"
-    expect(page).to have_css("header [title='Carol']")
+    expect(page).to have_css("header [aria-label='Carol']")
   end
 end

@@ -120,6 +120,8 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 - Every partial declares strict locals, also `<%# locals: () -%>` when it takes none.
 - Extract reusable markup into a partial (for example, `shared/_logo`). Do not use `capture`.
 - Keep the view logic in the view when nothing else uses it. Do not make a helper for one template.
+- No `title` attributes: they are invisible on touch screens and to most keyboard users. A control with only an icon gets its name as `<span class="sr-only">` text inside it (`<%= svg "tabler/outline/trash" %><span class="sr-only"><%= t(".delete") %></span>`). Extra information (a hint, a time) goes into sr-only text, or on the page.
+- An image has `alt`; a picture made of text (the letter of an avatar without a photo) has `role="img"` and `aria-label`.
 
 ## Linting
 
@@ -134,7 +136,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 | `style-attribute-custom-properties-only` | A `style` attribute sets only custom properties |
 | `erb-no-capture` | No `capture` in templates |
 
-The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
+The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on, with all the `a11y-*` rules, `html-no-title-attribute`, `html-navigation-has-label`, `html-no-block-inside-inline`, and `html-no-event-handler-attributes`. `.herb.yml` lists the built-in rules that stay off, with the reasons. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
 
 herb-lint 0.11.2 does not see the elements that `link_to` and `image_tag` make (https://github.com/marcoroth/herb/pull/2922). A template with selectors for such elements has a counted disable comment. Set the count to the number of such selectors. When the fix is released, the linter reports the comment as out of date; then remove it.
 

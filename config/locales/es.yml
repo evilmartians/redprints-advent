@@ -175,7 +175,6 @@ es:
     reply:
       edit: "Editar"
       edited: "editada"
-      edited_at: "Editada el %{time}"
       delete: "Eliminar"
       confirm_delete: "¿Eliminar tu respuesta?"
     destroy:
@@ -196,7 +195,6 @@ es:
     comment:
       edit: "Editar"
       edited: "editado"
-      edited_at: "Editado el %{time}"
       delete: "Eliminar"
       confirm_delete: "¿Eliminar tu comentario?"
     form:

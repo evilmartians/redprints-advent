@@ -138,13 +138,13 @@
 
 <div class="item" id="<%= dom_id(reactable, "reaction_#{kind}") %>" data-reaction-count="<%= reaction_count %>" data-turbo-morph-permanent-attrs="data-who-hidden">
   <% if readonly %>
-    <span class="chip" tabindex="0" title="<%= t("reactions.reactions.kinds.#{kind}") %>">
+    <span class="chip" tabindex="0">
       <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
       <span class="chip-count"><%= reaction_count %></span>
     </span>
   <% else %>
     <%= form_with url: (mine ? reaction_path(mine) : polymorphic_path([reactable, :reactions])), method: (mine ? :delete : :post) do %>
-      <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" title="<%= t("reactions.reactions.kinds.#{kind}") %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-reaction-pick="<%= dom_id(reactable, "reaction_#{kind}") %>">
+      <button type="submit" class="toggle" name="reaction[kind]" value="<%= kind %>" aria-pressed="<%= pressed_reaction %>" data-reacted="<%= reaction_count > 0 %>" data-reaction-pick="<%= dom_id(reactable, "reaction_#{kind}") %>">
         <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>
       </button>
     <% end %>

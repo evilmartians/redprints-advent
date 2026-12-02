@@ -50,7 +50,7 @@ describe "Invitations" do
     expect(page).to have_current_path(root_path)
 
     within "body > header" do
-      expect(page).to have_css "[title='Invited Alien']"
+      expect(page).to have_css "[aria-label='Invited Alien']"
     end
 
     expect(User.where(email: "octocat@example.com")).not_to exist

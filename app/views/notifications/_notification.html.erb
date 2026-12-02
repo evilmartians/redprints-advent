@@ -139,7 +139,7 @@
       <time class="time" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>
     </span>
   <% end %>
-  <%= link_to notification_path(newest), class: "read", title: t(".mark_read"), data: {turbo_method: :delete} do %>
+  <%= link_to notification_path(newest), class: "read", data: {turbo_method: :delete} do %>
     <%= svg "tabler/outline/check" %><span class="sr-only"><%= t(".mark_read") %></span>
   <% end %>
 </div>

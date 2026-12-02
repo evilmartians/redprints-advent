@@ -13,24 +13,24 @@ describe "Reactions" do
     visit question_path(question)
 
     within "#reply_#{reply.id}" do
-      expect(page).to have_css(".item button[title='Love']")
-      expect(page).to have_no_css(".item button[title='Like']")
+      expect(page).to have_css(".item button[value='heart']")
+      expect(page).to have_no_css(".item button[value='like']")
 
       click_on "Add reaction"
       within("#reaction_picker_reply_#{reply.id}") { click_on "Like" }
 
       expect(page).to have_no_css("#reaction_picker_reply_#{reply.id}")
-      expect(page).to have_css(".item button[title='Like'][aria-pressed='true']")
-      expect(page).to have_css(".item form[action^='/reactions/'] button[title='Like']")
-      expect(page.all(".item button").pluck(:title)).to eq(%w[Like Love])
+      expect(page).to have_css(".item button[value='like'][aria-pressed='true']")
+      expect(page).to have_css(".item form[action^='/reactions/'] button[value='like']")
+      expect(page.all(".item button").pluck(:value)).to eq(%w[like heart])
 
-      find(".item button[title='Love']").hover
+      find(".item button[value='heart']").hover
       expect(page).to have_css("[role=tooltip]", text: "Bob")
 
-      find(".item button[title='Like']").click
+      find(".item button[value='like']").click
 
-      expect(page).to have_no_css(".item button[title='Like']")
-      expect(page).to have_css(".item button[title='Love']")
+      expect(page).to have_no_css(".item button[value='like']")
+      expect(page).to have_css(".item button[value='heart']")
     end
   end
 
@@ -40,16 +40,16 @@ describe "Reactions" do
     visit question_path(question)
 
     within "#reply_#{reply.id}" do
-      love = find(".item button[title='Love']")
+      love = find(".item button[value='heart']")
       love.hover
       expect(page).to have_css("[role=tooltip]", text: "Bob")
 
       love.click
-      expect(page).to have_css(".item form[action^='/reactions/'] button[title='Love'][aria-pressed='true']")
+      expect(page).to have_css(".item form[action^='/reactions/'] button[value='heart'][aria-pressed='true']")
       expect(page).to have_no_css("[role=tooltip]", text: "Bob")
 
       find(".add").hover
-      find(".item button[title='Love']").hover
+      find(".item button[value='heart']").hover
       expect(page).to have_css("[role=tooltip]", text: "Bob")
     end
   end
@@ -63,9 +63,9 @@ describe "Reactions" do
     within "#reply_#{own.id}" do
       expect(page).to have_no_button "Like"
       expect(page).to have_no_button "Love"
-      expect(page).to have_css(".chip[title='Love']", text: "1")
+      expect(page).to have_css("#reaction_heart_reply_#{own.id} .chip", text: "1")
 
-      find(".chip[title='Love']").hover
+      find("#reaction_heart_reply_#{own.id} .chip").hover
       expect(page).to have_css("[role=tooltip]", text: "Bob")
     end
   end

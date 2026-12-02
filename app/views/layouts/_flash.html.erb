@@ -56,13 +56,13 @@
     <% if flash[:notice] %>
       <div class="message" role="status" data-toast-message data-dismiss-after="5000">
         <span><%= flash[:notice] %></span>
-        <button type="button" class="close" title="<%= t(".close") %>" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
+        <button type="button" class="close" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
       </div>
     <% end %>
     <% if flash[:alert] %>
       <div class="message alert" role="alert" data-toast-message>
         <span><%= flash[:alert] %></span>
-        <button type="button" class="close" title="<%= t(".close") %>" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
+        <button type="button" class="close" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
       </div>
     <% end %>
   </div>

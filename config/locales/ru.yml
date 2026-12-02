@@ -175,7 +175,6 @@ ru:
     reply:
       edit: "Изменить"
       edited: "изменено"
-      edited_at: "Изменено %{time}"
       delete: "Удалить"
       confirm_delete: "Удалить ваш ответ?"
     destroy:
@@ -196,7 +195,6 @@ ru:
     comment:
       edit: "Изменить"
       edited: "изменено"
-      edited_at: "Изменено %{time}"
       delete: "Удалить"
       confirm_delete: "Удалить ваш комментарий?"
     form:

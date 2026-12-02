@@ -52,7 +52,7 @@ describe "Comments" do
         within "#reactions_reply_#{reply.id}" do
           click_on "Add reaction"
           within("#reaction_picker_reply_#{reply.id}") { click_on "Love" }
-          expect(page).to have_css(".item form[action^='/reactions/'] button[title='Love'][aria-pressed='true']")
+          expect(page).to have_css(".item form[action^='/reactions/'] button[value='heart'][aria-pressed='true']")
         end
 
         expect(page).to have_no_css("#reaction_heart_comment_#{comment.id}")

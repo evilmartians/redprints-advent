@@ -175,7 +175,6 @@ en:
     reply:
       edit: "Edit"
       edited: "edited"
-      edited_at: "Edited %{time}"
       delete: "Delete"
       confirm_delete: "Delete your answer?"
     destroy:
@@ -196,7 +195,6 @@ en:
     comment:
       edit: "Edit"
       edited: "edited"
-      edited_at: "Edited %{time}"
       delete: "Delete"
       confirm_delete: "Delete your comment?"
     form:

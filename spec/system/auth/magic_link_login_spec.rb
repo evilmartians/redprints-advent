@@ -27,7 +27,7 @@ describe "Authentication via magic link" do
     expect(page).to have_content "Signed in successfully"
 
     within "body > header" do
-      expect(page).to have_css "[title='Kraken']"
+      expect(page).to have_css "[aria-label='Kraken']"
     end
   end
 end

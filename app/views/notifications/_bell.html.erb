@@ -52,7 +52,7 @@
 
 <%= turbo_stream_from current_user, :notifications %>
 
-<button type="button" class="bell" popovertarget="notifications" title="<%= t(".title") %>">
+<button type="button" class="bell" popovertarget="notifications">
   <%= svg "tabler/outline/bell" %>
   <span id="notifications_count"><%= render "notifications/count", count: %></span>
   <span class="sr-only"><%= t(".title") %></span>

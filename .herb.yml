@@ -56,6 +56,56 @@ linter:
     actionview-strict-locals-first-line:
       enabled: true
 
+    a11y-avoid-generic-link-text:
+      enabled: true
+
+    a11y-disabled-attribute:
+      enabled: true
+
+    a11y-nested-interactive-elements:
+      enabled: true
+
+    a11y-no-accesskey-attribute:
+      enabled: true
+
+    a11y-no-aria-label-misuse:
+      enabled: true
+
+    a11y-no-aria-unsupported-elements:
+      enabled: true
+
+    a11y-no-autofocus-attribute:
+      enabled: true
+
+    a11y-no-redundant-image-alt:
+      enabled: true
+
+    a11y-no-visually-hidden-interactive-elements:
+      enabled: true
+
+    a11y-svg-has-accessible-text:
+      enabled: true
+
+    html-navigation-has-label:
+      enabled: true
+
+    html-no-block-inside-inline:
+      enabled: true
+
+    html-no-event-handler-attributes:
+      enabled: true
+
+    html-no-title-attribute:
+      enabled: true
+
+    # Off on purpose:
+    # - html-no-style-attributes: `style="--var: ..."` is the variant pattern of STYLE.md
+    #   (style-attribute-custom-properties-only guards it)
+    # - html-no-style-elements: `<style scoped>` is how templates keep their styles
+    # - html-no-inline-script-elements: layouts/_theme must run inline before the page draws
+    # - erb-no-silent-statement: local variables in templates are fine
+    # - actionview-strict-locals-partial-only: Lookbook preview templates declare locals too
+
     style-require-scoped:
       exclude:
         - app/views/layouts/mailer.html.erb

@@ -26,7 +26,7 @@ describe "Authentication" do
       expect(page).to have_current_path("/")
 
       within "body > header" do
-        expect(page).to have_css "[title='Vova']"
+        expect(page).to have_css "[aria-label='Vova']"
       end
     end
   end
@@ -42,7 +42,7 @@ describe "Authentication" do
       expect(page).to have_current_path("/")
 
       within "body > header" do
-        expect(page).to have_css "[title='Vova']"
+        expect(page).to have_css "[aria-label='Vova']"
 
         click_on "Log out", visible: :all
       end
