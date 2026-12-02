@@ -7,8 +7,6 @@
   @layer components {
     .subscription {
       display: flex;
-      font-size: var(--text-sm);
-      line-height: var(--text-sm-leading);
     }
 
     .toggle {
@@ -18,12 +16,11 @@
     .toggle {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
+      gap: var(--gap-icon);
       padding: 0;
       border: none;
       background: none;
       color: var(--color-text-secondary);
-      font-size: var(--text-sm);
       cursor: pointer;
       transition: var(--transition-colors);
 
@@ -44,7 +41,7 @@
     .off {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
+      gap: var(--gap-icon);
     }
 
     .icon {
@@ -59,9 +56,9 @@
   }
 </style>
 
-<div class="subscription" data-subscribed-reply="<%= subscribed_reply %>">
+<div class="subscription text-body-sm" data-subscribed-reply="<%= subscribed_reply %>">
   <%= form_with url: reply_subscription_path(reply), method: (subscribed ? :delete : :post) do %>
-    <button type="submit" class="toggle" aria-pressed="<%= subscribed_reply %>" data-herb-toggle="subscribed_reply">
+    <button type="submit" class="toggle text-body-sm" aria-pressed="<%= subscribed_reply %>" data-herb-toggle="subscribed_reply">
       <span class="off"><span class="icon"><%= svg "tabler/outline/bell" %></span><%= t(".subscribe") %></span>
       <span class="on"><span class="icon"><%= svg "tabler/outline/bell-ringing" %></span><%= t(".subscribed") %></span>
       <span class="sr-only"><%= t(".hint") %></span>

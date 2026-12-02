@@ -3,23 +3,13 @@
 <style scoped>
   @layer components {
     .auth {
-      display: grid;
-      gap: var(--space-6);
       max-width: var(--width-form);
-      margin-inline: auto;
-      padding-block: var(--space-12);
     }
 
     .heading {
       display: grid;
-      gap: var(--space-2);
+      gap: var(--gap-heading);
       text-align: center;
-    }
-
-    .title {
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl-leading);
-      font-weight: 700;
     }
 
     .subtitle {
@@ -28,9 +18,9 @@
   }
 </style>
 
-<section class="auth">
+<section class="auth page">
   <div class="heading">
-    <h1 class="title"><%= t(".title", app: AppConfig.app_name) %></h1>
+    <h1 class="title text-page-title"><%= t(".title", app: AppConfig.app_name) %></h1>
     <p class="subtitle"><%= t(".subtitle", email: @registration_form.email) %></p>
   </div>
 

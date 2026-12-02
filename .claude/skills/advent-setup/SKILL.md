@@ -78,7 +78,7 @@ Do:
    - the text on the brand (`--theme-on-brand-light`, `--theme-on-brand-dark`): check the contrast (4.5:1) in both modes;
    - the page backgrounds (`--theme-page-light`, `--theme-page-dark`).
 3. **Fonts:** `--theme-font-sans` and `--theme-font-mono` in `theme.css`. To self-host a web font, put the file into `app/assets/fonts/` and follow the commented `@font-face` example in `theme.css`. A wide font makes the UI look bigger: scale it down with `size-adjust` (for example, 90%).
-4. **Shapes:** `--theme-radius` in `theme.css` (square corners: `0rem`, with a unit); shadows are tokens in `tokens.css`.
+4. **Shapes:** `--theme-radius` in `theme.css` (square corners: `0rem`, with a unit); shadows are tokens in `tokens.css`. The density is `--theme-space`; text sizes and spaces of each role (page titles, card paddings) are in `tokens.css`, listed in `docs/design-system.md`: change a role there, not the templates.
 5. **Logo:** `app/views/shared/_logo.html.erb` (keep the markup, styles, and logic in that one file). Make `public/icon.svg` from the logo mark.
 6. **Decorations:** change or empty `app/views/layouts/_decorations.html.erb`. It is a customizable component: do not couple other templates to it.
 7. **The copies of the theme.** Emails, the admin panel, and the PNG icon cannot read the tokens. Update them after the theme is approved:

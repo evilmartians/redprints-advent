@@ -91,6 +91,7 @@ module RedprintsAdvent
       require "lookbook"
 
       config.autoload_paths << Rails.root.join("lookbook/previews")
+      config.autoload_paths << Rails.root.join("lookbook/lib")
       config.paths["app/views"] << Rails.root.join("lookbook/app/views")
       config.paths["app/controllers"] << Rails.root.join("lookbook/app/controllers")
       config.view_component.previews.paths << Rails.root.join("lookbook/previews")

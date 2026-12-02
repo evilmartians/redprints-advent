@@ -5,23 +5,13 @@
 <style scoped>
   @layer components {
     .auth {
-      display: grid;
-      gap: var(--space-6);
       max-width: var(--width-form);
-      margin-inline: auto;
-      padding-block: var(--space-12);
     }
 
     .heading {
       display: grid;
-      gap: var(--space-2);
+      gap: var(--gap-heading);
       text-align: center;
-    }
-
-    .title {
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl-leading);
-      font-weight: 700;
     }
 
     .subtitle {
@@ -30,25 +20,22 @@
 
     .separator {
       color: var(--color-text-muted);
-      font-size: var(--text-sm);
       text-align: center;
     }
 
     .intro {
       display: grid;
-      gap: var(--space-2);
-      padding-block-start: var(--space-6);
+      gap: var(--gap-card);
+      padding-block-start: var(--gap-section);
       border-block-start: var(--border-thin) solid var(--color-border);
       color: var(--color-text-secondary);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm-leading);
       text-align: center;
     }
 
     .name {
       color: var(--color-text);
-      font-size: var(--text-base);
-      font-weight: 700;
+      font-size: var(--font-body-size);
+      font-weight: var(--font-weight-bold);
     }
 
     .more {
@@ -57,19 +44,19 @@
   }
 </style>
 
-<section class="auth">
+<section class="auth page">
   <div class="heading">
-    <h1 class="title"><%= t(".title") %></h1>
+    <h1 class="title text-page-title"><%= t(".title") %></h1>
     <p class="subtitle"><%= t(".subtitle") %></p>
   </div>
 
   <%= render "auth/oauth_buttons" %>
 
-  <p class="separator"><%= t(".or") %></p>
+  <p class="separator text-body-sm"><%= t(".or") %></p>
 
   <%= render "auth/magic_links/form", form: @magic_link_form %>
 
-  <aside class="intro">
+  <aside class="intro text-body-sm">
     <h2 class="name"><%= AppConfig.app_name %></h2>
     <p><%= t(".about_text") %></p>
     <%= link_to t(".about_link"), about_path, class: "more" %>

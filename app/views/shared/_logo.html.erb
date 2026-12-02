@@ -5,7 +5,7 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
+      gap: var(--gap-inline);
       color: var(--color-brand);
       transition: var(--transition-colors);
     }
@@ -22,8 +22,8 @@
 
     .tree {
       position: absolute;
-      right: calc(var(--space-1) * -1);
-      bottom: calc(var(--space-1) * -1);
+      right: calc(var(--offset-badge) * -1);
+      bottom: calc(var(--offset-badge) * -1);
       display: flex;
       font-size: var(--icon-sm);
       color: light-dark(var(--color-festive), var(--color-festive-bright));

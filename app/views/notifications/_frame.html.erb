@@ -3,13 +3,12 @@
 <style scoped>
   @layer components {
     .loading {
-      padding: var(--space-4);
-      font-size: var(--text-sm);
+      padding: var(--padding-card);
       color: var(--color-text-secondary);
     }
   }
 </style>
 
 <turbo-frame id="notifications_list" src="<%= notifications_path %>" loading="lazy">
-  <p class="loading"><%= t(".loading") %></p>
+  <p class="loading text-body-sm"><%= t(".loading") %></p>
 </turbo-frame>

@@ -19,6 +19,7 @@ Each day of December opens a question. People answer it, read the answers of oth
 - Sign-in with GitHub, Google, magic links, or invitations.
 - An admin panel (Avo): questions, answers, users, invitations, impersonation.
 - A UI in several languages (English, Russian, Spanish by default).
+- **A design system**: one theme file for the brand, design tokens with roles (text, spacing, colors), and a Design System section in Lookbook that shows each token with its purpose, value, and usage ([docs/design-system.md](docs/design-system.md)). Linters and specs to keep the templates on the tokens.
 - **Ready for AI agents**: `AGENTS.md` with the architecture and the rules, and skills for the stack installed with [rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive).
 
 ## Requirements
@@ -78,7 +79,7 @@ The [Avo 4](https://avohq.io) admin panel is at [localhost:3000/admin](http://lo
 
 ### Lookbook
 
-We use [Lookbook](https://lookbook.build) for UI previews. The previews are in the `lookbook/` folder. Lookbook is at [localhost:3000/dev/lookbook](http://localhost:3000/dev/lookbook).
+We use [Lookbook](https://lookbook.build) for UI previews. The previews are in the `lookbook/` folder. Lookbook is at [localhost:3000/dev/lookbook](http://localhost:3000/dev/lookbook). Its Design System section shows the tokens: typography, spacing, colors, sizes, radius, layout, and effects.
 
 ### Emails and jobs
 
@@ -198,6 +199,7 @@ Read [STYLE.md](STYLE.md) before you change the templates or the styles.
 - [docs/herb.md](docs/herb.md): how we use Herb and ReActionView.
 - [docs/anycable.md](docs/anycable.md): how we use AnyCable.
 - [STYLE.md](STYLE.md): the UI and CSS guide.
+- [docs/design-system.md](docs/design-system.md): the roles of text and space, for designers.
 - [AGENTS.md](AGENTS.md): the architecture and the rules for AI agents (and humans).
 
 ## Deployment

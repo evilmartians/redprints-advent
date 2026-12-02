@@ -17,6 +17,14 @@
     outline-offset: 2px;
   }
 
+  /* The root of a page (the calendar, a question, the profile): its sections in a column */
+  .page {
+    display: grid;
+    gap: var(--gap-page);
+    margin-inline: auto;
+    padding-block: var(--padding-page-block);
+  }
+
   code,
   kbd,
   pre,

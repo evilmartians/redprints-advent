@@ -8,8 +8,7 @@
     .user {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
+      gap: var(--gap-inline);
       color: var(--color-text);
       text-decoration: none;
 
@@ -21,7 +20,7 @@
 </style>
 
 <% reactions.each do |reaction| %>
-  <%= link_to person_path(reaction.user.nickname), class: "user" do %>
+  <%= link_to person_path(reaction.user.nickname), class: "user text-body-sm" do %>
     <%= render "users/avatar", user: reaction.user, size: :sm %>
     <span><%= reaction.user.name %></span>
   <% end %>

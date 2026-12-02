@@ -4,12 +4,12 @@
   @layer components {
     .flash:popover-open {
       position: fixed;
-      inset: calc(var(--control-md) + var(--space-8) + var(--space-3)) auto auto 50%;
+      inset: calc(var(--control-md) + var(--padding-header-block-wide) * 2 + var(--offset-toast)) auto auto 50%;
       translate: -50% 0;
       display: grid;
       align-content: start;
-      gap: var(--space-2);
-      width: min(var(--width-dropdown), calc(100% - var(--space-8)));
+      gap: var(--gap-list-compact);
+      width: min(var(--width-dropdown), calc(100% - var(--container-padding) * 2));
       block-size: fit-content;
       margin: 0;
       padding: 0;
@@ -22,15 +22,13 @@
       display: flex;
       align-items: start;
       justify-content: space-between;
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-4);
+      gap: var(--gap-row);
+      padding: var(--padding-row-block) var(--padding-row-inline);
       border: var(--border-thin) solid var(--color-border);
       border-radius: var(--radius);
       background-color: var(--color-surface);
       box-shadow: var(--shadow-lg);
       color: var(--color-text);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm-leading);
     }
 
     .alert {
@@ -54,13 +52,13 @@
 <% if flash[:notice] || flash[:alert] %>
   <div class="flash" popover="manual" data-toast data-turbo-temporary>
     <% if flash[:notice] %>
-      <div class="message" role="status" data-toast-message data-dismiss-after="5000">
+      <div class="message text-body-sm" role="status" data-toast-message data-dismiss-after="5000">
         <span><%= flash[:notice] %></span>
         <button type="button" class="close" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
       </div>
     <% end %>
     <% if flash[:alert] %>
-      <div class="message alert" role="alert" data-toast-message>
+      <div class="message text-body-sm alert" role="alert" data-toast-message>
         <span><%= flash[:alert] %></span>
         <button type="button" class="close" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
       </div>

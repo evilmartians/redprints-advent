@@ -7,7 +7,7 @@
   @layer components {
     .new-reply {
       display: grid;
-      gap: var(--space-3);
+      gap: var(--gap-card);
     }
 
     .editor:is([data-open-new-reply="false"] *),
@@ -17,13 +17,7 @@
 
     .editor {
       display: grid;
-      gap: var(--space-3);
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--space-2);
+      gap: var(--gap-card);
     }
   }
 </style>

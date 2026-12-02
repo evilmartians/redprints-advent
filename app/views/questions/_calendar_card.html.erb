@@ -2,6 +2,7 @@
 
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 4 %>
+<%# herb:disable style-no-unknown-tokens 2 %>
 <style scoped>
   @layer components {
     .cell {
@@ -11,14 +12,14 @@
     /* New replies (or a new question) since the last visit */
     .dot {
       position: absolute;
-      top: calc(var(--space-1) * -1);
-      right: calc(var(--space-1) * -1);
+      top: calc(var(--offset-badge) * -1);
+      right: calc(var(--offset-badge) * -1);
       z-index: 1;
       width: var(--indicator-dot);
       height: var(--indicator-dot);
       border-radius: var(--radius-full);
       background-color: var(--color-indicator);
-      box-shadow: 0 0 0 var(--space-1) var(--color-ring-indicator);
+      box-shadow: 0 0 0 var(--ring-indicator-width) var(--color-ring-indicator);
 
       @media (prefers-reduced-motion: no-preference) {
         animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -64,9 +65,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: var(--space-4);
+      padding: var(--padding-card);
       background: var(--gradient-media-overlay);
-      color: var(--color-white);
+      color: var(--color-text-on-media);
     }
 
     .number {
@@ -76,9 +77,8 @@
       width: var(--badge-md);
       height: var(--badge-md);
       border-radius: var(--radius-full);
-      background-color: var(--color-primary);
-      font-size: var(--text-sm);
-      font-weight: 700;
+      background-color: var(--color-accent);
+      font-weight: var(--font-weight-bold);
     }
 
     .card[data-answered="true"]:not(:hover) .number {
@@ -86,9 +86,6 @@
     }
 
     .title {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg-leading);
-      font-weight: 500;
       view-transition-name: var(--title-transition);
     }
 
@@ -107,10 +104,8 @@
     .repliers {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-xs);
-      font-weight: 500;
-      color: var(--color-dark-100);
+      gap: var(--gap-inline);
+      color: var(--color-text-on-media-secondary);
     }
 
     .avatars {
@@ -122,7 +117,7 @@
       display: flex;
 
       & + & {
-        margin-left: calc(var(--space-2) * -1);
+        margin-left: calc(var(--overlap-avatar) * -1);
       }
     }
   }
@@ -137,12 +132,12 @@
       <%= image_tag polymorphic_url(question.cover.variant(:large)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
     <% end %>
     <div class="overlay">
-      <span class="number"><%= date.day %></span>
-      <h3 class="title"><%= question.localized_title(current_ui.content_locale) %></h3>
+      <span class="number text-label"><%= date.day %></span>
+      <h3 class="title text-card-title"><%= question.localized_title(current_ui.content_locale) %></h3>
       <% if question.replies_count.positive? || answered %>
         <div class="meta">
           <% if question.replies_count.positive? %>
-            <div class="repliers">
+            <div class="repliers text-badge">
               <div class="avatars">
                 <% question.latest_replies.each do |reply| %>
                   <span class="stacked"><%= render "users/avatar", user: reply.user, size: :sm %></span>

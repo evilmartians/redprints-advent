@@ -35,7 +35,7 @@ A template keeps its CSS in a `<style scoped>` block. Herb adds a scope attribut
 <style scoped>
   @layer components {
     .title {
-      font-size: var(--text-2xl);
+      color: var(--color-brand);
     }
   }
 </style>

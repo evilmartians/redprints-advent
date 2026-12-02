@@ -111,6 +111,27 @@ linter:
         - app/views/layouts/mailer.html.erb
         - lookbook/app/views/layouts/lookbook/mailer_preview.html.erb
 
+    # The tokens previews show the primitives; the logo is a customizable component (AGENTS.md)
+    style-no-primitive-tokens:
+      exclude:
+        - lookbook/previews/design_system_preview/**/*
+        - lookbook/app/views/lookbook/design_system/**/*
+        - app/views/shared/_logo.html.erb
+
+    # The customizable components keep their own colors (AGENTS.md); the Design System pages show the palette
+    style-no-palette-colors:
+      exclude:
+        - app/views/shared/_logo.html.erb
+        - app/views/layouts/_decorations.html.erb
+        - lookbook/previews/design_system_preview/**/*
+        - lookbook/app/views/lookbook/design_system/**/*
+
+    style-typography-roles:
+      exclude:
+        - lookbook/previews/design_system_preview/**/*
+        - lookbook/app/views/lookbook/design_system/**/*
+        - app/views/shared/_logo.html.erb
+
     style-no-literal-values:
       exclude:
         - lookbook/app/views/layouts/lookbook/mailer_preview.html.erb

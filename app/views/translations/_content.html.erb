@@ -7,13 +7,12 @@
     .translate {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
-      margin-top: var(--space-2);
+      gap: var(--gap-icon);
+      margin-top: var(--gap-card);
       padding: 0;
       border: none;
       background: none;
       color: var(--color-text-secondary);
-      font-size: var(--text-xs);
       cursor: pointer;
       transition: var(--transition-colors);
 
@@ -53,21 +52,19 @@
     }
 
     .failed {
-      margin-top: var(--space-2);
+      margin-top: var(--gap-card);
       color: var(--color-error);
-      font-size: var(--text-xs);
     }
 
     .original {
-      margin-top: var(--space-2);
+      margin-top: var(--gap-card);
     }
 
     .summary {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
+      gap: var(--gap-icon);
       color: var(--color-text-muted);
-      font-size: var(--text-xs);
       cursor: pointer;
     }
 
@@ -77,8 +74,8 @@
     }
 
     .source {
-      margin-top: var(--space-2);
-      padding-inline-start: var(--space-3);
+      margin-top: var(--gap-card);
+      padding-inline-start: var(--indent-quote);
       border-inline-start: var(--border-thick) solid var(--color-border);
       color: var(--color-text-secondary);
     }
@@ -91,7 +88,7 @@
   <%= record.localized_rich_body(locale) %>
 
   <details class="original">
-    <summary class="summary">
+    <summary class="summary text-meta">
       <%= svg "tabler/outline/sparkles" %>
       <span><%= t(".translated", language: CLDRLite.language_name(record.original_locale).upcase_first) %></span>
       <span class="show"><%= t(".show_original") %></span>
@@ -102,13 +99,13 @@
   <%= record.body %>
 
   <% if translating %>
-    <p class="translate pending">
+    <p class="translate text-meta pending">
       <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
       <span><%= t(".translating") %></span>
     </p>
   <% elsif !own && (!known || record.original_locale != locale) %>
     <%= form_with url: polymorphic_path([record, :translation]) do %>
-      <button type="submit" class="translate">
+      <button type="submit" class="translate text-meta">
         <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
         <span class="idle"><%= t(".translate") %></span>
         <span class="busy"><%= t(".translating") %></span>
@@ -117,6 +114,6 @@
   <% end %>
 
   <% if failed %>
-    <p class="failed"><%= t("errors.llm_unavailable") %></p>
+    <p class="failed text-meta"><%= t("errors.llm_unavailable") %></p>
   <% end %>
 <% end %>

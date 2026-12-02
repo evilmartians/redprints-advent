@@ -5,23 +5,19 @@
 <style scoped>
   @layer components {
     .question {
-      display: grid;
-      gap: var(--space-6);
       max-width: var(--width-content);
-      margin-inline: auto;
-      padding-block: var(--space-8);
     }
 
     .back {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
+      gap: var(--gap-inline);
       justify-self: start;
       color: var(--color-text-secondary);
       transition: var(--transition-colors);
 
       &:hover {
-        color: light-dark(var(--color-festive), var(--color-white));
+        color: var(--color-link-hover);
       }
     }
 
@@ -46,28 +42,17 @@
       inset: 0;
       display: flex;
       align-items: flex-end;
-      padding: var(--space-8);
+      padding: var(--padding-hero);
       background: var(--gradient-media-overlay);
     }
 
     .title {
-      font-size: var(--text-4xl);
-      line-height: var(--text-4xl-leading);
-      font-weight: 700;
-      color: var(--color-white);
+      color: var(--color-text-on-media);
       view-transition-name: var(--title-transition);
     }
 
     .body {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg-leading);
       color: var(--color-text-secondary);
-    }
-
-    .answers {
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl-leading);
-      font-weight: 700;
     }
 
     .no-answers {
@@ -76,12 +61,12 @@
 
     .replies {
       display: grid;
-      gap: var(--space-6);
+      gap: var(--gap-feed);
     }
   }
 </style>
 
-<article class="question">
+<article class="question page">
   <%= link_to root_path, class: "back" do %>
     <%= svg "tabler/outline/arrow-left" %>
     <span><%= t(".back") %></span>
@@ -92,14 +77,14 @@
       <%= image_tag polymorphic_url(question.cover.variant(:large)), alt: question.localized_title(current_ui.content_locale), class: "cover" %>
     <% end %>
     <div class="overlay">
-      <h1 class="title"><%= question.localized_title(current_ui.content_locale) %></h1>
+      <h1 class="title text-page-title"><%= question.localized_title(current_ui.content_locale) %></h1>
     </div>
   </div>
 
-  <div class="body"><%= question.localized_rich_body(current_ui.content_locale) %></div>
+  <div class="body text-lead"><%= question.localized_rich_body(current_ui.content_locale) %></div>
 
   <section class="replies">
-    <h2 class="answers"><%= t(".answers", count: question.replies_count) %></h2>
+    <h2 class="answers text-section-title"><%= t(".answers", count: question.replies_count) %></h2>
 
     <% unless reply %>
       <%= render "replies/new", reply: question.replies.new %>

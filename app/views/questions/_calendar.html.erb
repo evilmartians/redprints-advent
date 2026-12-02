@@ -2,44 +2,31 @@
 
 <style scoped>
   @layer components {
-    .calendar {
-      display: grid;
-      gap: var(--space-8);
-      padding-block: var(--space-8);
-    }
 
     .heading {
       display: grid;
       justify-items: center;
-      gap: var(--space-2);
+      gap: var(--gap-inline);
     }
 
     .title {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-3);
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl-leading);
-      font-weight: 700;
+      gap: var(--gap-row);
       white-space: nowrap;
       color: var(--color-brand);
-
-      @media (width >= 40rem) {
-        font-size: var(--text-4xl);
-        line-height: var(--text-4xl-leading);
-      }
     }
 
     .garland {
       width: var(--divider-width);
       height: var(--divider-thickness);
-      background: linear-gradient(to right, transparent, light-dark(var(--color-gold), var(--color-primary)), transparent);
+      background: linear-gradient(to right, transparent, var(--color-ornament), transparent);
     }
 
     .grid {
       display: none;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: var(--space-4);
+      gap: var(--gap-list);
 
       @media (width >= 40rem) {
         display: grid;
@@ -48,14 +35,12 @@
 
     .weekday {
       text-align: center;
-      font-size: var(--text-sm);
-      font-weight: 500;
       color: var(--color-text-secondary);
     }
 
     .list {
       display: grid;
-      gap: var(--space-4);
+      gap: var(--gap-list);
 
       @media (width >= 40rem) {
         display: none;
@@ -66,12 +51,11 @@
     .placeholder {
       display: grid;
       justify-items: center;
-      gap: var(--space-2);
-      padding: var(--space-6) var(--space-4);
+      gap: var(--gap-card);
+      padding: var(--padding-empty-block) var(--padding-row-inline);
       border: var(--border-thin) dashed var(--color-border);
       border-radius: var(--radius);
       text-align: center;
-      font-size: var(--text-sm);
       color: var(--color-text-secondary);
     }
 
@@ -83,9 +67,9 @@
   }
 </style>
 
-<section class="calendar">
+<section class="calendar page">
   <header class="heading">
-    <h1 class="title">
+    <h1 class="title text-page-title">
       <%= svg "tabler/outline/christmas-tree" %>
       <span><%= t(".title", year: AppConfig.advent_year) %></span>
       <%= svg "tabler/outline/christmas-tree" %>
@@ -96,7 +80,7 @@
   <%# Calendar grid for wide screens %>
   <div class="grid">
     <% t("date.abbr_day_names").rotate(current_ui.week_start).each do |name| %>
-      <div class="weekday"><%= name %></div>
+      <div class="weekday text-label"><%= name %></div>
     <% end %>
 
     <% ((dates.first.wday - current_ui.week_start) % 7).times do %>
@@ -117,9 +101,9 @@
     <% end %>
 
     <% if questions.empty? %>
-      <p class="placeholder"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".empty") %></p>
+      <p class="placeholder text-body-sm"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".empty") %></p>
     <% elsif !questions.key?(dates.last) %>
-      <p class="placeholder"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".next") %></p>
+      <p class="placeholder text-body-sm"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".next") %></p>
     <% end %>
   </div>
 </section>

@@ -8,14 +8,14 @@
     .notification {
       display: flex;
       align-items: flex-start;
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-4);
+      gap: var(--gap-row);
+      padding: var(--padding-row-block) var(--padding-row-inline);
     }
 
     .open {
       display: flex;
       flex: 1;
-      gap: var(--space-3);
+      gap: var(--gap-row);
       min-width: 0;
       color: inherit;
       text-decoration: none;
@@ -36,36 +36,32 @@
 
     .more {
       position: absolute;
-      right: calc(var(--space-2) * -1);
-      bottom: calc(var(--space-1) * -1);
+      right: calc(var(--offset-count) * -1);
+      bottom: calc(var(--offset-badge) * -1);
       display: flex;
       align-items: center;
       justify-content: center;
       min-width: var(--badge-sm);
       height: var(--badge-sm);
-      padding-inline: var(--space-1);
+      padding-inline: var(--padding-badge-inline);
       border: var(--border-thin) solid var(--color-surface);
       border-radius: var(--radius-full);
       background-color: var(--color-control-muted);
       color: var(--color-text-secondary);
-      font-size: var(--text-xs);
-      font-weight: 500;
     }
 
     .text {
       display: grid;
-      gap: var(--space-1);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm-leading);
+      gap: var(--gap-card-compact);
     }
 
     .actors {
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
     }
 
     .kinds {
       display: inline-flex;
-      gap: var(--space-1);
+      gap: var(--gap-icon);
       vertical-align: middle;
       font-size: var(--icon-sm);
       color: var(--color-brand);
@@ -81,7 +77,6 @@
 
     .where,
     .time {
-      font-size: var(--text-xs);
       color: var(--color-text-secondary);
     }
 
@@ -110,10 +105,10 @@
     <span class="actor">
       <%= render "users/avatar", user: actors.first, size: :sm %>
       <% if actors.size > 1 %>
-        <span class="more"><%= t(".more", count: actors.size - 1) %></span>
+        <span class="more text-badge"><%= t(".more", count: actors.size - 1) %></span>
       <% end %>
     </span>
-    <span class="text">
+    <span class="text text-body-sm">
       <span>
         <span class="actors"><%= names.to_sentence %></span>
         <% if records.first.is_a?(Reaction) %>
@@ -136,7 +131,7 @@
         <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).to_text_excerpt(length: 140) %></span>
       <% end %>
       <span class="where"><%= t(".in", title: newest.question.localized_title(current_ui.content_locale)) %></span>
-      <time class="time" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>
+      <time class="time text-meta" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>
     </span>
   <% end %>
   <%= link_to notification_path(newest), class: "read", data: {turbo_method: :delete} do %>

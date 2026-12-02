@@ -7,16 +7,14 @@
   @layer components {
     .reply {
       display: grid;
-      gap: var(--space-2);
-      padding: var(--space-4);
+      gap: var(--gap-card);
+      padding: var(--padding-card);
       border: var(--border-thin) solid var(--color-border);
       border-radius: var(--radius-lg);
       background-color: var(--color-surface);
     }
 
     .question {
-      font-size: var(--text-sm);
-      font-weight: 600;
       color: inherit;
       text-decoration: none;
 
@@ -38,27 +36,26 @@
       &::after {
         content: "";
         position: absolute;
-        top: calc(var(--height-preview) - var(--space-12));
+        top: calc(var(--height-preview) - var(--fade-height));
         inset-inline: 0;
-        height: var(--space-12);
+        height: var(--fade-height);
         background: linear-gradient(to bottom, transparent, var(--color-surface));
       }
     }
 
     .date {
-      font-size: var(--text-xs);
       color: var(--color-text-muted);
     }
   }
 </style>
 
 <div class="reply">
-  <%= link_to question_path(reply.question), class: "question" do %>
+  <%= link_to question_path(reply.question), class: "question text-label" do %>
     <span class="day"><%= t(".day", day: reply.question.publish_date.day) %></span>
     <%= reply.question.localized_title(current_ui.content_locale) %>
   <% end %>
   <div class="content">
     <%= reply.localized_rich_body(current_ui.content_locale) %>
   </div>
-  <time class="date" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>
+  <time class="date text-meta" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>
 </div>

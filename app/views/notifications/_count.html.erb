@@ -11,16 +11,14 @@
       justify-content: center;
       min-width: var(--badge-sm);
       height: var(--badge-sm);
-      padding-inline: var(--space-1);
+      padding-inline: var(--padding-badge-inline);
       border-radius: var(--radius-full);
       background-color: var(--color-indicator);
       color: var(--color-on-brand);
-      font-size: var(--text-xs);
-      font-weight: 500;
     }
   }
 </style>
 
 <% if count.positive? %>
-  <span class="count"><%= (count > 9) ? "9+" : count %></span>
+  <span class="count text-badge"><%= (count > 9) ? "9+" : count %></span>
 <% end %>

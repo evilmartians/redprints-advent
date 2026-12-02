@@ -3,11 +3,7 @@
 <style scoped>
   @layer components {
     .person {
-      display: grid;
-      gap: var(--space-8);
       max-width: var(--width-content);
-      margin-inline: auto;
-      padding-block: var(--space-8);
     }
 
     .top {
@@ -15,18 +11,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-4);
+      gap: var(--gap-section);
     }
 
     .replies {
       display: grid;
-      gap: var(--space-4);
-    }
-
-    .title {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg-leading);
-      font-weight: 600;
+      gap: var(--gap-list);
     }
 
     .empty {
@@ -35,7 +25,7 @@
   }
 </style>
 
-<section class="person">
+<section class="person page">
   <div class="top">
     <%= render "people/header", user: user %>
     <% if followable %>
@@ -44,7 +34,7 @@
   </div>
 
   <div class="replies">
-    <h2 class="title"><%= t(".replies") %></h2>
+    <h2 class="title text-section-title"><%= t(".replies") %></h2>
 
     <% if replies.present? %>
       <%= render partial: "people/reply", collection: replies %>

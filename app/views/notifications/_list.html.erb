@@ -9,18 +9,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-2);
-      padding: var(--space-3) var(--space-4);
+      gap: var(--gap-inline);
+      padding: var(--padding-row-block) var(--padding-row-inline);
       border-bottom: var(--border-thin) solid var(--color-border);
     }
 
-    .title {
-      font-size: var(--text-sm);
-      font-weight: 600;
-    }
-
     .read-all {
-      font-size: var(--text-xs);
       color: var(--color-brand);
 
       &:hover {
@@ -39,8 +33,7 @@
     }
 
     .empty {
-      padding: var(--space-6) var(--space-4);
-      font-size: var(--text-sm);
+      padding: var(--padding-empty-block) var(--padding-row-inline);
       text-align: center;
       color: var(--color-text-secondary);
     }
@@ -48,14 +41,14 @@
 </style>
 
 <div class="head">
-  <h2 class="title"><%= t(".title") %></h2>
+  <h2 class="title text-label"><%= t(".title") %></h2>
   <% if groups.any? %>
-    <%= link_to t(".read_all"), notifications_path, class: "read-all", data: {turbo_method: :delete} %>
+    <%= link_to t(".read_all"), notifications_path, class: "read-all text-meta", data: {turbo_method: :delete} %>
   <% end %>
 </div>
 
 <% if groups.empty? %>
-  <p class="empty"><%= t(".empty") %></p>
+  <p class="empty text-body-sm"><%= t(".empty") %></p>
 <% else %>
   <ul class="items">
     <% groups.each do |notifications| %>

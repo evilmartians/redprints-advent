@@ -8,20 +8,18 @@
     .banner {
       position: fixed;
       inset-inline: 0;
-      bottom: var(--space-6);
+      bottom: var(--offset-floating);
       z-index: 40;
       display: flex;
       align-items: center;
-      gap: var(--space-2);
+      gap: var(--gap-inline);
       width: fit-content;
       margin-inline: auto;
-      padding: var(--space-2) var(--space-4);
+      padding: var(--padding-banner-block) var(--padding-banner-inline);
       border-radius: var(--radius-full);
       background-color: var(--color-brand);
       box-shadow: var(--shadow-lg);
       color: var(--color-on-brand);
-      font-size: var(--text-sm);
-      font-weight: 600;
       text-decoration: none;
       transition: var(--transition-colors);
 
@@ -41,7 +39,7 @@
   <% unless shown %>
     <span class="marker" id="new_replies_marker"></span>
   <% end %>
-  <%= link_to question_path(question), class: "banner", data: {turbo_action: "replace"} do %>
+  <%= link_to question_path(question), class: "banner text-label", data: {turbo_action: "replace"} do %>
     <%= svg "tabler/outline/refresh" %>
     <span><%= t(".show") %></span>
   <% end %>

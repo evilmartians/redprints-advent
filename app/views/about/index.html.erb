@@ -1,52 +1,32 @@
 <style scoped>
   @layer components {
     .about {
-      display: grid;
-      gap: var(--space-8);
       max-width: var(--width-content);
-      margin-inline: auto;
-      padding-block: var(--space-8);
     }
 
-    .title {
-      font-size: var(--text-3xl);
-      line-height: var(--text-3xl-leading);
-      font-weight: 700;
-    }
-
-    .lead {
-      font-size: var(--text-lg);
-      line-height: var(--text-lg-leading);
-    }
 
     .section {
       display: grid;
-      gap: var(--space-4);
-    }
-
-    .heading {
-      font-size: var(--text-xl);
-      line-height: var(--text-xl-leading);
-      font-weight: 700;
+      gap: var(--gap-section);
     }
 
     .rules {
       display: grid;
-      gap: var(--space-2);
-      padding-inline-start: var(--space-6);
+      gap: var(--gap-list-compact);
+      padding-inline-start: var(--indent-list);
       list-style: disc;
     }
 
     .faq {
       display: grid;
-      gap: var(--space-2);
+      gap: var(--gap-list-compact);
     }
 
     .question {
-      font-weight: 700;
+      font-weight: var(--font-weight-bold);
 
       &:not(:first-child) {
-        margin-block-start: var(--space-4);
+        margin-block-start: var(--gap-list);
       }
     }
 
@@ -59,15 +39,15 @@
 
 <% content_for :title, "About" %>
 
-<article class="about">
-  <h1 class="title">About</h1>
+<article class="about page">
+  <h1 class="title text-page-title">About</h1>
 
-  <p class="lead">
+  <p class="lead text-lead">
     Winter is here: the season of wonders and waiting. We wait for the first snow, get ready to decorate a tree (or something like it), and look forward to the holiday traffic jams and the first spoonful of holiday salad. We look back at the year that is ending, but we also look ahead to <%= AppConfig.advent_year + 1 %> and think about what it will bring. Why not share all of this with friends and colleagues? If this sounds interesting, this advent is for you!
   </p>
 
   <section class="section">
-    <h2 class="heading">How it works</h2>
+    <h2 class="heading text-section-title">How it works</h2>
     <ul class="rules">
       <li>Every day from December 1 to December <%= AppConfig.advent_days %>, a new question opens at midnight (UTC<%= AppConfig.advent_dates.first.in_time_zone(AppConfig.time_zone).formatted_offset %>).</li>
       <li>Answer the questions you like: one answer to each question, with text and photos.</li>
@@ -77,7 +57,7 @@
   </section>
 
   <section class="section">
-    <h2 class="heading">Questions and answers</h2>
+    <h2 class="heading text-section-title">Questions and answers</h2>
     <dl class="faq">
       <dt class="question">Do I have to answer every question?</dt>
       <dd class="answer">No, taking part is up to you. Earlier days stay open, so you can catch up at any time.</dd>

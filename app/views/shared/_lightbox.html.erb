@@ -10,7 +10,7 @@
       height: 100%;
       max-height: none;
       margin: 0;
-      padding: var(--space-6);
+      padding: var(--padding-modal);
       border: none;
       background: none;
 
@@ -22,7 +22,7 @@
     .figure {
       display: grid;
       justify-items: center;
-      gap: var(--space-2);
+      gap: var(--gap-card);
       max-width: 100%;
       max-height: 100%;
       margin: 0;
@@ -36,18 +36,17 @@
     }
 
     .caption {
-      color: var(--color-neutral-50);
-      font-size: var(--text-sm);
+      color: var(--color-text-on-media);
     }
 
     .control:not([hidden]) {
       position: fixed;
       display: inline-flex;
-      padding: var(--space-2);
+      padding: var(--padding-icon-button);
       border: none;
       border-radius: var(--radius-full);
       background-color: var(--color-control-on-media);
-      color: var(--color-neutral-50);
+      color: var(--color-text-on-media);
       font-size: var(--icon-md);
       cursor: pointer;
 
@@ -57,8 +56,8 @@
     }
 
     .close {
-      top: var(--space-4);
-      right: var(--space-4);
+      top: var(--offset-edge);
+      right: var(--offset-edge);
     }
 
     .previous,
@@ -68,11 +67,11 @@
     }
 
     .previous {
-      left: var(--space-4);
+      left: var(--offset-edge);
     }
 
     .next {
-      right: var(--space-4);
+      right: var(--offset-edge);
     }
   }
 </style>
@@ -80,7 +79,7 @@
 <dialog class="lightbox" data-lightbox aria-label="<%= t(".title") %>">
   <figure class="figure">
     <img class="image" alt="" data-lightbox-image>
-    <figcaption class="caption" data-lightbox-caption></figcaption>
+    <figcaption class="caption text-body-sm" data-lightbox-caption></figcaption>
   </figure>
   <button type="button" class="control close" data-lightbox-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
   <button type="button" class="control previous" data-lightbox-previous><%= svg "tabler/outline/chevron-left" %><span class="sr-only"><%= t(".previous") %></span></button>

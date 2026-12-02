@@ -5,20 +5,13 @@
     .header {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
-    }
-
-    .name {
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl-leading);
-      font-weight: 700;
+      gap: var(--gap-section);
     }
 
     .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-1) var(--space-3);
-      font-size: var(--text-sm);
+      gap: var(--gap-icon) var(--gap-row);
       color: var(--color-text-secondary);
     }
   }
@@ -27,8 +20,8 @@
 <div class="header">
   <%= render "users/avatar", user:, size: :lg %>
   <div>
-    <h1 class="name"><%= user.name %></h1>
-    <p class="meta">
+    <h1 class="name text-page-title"><%= user.name %></h1>
+    <p class="meta text-body-sm">
       <span>@<%= user.nickname %></span>
       <span><%= t(".joined", date: l(user.created_at, format: :month_year)) %></span>
     </p>

@@ -20,17 +20,17 @@
 
       &:has(> :nth-child(5))::after {
         content: "+" counter(hidden-viewers);
-        margin-inline-start: var(--space-1);
+        margin-inline-start: var(--gap-icon);
         color: var(--color-text-secondary);
-        font-size: var(--text-xs);
+        font-size: var(--font-meta-size);
       }
 
       @media (width < 40rem) {
         &:has(> :nth-child(3))::after {
           content: "+" counter(hidden-viewers);
-          margin-inline-start: var(--space-1);
+          margin-inline-start: var(--gap-icon);
           color: var(--color-text-secondary);
-          font-size: var(--text-xs);
+          font-size: var(--font-meta-size);
         }
       }
     }
@@ -55,7 +55,7 @@
       }
 
       & + & {
-        margin-inline-start: calc(-1 * var(--space-2));
+        margin-inline-start: calc(-1 * var(--overlap-avatar));
       }
 
       &:nth-child(n + 5) {
@@ -75,18 +75,16 @@
 
     .name {
       position: absolute;
-      top: calc(100% + var(--space-2));
+      top: calc(100% + var(--offset-popover));
       left: 50%;
       translate: -50% 0;
       display: none;
-      padding: var(--space-1) var(--space-2);
+      padding: var(--padding-tooltip-block) var(--padding-tooltip-inline);
       border: var(--border-thin) solid var(--color-border);
       border-radius: var(--radius);
       background-color: var(--color-surface);
       box-shadow: var(--shadow-lg);
       color: var(--color-text);
-      font-size: var(--text-xs);
-      line-height: var(--text-xs-leading);
       white-space: nowrap;
 
       .viewer:hover & {
@@ -103,7 +101,7 @@
     <%= turbo_stream.append "#{id}_viewers" do %>
       <span class="viewer" id="<%= dom_id(current_user, :presence) %>">
         <%= render "users/avatar", user: current_user, size: :sm %>
-        <span class="name" role="tooltip"><%= current_user.name %></span>
+        <span class="name text-meta" role="tooltip"><%= current_user.name %></span>
       </span>
     <% end %>
   </template>

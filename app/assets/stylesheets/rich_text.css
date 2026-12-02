@@ -40,7 +40,7 @@
   action-text-attachment[content-type="application/vnd.actiontext.mention"] {
     --lexxy-attachment-text-color: var(--color-brand);
 
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 
     a {
       color: inherit;

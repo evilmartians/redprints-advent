@@ -26,7 +26,7 @@ pre-push:
       run: "{bundle} archspec check"
     lookbook:
       tags: html previews
-      glob: "{app/views/**/*,app/helpers/**/*,app/assets/stylesheets/**/*,config/locales/**/*,lookbook/**/*}"
+      glob: "{app/views/**/*,app/helpers/**/*,app/assets/stylesheets/**/*,config/locales/**/*,config/design_system.yml,lookbook/**/*}"
       run: "{bundle} rails lookbook:spec"
     brakeman:
       tags: ruby security

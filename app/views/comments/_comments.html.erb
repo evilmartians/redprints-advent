@@ -7,25 +7,23 @@
   @layer components {
     .comments {
       display: grid;
-      gap: var(--space-3);
+      gap: var(--gap-list-compact);
     }
 
     .bar {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--gap-row);
     }
 
     .toggle {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
+      gap: var(--gap-icon);
       padding: 0;
       border: none;
       background: none;
       color: var(--color-text-secondary);
-      font-size: var(--text-sm);
-      line-height: var(--text-sm-leading);
       cursor: pointer;
       transition: var(--transition-colors);
 
@@ -48,14 +46,13 @@
 
     .loading {
       color: var(--color-text-secondary);
-      font-size: var(--text-sm);
     }
   }
 </style>
 
 <div class="comments" data-open-comments="<%= open_comments %>" data-turbo-morph-permanent-attrs="data-open-comments">
   <div class="bar">
-    <button type="button" class="toggle" data-herb-toggle="open_comments">
+    <button type="button" class="toggle text-body-sm" data-herb-toggle="open_comments">
       <span class="label" id="<%= dom_id(reply, :comments_label) %>"><%= render "comments/label", count: reply.comments_count %></span>
     </button>
 
@@ -63,6 +60,6 @@
   </div>
 
   <turbo-frame class="panel" id="<%= dom_id(reply, :comments) %>" src="<%= reply_comments_path(reply) %>" loading="lazy" refresh="morph">
-    <p class="loading"><%= t(".loading") %></p>
+    <p class="loading text-body-sm"><%= t(".loading") %></p>
   </turbo-frame>
 </div>
