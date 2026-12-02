@@ -38,7 +38,7 @@ Kamal reads the secrets from `.kamal/secrets`. The app needs two of them as env 
 
 ## 5. AnyCable
 
-The production server reads its settings from `anycable.production.toml` (the presets, JWT, no RPC, Turbo Streams, whispers): the Dockerfile and the `Procfile` set `ANYCABLE_CONFIG_PATH` to it. `anycable.toml` is for development, and the Docker image does not include it. Rails sends broadcasts to the server at `http://localhost:8080/_broadcast` (`config/anycable.yml`).
+The production server reads its settings from `anycable.production.toml` (the presets, JWT, no RPC, Turbo Streams, whispers): the Dockerfile and the `Procfile` set `ANYCABLE_CONFIG_PATH` to it. `anycable.toml` is for development, and the Docker image does not include it. Rails sends broadcasts to the server at `http://localhost:8090/_broadcast` (`config/anycable.yml`).
 
 The settings that depend on the installation are env variables (`config/deploy.yml` sets them):
 
@@ -108,12 +108,12 @@ Then sign in with a magic link to this email (or with OAuth, if the account has 
 Platforms that build the app from the repository and run a `Procfile` (Laravel Cloud, Heroku and similar) need no Dockerfile. The `Procfile` of the app:
 
 ```
-web: HTTP_PORT=$PORT TARGET_PORT=3001 ANYCABLE_PORT=8080 ANYCABLE_CONFIG_PATH=anycable.production.toml bin/thrust bin/rails server
+web: HTTP_PORT=$PORT TARGET_PORT=3001 ANYCABLE_PORT=8090 ANYCABLE_CONFIG_PATH=anycable.production.toml bin/thrust bin/rails server
 release: bin/rails db:prepare
 worker: bin/jobs
 ```
 
-- `web`: Thruster listens on the port of the platform (`$PORT`) and runs Puma (3001) and the AnyCable server. Set `ANYCABLE_PORT`: otherwise the AnyCable server also takes `$PORT`.
+- `web`: Thruster listens on the port of the platform (`$PORT`) and runs Puma (3001) and the AnyCable server. WebSockets go through the Thruster port (`/cable`), but the broadcast endpoint (`/_broadcast`) has its own listener on `ANYCABLE_PORT`. Set it to a port other than `$PORT` (8090, as `config/anycable.yml` expects): on the same port the listener does not start, Thruster sends the broadcasts to Rails (404), and live updates stop. Without `ANYCABLE_PORT` the server takes `$PORT`.
 - `release`: the deploy command (the migrations; `db:prepare` loads the schema into an empty database). Some platforms read only the `web` line: set the deploy command and the background process in their settings.
 - `worker`: the jobs as a separate process (do not set `SOLID_QUEUE_IN_PUMA`). Run one instance: the recurring tasks and the AnyCable server must not run twice.
 - Most of these platforms have no persistent disk: use PostgreSQL (section 2) and a bucket (section 3).

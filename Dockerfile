@@ -26,7 +26,8 @@ ENV RAILS_ENV="production" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development" \
     LD_PRELOAD="/usr/local/lib/libjemalloc.so" \
-    ANYCABLE_CONFIG_PATH="anycable.production.toml"
+    ANYCABLE_CONFIG_PATH="anycable.production.toml" \
+    ANYCABLE_PORT="8090"
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build

@@ -30,7 +30,7 @@ The `secret` must be the same in both. It signs the JWT tokens and the stream na
 | `[streams] turbo` | `true` | Turbo Streams signed stream names |
 | `[streams] whisper` | `true` | Client-to-client messages (typing) |
 
-In production, the server reads `anycable.production.toml` (the same settings, without the development secret and debug logs), and Rails sends broadcasts to `http://localhost:8080/_broadcast`. `bin/rails checks:cable` checks that connection. See [production.md](production.md#5-anycable).
+In production, the server reads `anycable.production.toml` (the same settings, without the development secret and debug logs), and Rails sends broadcasts to `http://localhost:8090/_broadcast` (the broadcast listener of the server, `ANYCABLE_PORT`; WebSockets go through the Thruster port). `bin/rails checks:cable` checks that connection. See [production.md](production.md#5-anycable).
 
 ## No RPC: JWT and signed streams
 

@@ -7,15 +7,17 @@
 #
 # Thruster ignores the [server] section of this file. Set these with env variables:
 # - the allowed origins: ANYCABLE_ALLOWED_ORIGINS=advent.example.com;
-# - the port, when the platform sets PORT for the web server: ANYCABLE_PORT=8080
-#   (otherwise the AnyCable server takes $PORT, which belongs to Thruster).
+# - the port of the broadcast endpoint: ANYCABLE_PORT=8090 (the Procfile and the Dockerfile set it).
+#   WebSockets go through the Thruster port, but /_broadcast has its own listener on ANYCABLE_PORT.
+#   It must differ from the Thruster port ($PORT): on the same port the listener does not start,
+#   and Thruster sends /_broadcast to Rails (404). Without ANYCABLE_PORT the server takes $PORT.
 #
 # Read more at https://docs.anycable.io/anycable-go/configuration
 
 # Reliable streams, presence, session recovery
 presets = ["broker"]
 
-# Rails sends broadcasts over HTTP (http://localhost:8080/_broadcast, see config/anycable.yml)
+# Rails sends broadcasts over HTTP (http://localhost:8090/_broadcast, see config/anycable.yml)
 broadcast_adapters = ["http"]
 
 [jwt]

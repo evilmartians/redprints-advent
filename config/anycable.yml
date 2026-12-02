@@ -32,8 +32,9 @@ test:
 
 production:
   <<: *default
-  # The AnyCable server runs inside Thruster (anycable.production.toml) on port 8080
-  http_broadcast_url: "http://localhost:8080/_broadcast"
+  # The AnyCable server runs inside Thruster (anycable.production.toml). WebSockets go through the Thruster port;
+  # the broadcast endpoint has its own listener on ANYCABLE_PORT (8090 in the Procfile and the Dockerfile)
+  http_broadcast_url: "http://localhost:8090/_broadcast"
   # Set the ANYCABLE_WEBSOCKET_URL (wss://<your host>/cable) and ANYCABLE_SECRET env variables
   # (the server reads the same secret)
   websocket_url: ~
