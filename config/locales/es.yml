@@ -74,10 +74,13 @@ es:
   profiles:
     edit:
       title: "Perfil"
+    profile:
       settings: "Ajustes"
       name: "Nombre"
       nickname: "Apodo"
       nickname_hint: "Tu perfil público:"
+      avatar: "Foto"
+      avatar_hint: "PNG, JPEG, WebP o GIF. Se recorta en un cuadrado."
       ui_locale: "Idioma de la interfaz"
       ui_locale_hint: "El idioma de los menús, los botones y los correos."
       content_locale: "Idioma del contenido"

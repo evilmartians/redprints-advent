@@ -53,6 +53,35 @@
     }
   }
 
+  /* A file input: the name of the chosen file, and a button that looks like .button-secondary */
+  input[type="file"] {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+
+    &::file-selector-button {
+      min-height: var(--control-md);
+      margin-inline-end: var(--space-3);
+      padding-inline: var(--space-4);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-colors);
+    }
+
+    &::file-selector-button:hover {
+      background-color: var(--color-surface-muted);
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
   .form {
     display: grid;
     gap: var(--space-4);

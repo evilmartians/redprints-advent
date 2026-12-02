@@ -24,6 +24,20 @@ describe "/profile" do
       expect(user.ui_settings).to have_attributes(content_locale: "es", week_start: 0)
     end
 
+    specify "avatar" do
+      form_params[:avatar] = fixture_file_upload(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg")
+
+      is_expected.to redirect_to("/profile/edit")
+      expect(user.reload.avatar).to be_attached
+    end
+
+    specify "avatar with an invalid nickname" do
+      form_params.merge!(nickname: "Not valid!", avatar: fixture_file_upload(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg"))
+
+      is_expected.to have_http_status(:unprocessable_content)
+      expect(user.reload.avatar).not_to be_attached
+    end
+
     specify "UI locale" do
       form_params[:ui_settings][:ui_locale] = "ru"
 

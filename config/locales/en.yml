@@ -74,10 +74,13 @@ en:
   profiles:
     edit:
       title: "Profile"
+    profile:
       settings: "Settings"
       name: "Name"
       nickname: "Nickname"
       nickname_hint: "Your public profile:"
+      avatar: "Photo"
+      avatar_hint: "PNG, JPEG, WebP, or GIF. It is cropped to a square."
       ui_locale: "Interface language"
       ui_locale_hint: "The language of the menus, the buttons, and the emails."
       content_locale: "Content language"

@@ -1,0 +1,169 @@
+<%# locals: (user:, followees:) -%>
+
+<style scoped>
+  @layer components {
+    .profile {
+      display: grid;
+      gap: var(--space-8);
+      max-width: var(--width-form);
+      margin-inline: auto;
+      padding-block: var(--space-8);
+    }
+
+    .heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .title {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl-leading);
+      font-weight: 700;
+    }
+
+    .email {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    .hint {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    .section {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .section-title {
+      font-size: var(--text-lg);
+      line-height: var(--text-lg-leading);
+      font-weight: 600;
+    }
+
+    .accounts {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .account {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+    }
+
+    .status {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+  }
+</style>
+
+<section class="profile">
+  <div class="heading">
+    <%= render "users/avatar", user: user, size: :lg %>
+    <div>
+      <h1 class="title"><%= user.name %></h1>
+      <p class="email"><%= user.email %></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><%= t(".settings") %></h2>
+
+    <%= form_with model: user, url: profile_path, method: :patch, class: "form" do |f| %>
+      <div class="field">
+        <%= f.label :name, t(".name") %>
+        <%= f.text_field :name, required: true, autocomplete: "name", "aria-invalid": user.errors.include?(:name) %>
+        <% user.errors.full_messages_for(:name).each do |message| %>
+          <p class="field-error"><%= message %></p>
+        <% end %>
+      </div>
+
+      <div class="field">
+        <%= f.label :nickname, t(".nickname") %>
+        <%= f.text_field :nickname, required: true, autocapitalize: "none", spellcheck: false, "aria-invalid": user.errors.include?(:nickname) %>
+        <% user.errors.full_messages_for(:nickname).each do |message| %>
+          <p class="field-error"><%= message %></p>
+        <% end %>
+        <p class="hint"><%= t(".nickname_hint") %> <%= link_to person_url(user.nickname_was || user.nickname), person_path(user.nickname_was || user.nickname) %></p>
+      </div>
+
+      <div class="field">
+        <%= f.label :avatar, t(".avatar") %>
+        <%= f.file_field :avatar, accept: "image/png,image/jpeg,image/webp,image/gif" %>
+        <p class="hint"><%= t(".avatar_hint") %></p>
+      </div>
+
+      <%= f.fields_for :ui_settings, user.ui_settings do |s| %>
+        <% if I18n.available_locales.many? %>
+          <div class="field">
+            <%= s.label :ui_locale, t(".ui_locale") %>
+            <%= s.select :ui_locale, I18n.available_locales.map { [CLDRLite.language_name(it), it] } %>
+            <p class="hint"><%= t(".ui_locale_hint") %></p>
+          </div>
+        <% end %>
+
+        <div class="field">
+          <%= s.label :content_locale, t(".content_locale") %>
+          <%= s.select :content_locale, AppConfig.content_locales.map { [CLDRLite.language_name(it), it] }, include_blank: t(".content_locale_blank"), selected: user.ui_settings.attributes["content_locale"] %>
+          <p class="hint"><%= t(".content_locale_hint") %></p>
+        </div>
+
+        <div class="field">
+          <label class="checkbox">
+            <%= s.check_box :auto_translate_content %>
+            <%= t(".auto_translate_content") %>
+          </label>
+          <p class="hint"><%= t(".auto_translate_content_hint") %></p>
+        </div>
+
+        <div class="field">
+          <%= s.label :week_start, t(".week_start") %>
+          <%= s.select :week_start, User::UISettings::WEEK_START_DAYS.map { [t("date.day_names")[it], it] } %>
+        </div>
+      <% end %>
+
+      <%= f.submit t(".save"), class: "button" %>
+    <% end %>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><%= t(".followees") %></h2>
+
+    <%= render "profiles/followees", followees: followees %>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><%= t(".notifications") %></h2>
+
+    <%= render "profiles/notification_settings", user: user %>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title"><%= t(".accounts") %></h2>
+
+    <ul class="accounts">
+      <% OmniAuth.providers.each do |provider| %>
+        <% oauth_provider = user.oauth_providers.find { it.provider == provider } %>
+        <li class="account" id="<%= dom_id(user, provider) %>">
+          <div>
+            <p><%= t("auth.providers.#{provider}") %></p>
+            <p class="status"><%= oauth_provider ? t(".connected") : t(".not_connected") %></p>
+          </div>
+          <% if oauth_provider %>
+            <%= button_to t(".disconnect"), profile_oauth_provider_path(oauth_provider), method: :delete, class: "button button-secondary" %>
+          <% else %>
+            <%= button_to t(".connect"), auth_oauth_path(provider:, intent: :connect), class: "button button-secondary", form: {data: {turbo: false}} %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</section>

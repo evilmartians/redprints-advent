@@ -74,10 +74,13 @@ ru:
   profiles:
     edit:
       title: "Профиль"
+    profile:
       settings: "Настройки"
       name: "Имя"
       nickname: "Никнейм"
       nickname_hint: "Ваш публичный профиль:"
+      avatar: "Фото"
+      avatar_hint: "PNG, JPEG, WebP или GIF. Фото обрезается до квадрата."
       ui_locale: "Язык интерфейса"
       ui_locale_hint: "Язык меню, кнопок и писем."
       content_locale: "Язык контента"
