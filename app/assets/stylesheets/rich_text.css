@@ -14,6 +14,16 @@
     --lexxy-color-accent-light: var(--color-control-muted-hover);
     --lexxy-color-accent-lightest: var(--color-control-muted);
     --lexxy-color-link: var(--color-brand);
+
+    /* Code highlighting: the Lexxy colors (GitHub light) and GitHub dark, for the dark mode */
+    --lexxy-color-code-token-att: light-dark(oklch(58.8% 0.193 20.5), oklch(73.4% 0.163 25.8));
+    --lexxy-color-code-token-comment: light-dark(oklch(55.1% 0.019 251), oklch(66.2% 0.018 250.9));
+    --lexxy-color-code-token-function: light-dark(oklch(50.2% 0.188 295), oklch(80.1% 0.127 305.9));
+    --lexxy-color-code-token-operator: light-dark(oklch(58.8% 0.193 20.5), oklch(73.4% 0.163 25.8));
+    --lexxy-color-code-token-property: light-dark(oklch(49.5% 0.18 257.6), oklch(78.6% 0.115 246.7));
+    --lexxy-color-code-token-punctuation: light-dark(oklch(27.8% 0.012 248.2), oklch(85.7% 0.014 248));
+    --lexxy-color-code-token-selector: light-dark(oklch(54.6% 0.144 147.3), oklch(84.2% 0.164 145.8));
+    --lexxy-color-code-token-variable: light-dark(oklch(64.8% 0.18 45.9), oklch(79.9% 0.141 60.1));
   }
 }
 
