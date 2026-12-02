@@ -99,7 +99,10 @@ The project is ready for AI coding agents (Claude Code and others). `AGENTS.md` 
 
 The bundler plugin (`plugin "bundler-hyperdrive"` in the Gemfile) installs the skills of a new gem on `bundle install`. After `bundle update`, run `bin/rails hyperdrive:sync` to update the installed skills (it keeps the files that you changed). `.hyperdrive/config.yml` turns off the skills that you do not need, and `.hyperdrive/lock.yml` records what is installed.
 
-The project also has its own skill, `advent-setup` (`.claude/skills/advent-setup`): it helps you turn the redprint into your app (see below).
+The project also has its own skills:
+
+- `advent-setup` (`.claude/skills/advent-setup`): it helps you turn the redprint into your app (see below);
+- `advent-specs` (`.claude/skills/advent-specs`): how to write specs in this app (the layers, each spec type, the test tooling, flaky specs). Extend it with your own conventions.
 
 ## Setting up
 

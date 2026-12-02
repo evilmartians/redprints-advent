@@ -105,6 +105,8 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 
 ## Testing
 
+The `advent-specs` skill (`.claude/skills/advent-specs`) has the details of these rules: which layer to test, each spec type with examples, the test tooling, data setup with test-prof, and how to debug flaky system specs.
+
 ### General rules
 
 - Use `describe`, not `RSpec.describe`. Do not add type tags.
