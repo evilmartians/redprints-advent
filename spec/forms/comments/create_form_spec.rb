@@ -17,6 +17,10 @@ describe Comments::CreateForm do
       expect(comment).to be_persisted.and have_attributes(reply:, user:, original_locale: nil)
     end
 
+    specify "analyzes the content later" do
+      expect { form.save }.to have_enqueued_job(AnalyzeContentJob)
+    end
+
     specify "subscribes the commenter and notifies the subscribers" do
       expect { form.save }.to change(author.notifications, :count).by(1)
         .and not_change(user.notifications, :count)

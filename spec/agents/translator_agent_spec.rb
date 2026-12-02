@@ -48,4 +48,36 @@ describe TranslatorAgent do
       expect { described_class.translate!(reply, to: %w[en]) }.to raise_error(RubyLLM::Error, "Unexpected translation response")
     end
   end
+
+  describe ".detect!" do
+    let_it_be(:reply, reload: true) { create(:reply, body: "<p>Группа крови на рукаве</p>") }
+
+    specify "sets the original locale" do
+      RubyLLM::Test.stub_response({locale: "ru"})
+
+      described_class.detect!(reply)
+
+      expect(reply.reload.original_locale).to eq("ru")
+      expect(reply.translations).to be_empty
+
+      request = RubyLLM::Test.last_request
+      expect(request.messages.first.content).to include("You identify the language", "- ja (日本語)")
+      expect(request.messages.first.content).not_to include("translator")
+      expect(request.messages.last.content).to include("Группа крови на рукаве")
+    end
+
+    specify "keeps the original locale empty when the language is not supported" do
+      RubyLLM::Test.stub_response({locale: "other"})
+
+      described_class.detect!(reply)
+
+      expect(reply.reload.original_locale).to be_nil
+    end
+
+    specify "an unexpected answer" do
+      RubyLLM::Test.stub_response("Sorry, I cannot help with that.")
+
+      expect { described_class.detect!(reply) }.to raise_error(RubyLLM::Error, "Unexpected detection response")
+    end
+  end
 end

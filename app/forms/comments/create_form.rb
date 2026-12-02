@@ -3,6 +3,7 @@ module Comments
     self.model_name = "Comment"
 
     after_commit :notify_subscribers
+    after_commit :analyze_content
 
     attr_reader :user
 
@@ -21,6 +22,10 @@ module Comments
     end
 
     private
+
+    def analyze_content
+      AnalyzeContentJob.perform_later(comment)
+    end
 
     def notify_subscribers
       CommentNotifier.with(record: comment).deliver

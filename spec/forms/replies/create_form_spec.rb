@@ -15,6 +15,10 @@ describe Replies::CreateForm do
       expect(reply.body.to_plain_text).to eq("War and Peace")
     end
 
+    specify "analyzes the content later" do
+      expect { form.save }.to have_enqueued_job(AnalyzeContentJob)
+    end
+
     specify "subscribes the author to the reply" do
       expect { form.save }.to change(user.reply_subscriptions.active, :count).by(1)
     end

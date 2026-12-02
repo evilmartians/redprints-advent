@@ -4,6 +4,7 @@ module Replies
 
     after_commit :notify_followers
     after_commit :broadcast_new_reply
+    after_commit :analyze_content
 
     attr_reader :question, :user
 
@@ -26,6 +27,10 @@ module Replies
 
     def notify_followers
       ReplyNotifier.with(record: reply).deliver
+    end
+
+    def analyze_content
+      AnalyzeContentJob.perform_later(reply)
     end
 
     def broadcast_new_reply

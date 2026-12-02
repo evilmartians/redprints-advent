@@ -32,8 +32,8 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 | Layer | Folders |
 |---|---|
-| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/jobs` |
-| Application | `app/agents`, `app/forms`, `app/mailers`, `app/notifiers` |
+| Presentation | `app/controllers`, `app/helpers`, `app/avo` |
+| Application | `app/agents`, `app/forms`, `app/jobs`, `app/mailers`, `app/notifiers` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
 

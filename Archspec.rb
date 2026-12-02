@@ -6,11 +6,11 @@ architecture :layered, layers: {
     app/controllers/**/*.rb
     app/helpers/**/*.rb
     app/avo/**/*.rb
-    app/jobs/**/*.rb
   ],
   application: %w[
     app/agents/**/*.rb
     app/forms/**/*.rb
+    app/jobs/**/*.rb
     app/mailers/**/*.rb
     app/notifiers/**/*.rb
   ],

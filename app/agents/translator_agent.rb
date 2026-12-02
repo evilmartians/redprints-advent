@@ -1,5 +1,5 @@
 class TranslatorAgent < ApplicationAgent
-  instructions locales: -> { AppConfig.content_locales.map { "#{it} (#{CLDRLite.language_name(it)})" } }
+  instructions locales: -> { TranslatorAgent.locale_names }
 
   model { LLMConfig.translation_model }
 
@@ -37,4 +37,26 @@ class TranslatorAgent < ApplicationAgent
   rescue JSON::ParserError
     raise RubyLLM::Error, "Unexpected translation response"
   end
+
+  def detect
+    with_instructions(RubyLLM.render_prompt("translator_agent/detect", locales: self.class.locale_names))
+      .with_schema(
+        type: "object",
+        properties: {locale: {type: "string", enum: [*AppConfig.content_locales, "other"]}},
+        required: ["locale"],
+        additionalProperties: false
+      )
+      .ask({fields:}.to_json)
+  end
+
+  def self.detect!(record)
+    data = new(fields: record.translatable_fields).detect.parsed
+    raise RubyLLM::Error, "Unexpected detection response" unless data.is_a?(Hash) && data["locale"].is_a?(String)
+
+    record.update!(original_locale: data["locale"]) unless data["locale"] == "other"
+  rescue JSON::ParserError
+    raise RubyLLM::Error, "Unexpected detection response"
+  end
+
+  def self.locale_names = AppConfig.content_locales.map { "#{it} (#{CLDRLite.language_name(it)})" }
 end
