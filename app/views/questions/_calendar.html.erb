@@ -61,6 +61,25 @@
         display: none;
       }
     }
+
+    /* The empty state and the hint for the next question */
+    .placeholder {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+      padding: var(--space-6) var(--space-4);
+      border: var(--border-thin) dashed var(--color-border);
+      border-radius: var(--radius);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .placeholder-icon {
+      display: flex;
+      font-size: var(--icon-lg);
+      color: var(--color-brand);
+    }
   }
 </style>
 
@@ -95,6 +114,12 @@
       <% if (question = questions[date]) %>
         <%= render "questions/calendar_card", date:, question: %>
       <% end %>
+    <% end %>
+
+    <% if questions.empty? %>
+      <p class="placeholder"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".empty") %></p>
+    <% elsif !questions.key?(dates.last) %>
+      <p class="placeholder"><span class="placeholder-icon"><%= svg "tabler/outline/gift" %></span><%= t(".next") %></p>
     <% end %>
   </div>
 </section>

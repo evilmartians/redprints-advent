@@ -8,7 +8,7 @@ describe "/about" do
       is_expected.to have_http_status(:ok)
     end
 
-    context "in a locale without its own page" do
+    context "in Spanish" do
       let(:user) { create(:user, ui_settings: {ui_locale: "es"}) }
 
       specify do

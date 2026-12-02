@@ -155,6 +155,26 @@ GEM
     avo-lexxy_field (1.0.0)
       avo (>= 4.0)
       lexxy (>= 1.0, < 2.0)
+    aws-eventstream (1.4.1)
+    aws-partitions (1.1315.0)
+    aws-sdk-core (3.273.0)
+      aws-eventstream (~> 1, >= 1.4.1)
+      aws-partitions (~> 1, >= 1.992.0)
+      aws-sigv4 (~> 1.9)
+      base64
+      bigdecimal
+      jmespath (~> 1, >= 1.6.1)
+      logger
+      rexml (~> 3.4, >= 3.4.2)
+    aws-sdk-kms (1.145.0)
+      aws-sdk-core (~> 3, >= 3.270.0)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-s3 (1.246.0)
+      aws-sdk-core (~> 3, >= 3.269.0)
+      aws-sdk-kms (~> 1)
+      aws-sigv4 (~> 1.5)
+    aws-sigv4 (1.12.1)
+      aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.3.0)
     bcrypt_pbkdf (1.1.2)
     benchmark (0.5.0)
@@ -292,6 +312,11 @@ GEM
     image_processing (1.14.0)
       mini_magick (>= 4.9.5, < 6)
       ruby-vips (>= 2.0.17, < 3)
+    imgproxy (3.0.0)
+      anyway_config (~> 2.6)
+    imgproxy-rails (0.3.0)
+      activestorage (>= 6.0)
+      imgproxy
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -307,6 +332,7 @@ GEM
       reline (>= 0.4.2)
     isolator (1.2.1)
       sniffer (>= 0.5.0)
+    jmespath (1.6.2)
     json (2.21.2)
     json_schemer (2.5.0)
       bigdecimal
@@ -728,6 +754,7 @@ DEPENDENCIES
   avo (~> 4.4)
   avo-icons
   avo-lexxy_field
+  aws-sdk-s3
   benchmark
   bootsnap
   brakeman
@@ -744,6 +771,7 @@ DEPENDENCIES
   fuubar
   http_accept_language
   image_processing (~> 1.2)
+  imgproxy-rails
   importmap-rails
   isolator
   kamal
@@ -822,6 +850,12 @@ CHECKSUMS
   avo (4.4.5) sha256=3d5e4097aa4716ca494f3882cf6fbcacb5a8dfcfea1e61cfa46dfd46fad17226
   avo-icons (1.1.0) sha256=9ef06f0e6f27840a8bce6972c4edd78c75b9ea4ec73d91fabb194c887114ec18
   avo-lexxy_field (1.0.0) sha256=3f15074467a3ead251faf60f484672efd77a21338d531401b051f9674c64773e
+  aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
+  aws-partitions (1.1315.0) sha256=8565ba6585aba982b1a81ff3903fa104fddb1da333cf7616be705bd221d021c7
+  aws-sdk-core (3.273.0) sha256=4b67314b0769612d551141c606e34a5b27e994a213f69e8c69b9e683f65f7558
+  aws-sdk-kms (1.145.0) sha256=ddbe86fca434f9a28bd0480b68fc0ce8bae555b6fd41b370bb00caa2dcf58853
+  aws-sdk-s3 (1.246.0) sha256=60c6675237578ce31a2570103e3281c5a431d0b6f4c82a54a0ac9d09b16d28a2
+  aws-sigv4 (1.12.1) sha256=6973ff95cb0fd0dc58ba26e90e9510a2219525d07620c8babeb70ef831826c00
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
@@ -896,11 +930,14 @@ CHECKSUMS
   http_accept_language (2.1.1) sha256=0043f0d55a148cf45b604dbdd197cb36437133e990016c68c892d49dbea31634
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   image_processing (1.14.0) sha256=754cc169c9c262980889bec6bfd325ed1dafad34f85242b5a07b60af004742fb
+  imgproxy (3.0.0) sha256=970e93abeb9c652fe6ebf2569d7a0b3bbc49a83df8393bef5a9da0c9fe66eb0b
+  imgproxy-rails (0.3.0) sha256=ee53aac1c3e935b6bbf5a140d86abba09f2bf93e9dd4e5ae3ce5f0acbd9303a8
   importmap-rails (2.2.3) sha256=7101be2a4dc97cf1558fb8f573a718404c5f6bcfe94f304bf1f39e444feeb16a
   inline_svg (1.10.0) sha256=5b652934236fd9f8adc61f3fd6e208b7ca3282698b19f28659971da84bf9a10f
   io-console (0.9.5) sha256=83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   isolator (1.2.1) sha256=902f79d332efe894b0ec54b85f53732a323e4aa65d9a481952afdf5949154244
+  jmespath (1.6.2) sha256=238d774a58723d6c090494c8879b5e9918c19485f7e840f2c1c7532cf84ebcb1
   json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
   json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
   jwt (3.3.0) sha256=44cc34fbc341c148233cf66641522b4bce0dfb1ce55e8073f05c56f44f4ee546

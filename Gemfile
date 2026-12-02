@@ -90,6 +90,14 @@ gem "anycable-thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 
+# Optional: resize images with imgproxy (see docs/production.md) [https://github.com/imgproxy/imgproxy-rails]
+gem "imgproxy-rails"
+
+# Optional: an S3-compatible bucket for Active Storage (see S3Config)
+gem "aws-sdk-s3", require: false
+
+gem "rails-i18n", ">= 8.1"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", require: "debug/prelude"
@@ -150,5 +158,3 @@ end
 group :development do
   eval_gemfile "gemfiles/rubocop.gemfile"
 end
-
-gem "rails-i18n", ">= 8.1"

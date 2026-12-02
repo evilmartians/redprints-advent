@@ -40,10 +40,10 @@ To add a UI language, copy `config/locales/en.yml` to `<locale>.yml` and transla
 
 ## 4. Design
 
-- **Colors and fonts:** `app/assets/stylesheets/theme.css`. Pick the hues at [oklch.com](https://oklch.com).
-- **Logo:** `app/views/shared/_logo.html.erb`. Make the icons `public/icon.svg` and `public/icon.png` from the logo mark.
+- **Colors, fonts, and corners:** `app/assets/stylesheets/theme.css`, the only file to change for a new brand: the hues (pick them at [oklch.com](https://oklch.com)), the brand color and the page background for the light and the dark mode, the fonts (it has an example for a self-hosted font), and the corner radius.
+- **Logo:** `app/views/shared/_logo.html.erb`, and the icon `public/icon.svg` from the logo mark.
 - **Decorations:** `app/views/layouts/_decorations.html.erb` (the page background). Replace it or remove it.
-- **Admin panel:** `config/initializers/avo.rb`.
+- **Emails, the admin panel, `public/icon.png`:** they cannot read the theme and keep copies of its values: `app/views/mailers/email.css` (follow `email.css.spec.md`; `bin/bun herb-lint` checks the values), the accent colors in `config/initializers/avo.rb`, and `icon.png` (512×512, rendered from `icon.svg`).
 
 Check your changes in Lookbook ([localhost:3000/dev/lookbook](http://localhost:3000/dev/lookbook)): the "theme" option switches light and dark mode, the "viewport" option shows a phone screen. Read [STYLE.md](../STYLE.md) before you change templates.
 

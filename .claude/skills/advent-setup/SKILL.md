@@ -37,7 +37,7 @@ Ask:
 
 Do:
 
-1. Edit `config/app.yml` and `config/application.rb`.
+1. Edit `config/app.yml` (the `default` and `production` sections) and `config/application.rb`. Do not change the `test` section: the specs assume its values.
 2. **A new UI language:** create `config/locales/<locale>.yml` with every key of `en.yml`. Translate it yourself (or with subagents for several languages). Check the key parity:
 
    ```sh
@@ -72,17 +72,23 @@ Ask:
 Do:
 
 1. **Study the source.** For a website, fetch it (WebFetch, or a browser tool if one is available) and extract the colors, the fonts, the shapes (corner radii, shadows), and the mood. Show a short summary to the user and confirm it.
-2. **Colors:** convert the brand colors to OKLCH ([oklch.com](https://oklch.com)) and set the hues and chromas in `app/assets/stylesheets/theme.css` (`--theme-primary-*`, `--theme-festive-*`, the neutral and dark tints, gold and silver). Keep the lightness in `tokens.css`: the tokens derive all the tints from the hues.
-3. **Fonts:** `--theme-font-sans` and `--theme-font-mono` in `theme.css`. For a web font, load it from Google Fonts in the layout `<head>`, or self-host it in `app/assets/fonts/`.
-4. **Shapes:** radii and shadows are tokens in `tokens.css`; change the base values only.
-5. **Logo:** `app/views/shared/_logo.html.erb` (keep the markup, styles, and logic in that one file). Make `public/icon.svg` and `public/icon.png` (512×512) from the logo mark.
+2. **Colors:** convert the brand colors to OKLCH ([oklch.com](https://oklch.com)) and set the knobs in `app/assets/stylesheets/theme.css`, and only there:
+   - the hues and chromas (`--theme-primary-*`, `--theme-festive-*`, the neutral and dark tints, gold and silver); `tokens.css` derives all the tints from them;
+   - the brand for each mode (`--theme-brand-light`, `--theme-brand-dark`): a saturated color usually needs a lighter version on a dark page (`var(--color-primary-bright)`);
+   - the text on the brand (`--theme-on-brand-light`, `--theme-on-brand-dark`): check the contrast (4.5:1) in both modes;
+   - the page backgrounds (`--theme-page-light`, `--theme-page-dark`).
+3. **Fonts:** `--theme-font-sans` and `--theme-font-mono` in `theme.css`. To self-host a web font, put the file into `app/assets/fonts/` and follow the commented `@font-face` example in `theme.css`. A wide font makes the UI look bigger: scale it down with `size-adjust` (for example, 90%).
+4. **Shapes:** `--theme-radius` in `theme.css` (square corners: `0rem`, with a unit); shadows are tokens in `tokens.css`.
+5. **Logo:** `app/views/shared/_logo.html.erb` (keep the markup, styles, and logic in that one file). Make `public/icon.svg` from the logo mark.
 6. **Decorations:** change or empty `app/views/layouts/_decorations.html.erb`. It is a customizable component: do not couple other templates to it.
-7. **The admin panel:** the branding in `config/initializers/avo.rb`.
-8. **The email colors:** the values in `app/views/mailers/email.css` come from the design tokens; update them as the spec says.
+7. **The copies of the theme.** Emails, the admin panel, and the PNG icon cannot read the tokens. Update them after the theme is approved:
+   - **`app/views/mailers/email.css`:** follow `app/views/mailers/email.css.spec.md`. Do not convert OKLCH to hex in your head: compute the light-mode values in a browser (a browser tool on any app page: `getComputedStyle` of an element with the token, drawn on a canvas for the hex value). `bin/bun herb-lint app/views/layouts/mailer.html.erb` (the `email-css-stylesheet` rule) reports a value that does not match the tokens.
+   - **The Avo accent colors** (`config/initializers/avo.rb`): `color` is `--color-brand`, `content` is `--color-brand-hover`, `foreground` is `--color-on-brand`, in the light mode, as plain values. Compute them the same way.
+   - **`public/icon.png`:** render it from `icon.svg` (512×512): `bundle exec ruby -rvips -e 'Vips::Image.thumbnail("public/icon.svg", 512).write_to_file("public/icon.png")'`.
 
 Rules: component CSS has no literal values (use tokens); colors are OKLCH; every template keeps its styles scoped. `bin/bun herb-lint` enforces this.
 
-Check: `bin/rails lookbook:spec`. Then show the result: start the server (`bin/dev`), open the Lookbook previews (`/dev/lookbook`; the "theme" option switches light and dark, "viewport" shows a phone) and the main pages (the calendar, a question page, the profile, the sign-in page). Take screenshots if a browser tool is available, in both themes and at phone width. Iterate with the user until they approve.
+Check: `bin/rails lookbook:spec`, `bin/bun herb-lint`. Then show the result: start the server (`bin/dev`), open the Lookbook previews (`/dev/lookbook`; the "theme" option switches light and dark, "viewport" shows a phone) and the main pages (the calendar, a question page, the profile, the sign-in page). Take screenshots if a browser tool is available, in both themes and at phone width: open a preview directly with `?_display=%7B%22theme%22%3A%22dark%22%7D` (`{"theme":"dark"}`, URL-escaped; add `"viewport":"mobile"`). Iterate with the user until they approve.
 
 ## Phase 4: LLM
 
@@ -97,7 +103,7 @@ Do:
 1. The models: `translation_model` and `cover_model` in `LLMConfig` (`config/configs/llm_config.rb`), or `llm.translation_model` and `llm.cover_model` in the credentials.
 2. **A new provider:** add its API key attribute to `LLMConfig` (`openai_api_key`) and pass it in `config/initializers/ruby_llm.rb`. Add a fake value to `config/llm.yml` (`test:`).
 3. Tell the user to set the keys: `llm.<provider>_api_key` in the credentials (or `LLM_<PROVIDER>_API_KEY`).
-4. **References:** copy the user's images into `app/agents/question/cover_generator_agent/refs/` (PNG, JPEG, or WebP; 1–3 images). Remove `redprint.png` if it does not fit the new style.
+4. **References:** copy the user's images into `app/agents/question/cover_generator_agent/refs/` (1–3 images). The agent reads only PNG, JPEG, and WebP: convert other formats (AVIF, HEIC) to WebP with libvips (`bundle exec ruby -rvips -e 'Vips::Image.new_from_file(ARGV[0]).write_to_file(ARGV[1])' image.avif image.webp`), and tell the user. Remove `redprint.png` if it does not fit the new style.
 5. Tune the prompts if needed: `app/agents/translator_agent/instructions.txt.erb`, `app/agents/question/cover_generator_agent/prompt.txt.erb`.
 
 Check (with real keys): `bin/rails "checks:llm:translate[Hello,es]"`, `bin/rails "checks:llm:cover[Hello]"`. Then generate one cover from the admin panel ("Generate cover" on a question) and show it to the user.
@@ -114,24 +120,29 @@ For development, the callback host is `http://localhost:3000`; a separate OAuth 
 
 Ask:
 
-- **Where:** a VPS with Kamal (the default config), Fly.io, Render, another Docker platform, or "not now".
-- **The domain**, and who handles DNS and HTTPS.
-- **Uploads:** on the volume (default) or in an S3-compatible bucket.
-- **Backups:** Litestream to S3-compatible storage, volume snapshots, or none (warn about the risk).
+- **Where:** a VPS with Kamal (the default config), a platform with a `Procfile` (Laravel Cloud, Heroku and similar), another Docker platform (Fly.io, Render), or "not now".
+- **The domain**, and who handles DNS and HTTPS (the app expects a proxy that terminates SSL).
+- **The database:** SQLite on a persistent volume (default), or PostgreSQL (needed when the platform has no persistent disk).
+- **Uploads:** on the volume (default) or in an S3-compatible bucket (needed without a persistent disk, or with more than one server).
+- **Backups:** Litestream to S3-compatible storage, volume snapshots, the provider's point-in-time restore (PostgreSQL), or none (warn about the risk).
 - **Email:** the SMTP provider, and a verified sender domain.
 - **AnyCable:** the server inside the container (default, one app server), or managed [AnyCable+](https://plus.anycable.io) (AnyCable Pro for free; needed for several app servers).
-- **Images:** imgproxy now or later (recommend later, for small advents).
+- **Images:** imgproxy now or later (the setup is ready; recommend later for small advents).
 
 Do, by the answers:
 
-1. **Kamal:** `config/deploy.yml`: `service`, `image`, `servers`, `registry`, `proxy` (`ssl: true`, `host`), the volume, and the AnyCable env (`ANYCABLE_WEBSOCKET_URL`, `ANYCABLE_ALLOWED_ORIGINS` with the host). Turn on `assume_ssl` and `force_ssl` in `config/environments/production.rb`. Check `.kamal/secrets`.
-2. **Another platform:** write its config from the Dockerfile and `config/deploy.yml` (the same env variables, a persistent volume at `/rails/storage`, one instance).
-3. **A bucket:** a service in `config/storage.yml`, `config.active_storage.service` in `production.rb`, the keys in the credentials.
-4. **Litestream:** add the setup that the user chose (the gem `litestream` with its config, or a sidecar), with the bucket keys in the credentials.
-5. **SMTP:** the `smtp.*` and `mailer.*` keys.
-6. **AnyCable+:** read https://docs.anycable.io/plus/agent-ready.md and follow it, together with "Or: managed AnyCable" in `docs/production.md` (section 5). Use the `anycable-plus` CLI: the user approves `anycable-plus login` in the browser; then `anycable-plus cable create <app-name> --framework rails --wait` (on the free plan, ask which cable to reuse if the quota is full). `anycable-plus cable info <ID> --env` prints `ANYCABLE_WEBSOCKET_URL`, `ANYCABLE_HTTP_BROADCAST_URL`, and `ANYCABLE_SECRET`: put the URLs into the deploy config, and the secret only into the deploy secrets or the credentials (never into a tracked file, never into the log). Remove the settings of the in-container AnyCable server (`ANYCABLE_PRESETS`, `ANYCABLE_STREAMS_WHISPER`, and so on) from the deploy config.
+1. **Production credentials:** `bin/rails credentials:edit --environment production` (the user runs it and types the secrets). Commit `config/credentials/production.yml.enc`; the key stays out of git.
+2. **Kamal:** `config/deploy.yml`: `service`, `image`, `servers`, `registry`, the `proxy` host, the volume, and the AnyCable env (`ANYCABLE_WEBSOCKET_URL`, `ANYCABLE_ALLOWED_ORIGINS` with the host). Check `.kamal/secrets`.
+3. **A platform with a `Procfile`:** follow "Platforms with a Procfile" in `docs/production.md`: the `web` command, the deploy command, the `bin/jobs` worker, one instance, the env variables. The `Dockerfile`, `config/deploy.yml`, and `.kamal/` are not used: the user can delete them.
+4. **Another Docker platform:** write its config from the Dockerfile and `config/deploy.yml` (the same env variables, a persistent volume at `/rails/storage`, one instance). `config/deploy.yml` and `.kamal/` are not used.
+5. **PostgreSQL:** replace the `sqlite3` gem with `pg`, point `config/database.yml` to `DATABASE_URL`, and run `bin/rails solid_queue:install` (the schema of the job queue for PostgreSQL). No other code changes.
+6. **A bucket:** the user sets `AWS_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_ENDPOINT_URL` (not for AWS), or `aws.*` in the credentials. The app switches to the `s3` service by itself (`S3Config`).
+7. **Litestream:** add the setup that the user chose (the gem `litestream` with its config, or a sidecar), with the bucket keys in the credentials.
+8. **SMTP:** the `smtp.*` and `mailer.*` keys.
+9. **imgproxy:** follow "Optional: imgproxy for images" in `docs/production.md`.
+10. **AnyCable+:** read https://docs.anycable.io/plus/agent-ready.md and follow it, together with "Or: managed AnyCable" in `docs/production.md` (section 5). Use the `anycable-plus` CLI: the user approves `anycable-plus login` in the browser; then `anycable-plus cable create <app-name> --framework rails --wait` (on the free plan, ask which cable to reuse if the quota is full). `anycable-plus cable info <ID> --env` prints `ANYCABLE_WEBSOCKET_URL`, `ANYCABLE_HTTP_BROADCAST_URL`, and `ANYCABLE_SECRET`: put the URLs into the deploy config, and the secret only into the deploy secrets or the credentials (never into a tracked file, never into the log). The env variables override the in-container settings (`config/anycable.yml` sends broadcasts to `localhost:8080` by default).
 
-Go through every item of `docs/production.md` with the user and mark each one done, skipped, or open in `SETUP.local.md`. Do not run the deploy yourself: give the user the commands (`kamal setup`, then `kamal deploy`) and the after-deploy checks (a test email, the LLM checks, the first admin in `kamal console`).
+Go through every item of `docs/production.md` with the user and mark each one done, skipped, or open in `SETUP.local.md`. Do not run the deploy yourself: give the user the commands (`kamal setup`, then `kamal deploy`, or the steps of their platform) and the after-deploy checks: `bin/rails checks:cable` (Rails reaches AnyCable), `bin/rails checks:s3` (with a bucket), `bin/rails "checks:imgproxy[200,100]"` (with imgproxy), a test email (`checks:send_email`), the LLM checks, and the first admin (section 10 of `docs/production.md`).
 
 ## Phase 7: Verify
 
@@ -140,7 +151,8 @@ Run everything and report:
 1. `bundle exec rspec`, `bundle exec rspec spec/system`, `bin/rails lookbook:spec`.
 2. `bin/rubocop`, `bin/bun herb-lint`, `bundle exec archspec check`, Brakeman (`bin/brakeman`).
 3. The config loads in production: `RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bin/rails runner 'p AppConfig.host, AppConfig.advent_dates'`.
-4. Leftovers of the redprint: search for "My Advent", "example.com", "redprints_advent" and the sample texts, and list what the user still needs to change.
-5. Ask the user to click through the app in a browser: sign in, open a question, answer, comment, react, translate, the notifications, the admin panel.
+4. Each UI locale has an about page: `app/views/about/index.<locale>.html.erb` for every locale in `config.i18n.available_locales` (English can use `index.html.erb`).
+5. Leftovers of the redprint: search for "My Advent", "example.com", "redprints_advent" and the sample texts (outside the `test` section of `config/app.yml`), and list what the user still needs to change.
+6. Ask the user to click through the app in a browser: sign in, open a question, answer, comment, react, translate, the notifications, the admin panel.
 
 Finish with a summary: what is done, what is skipped, what the user must do (secrets, DNS, OAuth apps, the first deploy), and the open questions. Keep the same summary in `SETUP.local.md`.

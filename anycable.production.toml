@@ -1,0 +1,33 @@
+# AnyCable server configuration for production (the server embedded in Thruster).
+# The Docker image points to it with ANYCABLE_CONFIG_PATH (see the Dockerfile; set it in a Procfile too).
+# Env variables override these values.
+#
+# Set the secret with the ANYCABLE_SECRET env variable (never here).
+# It must match the Rails side (config/anycable.yml, the same env variable).
+#
+# Thruster ignores the [server] section of this file. Set these with env variables:
+# - the allowed origins: ANYCABLE_ALLOWED_ORIGINS=advent.example.com;
+# - the port, when the platform sets PORT for the web server: ANYCABLE_PORT=8080
+#   (otherwise the AnyCable server takes $PORT, which belongs to Thruster).
+#
+# Read more at https://docs.anycable.io/anycable-go/configuration
+
+# Reliable streams, presence, session recovery
+presets = ["broker"]
+
+# Rails sends broadcasts over HTTP (http://localhost:8080/_broadcast, see config/anycable.yml)
+broadcast_adapters = ["http"]
+
+[jwt]
+# Reject connections without a valid JWT (every page of the app requires a login)
+force = true
+
+[rpc]
+# No RPC: JWT authentication and signed streams only
+implementation = "none"
+
+[streams]
+# Client-to-client messages (typing)
+whisper = true
+# Turbo Streams signed stream names
+turbo = true

@@ -167,6 +167,12 @@ To change the models, set `llm.translation_model` and `llm.cover_model` (any mod
 
 To give the covers your style, put reference images into `app/agents/question/cover_generator_agent/refs/`.
 
+### Uploads and images
+
+Uploads (avatars, covers, images in answers) go to the local disk (`storage/`) by default. To use an S3-compatible bucket (AWS S3, Cloudflare R2, and others), set the `AWS_*` variables (or `aws.*` in the credentials, see `config/configs/s3_config.rb`); check it with `bin/rails checks:s3`.
+
+Rails resizes the images by default. The app also has a ready setup for [imgproxy](https://imgproxy.net) ([imgproxy-rails](https://github.com/imgproxy/imgproxy-rails)), off until you turn it on: in development, run `bin/imgproxy` (or `dip compose up -d imgproxy`) and restart the app. For production, see [docs/production.md](docs/production.md#optional-imgproxy-for-images).
+
 ## Content
 
 Admins write the questions in the admin panel: a title, a rich text body, and a cover (upload it, or generate it with the "Generate cover" action). A recurring job opens the questions of each day.
@@ -193,4 +199,4 @@ Read [STYLE.md](STYLE.md) before you change the templates or the styles.
 
 ## Deployment
 
-The app comes with a production Dockerfile and a [Kamal](https://kamal-deploy.org) configuration (`config/deploy.yml`). Read [docs/production.md](docs/production.md) for the checklist.
+The app comes with a production Dockerfile, a [Kamal](https://kamal-deploy.org) configuration (`config/deploy.yml`), and a `Procfile` for platforms that run one (Laravel Cloud, Heroku and similar). It uses SQLite by default; a switch to PostgreSQL needs no code changes. Read [docs/production.md](docs/production.md) for the checklist.

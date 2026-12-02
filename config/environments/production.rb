@@ -21,17 +21,31 @@ Rails.application.configure do
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
+  # Store uploaded files in an S3-compatible bucket when it is configured (see S3Config),
+  # or on the local file system (see config/storage.yml for options).
+  config.active_storage.service = S3Config.configured? ? :s3 : :local
+
+  # Serve files and image variants through the app with public, permanent cache headers,
+  # so a CDN in front of the app (and Thruster) can cache them. The redirect mode sends
+  # short-lived signed URLs that no cache can keep.
+  config.active_storage.resolve_model_to_route = :rails_storage_proxy
+
+  # Optional: resize images with imgproxy (docs/production.md). Set the endpoint, the key, and the salt
+  # (IMGPROXY_* env variables or `imgproxy` credentials), then switch it on with ACTIVE_STORAGE_IMGPROXY=1.
+  if Imgproxy.config.endpoint.present? && ENV["ACTIVE_STORAGE_IMGPROXY"] == "1"
+    config.active_storage.resolve_model_to_route = :imgproxy_active_storage
+    # imgproxy fetches the original files from the app: build their URLs with the app host
+    Rails.application.routes.default_url_options = {host: config.app.host, port: config.app.port}
+  end
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  # config.assume_ssl = true
+  config.assume_ssl = true
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
+  config.force_ssl = true
 
   # Skip http-to-https redirect for the default health check endpoint.
-  # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
+  config.ssl_options = {redirect: {exclude: ->(request) { request.path == "/up" }}}
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [:request_id]

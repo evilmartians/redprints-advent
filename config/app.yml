@@ -50,8 +50,19 @@ default: &default
 development:
   <<: *default
 
+# The specs assume these values: keep them when you customize the settings above.
+# A spec that needs another value sets it with AppConfig.with.
 test:
-  <<: *default
+  app_name: "My Advent"
+  time_zone: "UTC"
+  host: "localhost"
+  port: 3000
+  advent_days: 31
+  content_locales: [en, es, de, it, fr, ru, ja, pt, zh]
+  oauth_registration: open
+  oauth_registration_domains: []
+  magic_link_ttl: 60
+  invitation_ttl: 7
 
 production:
   <<: *default

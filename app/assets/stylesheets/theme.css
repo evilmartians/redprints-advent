@@ -17,6 +17,20 @@
     --theme-festive-hue: 195;
     --theme-festive-chroma: 0.08;
 
+    /* Brand: buttons, links, badges, and highlights, one color for each mode. A saturated color
+       usually needs a lighter version on a dark page: var(--color-primary-bright).
+       Any color works here, for example oklch(55% 0.19 32). */
+    --theme-brand-light: var(--color-festive);
+    --theme-brand-dark: var(--color-primary);
+
+    /* Text and icons on the brand color: check the contrast (4.5:1) in both modes */
+    --theme-on-brand-light: var(--color-white);
+    --theme-on-brand-dark: var(--color-white);
+
+    /* Page backgrounds (cards, inputs, and popovers use the surface colors of tokens.css) */
+    --theme-page-light: var(--color-white);
+    --theme-page-dark: var(--color-dark-800);
+
     /* Decoration colors */
     --theme-gold: oklch(75% 0.12 85);
     --theme-silver: oklch(79% 0.02 180);
@@ -32,8 +46,21 @@
     /* Fonts */
     --theme-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     --theme-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    /* A web font: put the file into app/assets/fonts/ (it is served at /<file name>), declare it
+       outside this layer, and put its name first in the list above. A wide font makes the whole UI
+       look bigger: scale it down with size-adjust.
 
-    /* Shape: the corner radius of buttons, cards, and inputs */
+       @font-face {
+         font-family: "My Font";
+         src: url("/MyFont.woff2") format("woff2");
+         size-adjust: 90%;
+         font-weight: 100 900;
+         font-display: swap;
+       }
+    */
+
+    /* Shape: the corner radius of buttons, cards, and inputs. Use a unit for zero (0rem):
+       the tokens use it in calc() */
     --theme-radius: 0.5rem;
 
     /* Density: the base unit of spacing and component sizes (see tokens.css) */

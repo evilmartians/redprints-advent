@@ -154,7 +154,7 @@
     <% end %>
     <%= link_to question_path(question), class: "day", data: {answered: answered}, style: "--cover-transition: question-#{question.id}-cover; --title-transition: question-#{question.id}-title" do %>
       <% if question.cover.attached? %>
-        <%= image_tag url_for(question.cover.variant(:thumb)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
+        <%= image_tag polymorphic_url(question.cover.variant(:thumb)), alt: question.localized_title(current_ui.content_locale), class: "cover", loading: "lazy" %>
       <% end %>
       <div class="overlay">
         <span class="number"><%= date.day %></span>

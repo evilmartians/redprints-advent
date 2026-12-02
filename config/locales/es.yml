@@ -262,6 +262,8 @@ es:
       show: "Nuevas respuestas"
     calendar:
       title: "Diciembre de %{year}"
+      empty: "La primera pregunta aparecerá aquí el 1 de diciembre."
+      next: "La próxima pregunta aparecerá aquí pronto."
     question:
       back: "Volver al calendario"
       answers:

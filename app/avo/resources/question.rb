@@ -3,8 +3,22 @@ class Avo::Resources::Question < Avo::BaseResource
     self.name = "Publish now"
     self.message = "The question opens in the app at once, before its publish date."
 
-    def handle(query:, **)
-      query.each { it.update!(active: true) }
+    def fields
+      field :notify, as: :boolean, default: false, name: "Notify users",
+        help: "Send the new question email to the users who get it (as at midnight). Only for the questions that this action opens."
+    end
+
+    def handle(query:, fields:, **)
+      query.reject(&:active?).each do |question|
+        question.update!(active: true)
+        next unless fields[:notify]
+
+        User.find_each do |user|
+          next if user.notification_settings.no_questions?
+
+          QuestionMailer.with(user:, question:).published.deliver_later
+        end
+      end
 
       succeed "Published"
     end

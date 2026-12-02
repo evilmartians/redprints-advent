@@ -144,6 +144,6 @@ Turbo changes the page in place (morphs, frames, streams), and the Herb runtime 
 
 ## Limits to know
 
-- `image_tag` does not resolve Active Storage objects: pass a URL (`image_tag url_for(blob.variant(:thumb))`).
+- `image_tag` does not resolve Active Storage objects: pass a full URL (`image_tag polymorphic_url(blob.variant(:thumb))`). Do not use `url_for`: in a view it returns a path, and a `direct` route (imgproxy-rails) loses its host.
 - Action Text removes the scope attributes from attachments in rich text. The styles of rich text content (mentions) are global, in `rich_text.css`.
 - Markup that is stored in rich text (the mention in the editor) is rendered by a `.html.ruby` partial, so that it has no Herb markers.

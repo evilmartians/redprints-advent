@@ -32,7 +32,7 @@
 
 <span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)" title="<%= title %>">
   <% if user.avatar.attached? %>
-    <%= image_tag url_for(user.avatar.variant(:thumb)), class: "image", alt: user.name %>
+    <%= image_tag polymorphic_url(user.avatar.variant(:thumb)), class: "image", alt: user.name %>
   <% else %>
     <%= user.name.first.upcase %>
   <% end %>

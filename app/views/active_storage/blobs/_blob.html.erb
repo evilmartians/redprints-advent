@@ -23,9 +23,9 @@
 
 <figure class="attachment">
   <% if blob.representable? %>
-    <a href="<%= url_for(blob.representation(resize_to_limit: [2048, 2048])) %>">
-      <%= image_tag url_for(blob.representation(resize_to_limit: in_gallery ? [800, 600] : [1024, 768])), alt: blob.try(:caption).presence || "", loading: "lazy", class: "image" %>
-    </a>
+    <%= link_to polymorphic_url(blob.representation(resize_to_limit: [2048, 2048])) do %>
+      <%= image_tag polymorphic_url(blob.representation(resize_to_limit: in_gallery ? [800, 600] : [1024, 768])), alt: blob.try(:caption).presence || "", loading: "lazy", class: "image" %>
+    <% end %>
   <% end %>
   <% if (caption = blob.try(:caption).presence) %>
     <figcaption class="caption"><%= caption %></figcaption>

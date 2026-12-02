@@ -2,7 +2,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-surface);
+    background-color: var(--color-page);
     color: var(--color-text);
   }
 

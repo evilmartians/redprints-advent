@@ -39,7 +39,30 @@ class Avo::Resources::User < Avo::BaseResource
     field :avatar, as: :file, is_image: true, is_avatar: true
     field :email, as: :text, link_to_record: true
     field :name, as: :text
+    field :nickname, as: :text
+    field :profile, as: :text, as_html: true, only_on: :display do
+      link_to "View profile", main_app.person_path(record.nickname), target: "_blank", rel: "noopener"
+    end
     field :admin, as: :boolean
+
+    field :content_locale, as: :select, for_attribute: :ui_settings,
+      options: -> { AppConfig.content_locales.index_by { CLDRLite.language_name(it) } },
+      include_blank: "Same as the UI language",
+      format_display_using: -> { value.content_locale },
+      format_form_using: -> { value.attributes["content_locale"] },
+      update_using: -> { record.ui_settings.tap { it.content_locale = value.presence } }
+    field :ui_locale, as: :select, name: "UI locale", for_attribute: :ui_settings, only_on: %i[show edit],
+      options: -> { I18n.available_locales.map(&:to_s).index_by { CLDRLite.language_name(it) } },
+      format_using: -> { value.ui_locale },
+      update_using: -> { record.ui_settings.tap { it.ui_locale = value } }
+    field :week_start, as: :select, for_attribute: :ui_settings, only_on: %i[show edit],
+      options: -> { User::UISettings::WEEK_START_DAYS.index_by { Date::DAYNAMES[it] } },
+      format_using: -> { value.week_start },
+      update_using: -> { record.ui_settings.tap { it.week_start = value } }
+    field :auto_translate_content, as: :boolean, for_attribute: :ui_settings, only_on: %i[show edit],
+      format_using: -> { value.auto_translate_content },
+      update_using: -> { record.ui_settings.tap { it.auto_translate_content = value } }
+
     field :replies, as: :has_many
   end
 

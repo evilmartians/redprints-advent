@@ -1,6 +1,13 @@
 # Demo data for development: bin/rails db:seed (or db:reset).
 # It uses images from spec/fixtures/images.
 
+# db:prepare runs the seeds when it sets up an empty database: keep the demo data out of production.
+# To load it there on purpose: DISABLE_DATABASE_ENVIRONMENT_CHECK=1 bin/rails db:seed:replant
+unless Rails.env.local? || ENV["DISABLE_DATABASE_ENVIRONMENT_CHECK"]
+  warn "Seeds are demo data for development, skip in #{Rails.env} (set DISABLE_DATABASE_ENVIRONMENT_CHECK=1 to load them)."
+  return
+end
+
 if Question.exists?
   warn "The database has data already, skip seeds. Run `bin/rails db:seed:replant` to start from scratch."
   return

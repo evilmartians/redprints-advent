@@ -262,6 +262,8 @@ en:
       show: "New replies"
     calendar:
       title: "December %{year}"
+      empty: "The first question will appear here on December 1."
+      next: "The next question will appear here soon."
     question:
       back: "Back to calendar"
       answers:

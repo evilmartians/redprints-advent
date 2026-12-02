@@ -4,6 +4,8 @@ module Questions
     layout "lookbook/page_preview"
 
     # @!group States
+    def no_questions = render_as_viewer(dates: AppConfig.advent_dates, questions: {})
+
     def first_week
       questions = (1..7).to_h do |day|
         question = build_question(day:, title: TITLES[day - 1], cover: "#{(day % 3) + 1}.jpeg", repliers: (day < 6) ? build_repliers.first(6 - day) : [])

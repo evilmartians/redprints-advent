@@ -11,8 +11,11 @@
     /* Brand palette */
     --color-primary: oklch(50% var(--theme-primary-chroma) var(--theme-primary-hue));
     --color-primary-hover: oklch(60% var(--theme-primary-chroma) var(--theme-primary-hue));
+    --color-primary-bright: oklch(68% var(--theme-primary-chroma) var(--theme-primary-hue));
+    --color-primary-bright-hover: oklch(75% var(--theme-primary-chroma) var(--theme-primary-hue));
     --color-festive: oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue));
     --color-festive-hover: oklch(50% var(--theme-festive-chroma) var(--theme-festive-hue));
+    --color-festive-bright: oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue));
     --color-gold: var(--theme-gold);
     --color-silver: var(--theme-silver);
     --color-white: oklch(100% 0 0);
@@ -45,8 +48,10 @@
     --color-dark-950: oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue));
 
     /* Semantic colors: use these in components */
-    --color-brand: light-dark(var(--color-festive), var(--color-primary));
-    --color-brand-hover: light-dark(var(--color-festive-hover), var(--color-primary-hover));
+    --color-brand: light-dark(var(--theme-brand-light), var(--theme-brand-dark));
+    --color-brand-hover: light-dark(oklch(from var(--theme-brand-light) calc(l + 0.08) c h), oklch(from var(--theme-brand-dark) calc(l + 0.08) c h));
+    --color-on-brand: light-dark(var(--theme-on-brand-light), var(--theme-on-brand-dark));
+    --color-page: light-dark(var(--theme-page-light), var(--theme-page-dark));
     --color-surface: light-dark(var(--color-white), var(--color-dark-800));
     --color-surface-muted: light-dark(var(--color-neutral-50), oklch(18% 0.01 var(--theme-dark-hue)));
     --color-surface-overlay: light-dark(oklch(100% 0 0 / 0.5), oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue) / 0.5));

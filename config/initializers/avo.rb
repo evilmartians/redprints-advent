@@ -20,8 +20,8 @@ Avo.configure do |config|
   config.app_name = -> { AppConfig.app_name }
 
   ## == Appearance ==
-  # The accent is the festive color of the app theme.
-  # Keep it in sync with `--theme-festive-*` in app/assets/stylesheets/theme.css
+  # The accent is the brand color of the app theme (`--color-brand` in the light mode), as plain values:
+  # Avo does not read the app tokens. Update them when the theme changes (app/assets/stylesheets/theme.css)
   config.appearance = {
     accent: :brand,
     accent_colors: {

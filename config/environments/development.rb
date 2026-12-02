@@ -31,6 +31,18 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
+  # Resize images with imgproxy when it runs (bin/imgproxy, or the imgproxy service of dip)
+  require "open-uri"
+  begin
+    URI.open(ENV["IMGPROXY_PRIVATE_ENDPOINT"] || Imgproxy.config.endpoint, &:read) # rubocop:disable Security/Open
+    config.active_storage.resolve_model_to_route = :imgproxy_active_storage
+    config.after_initialize { Imgproxy.config.url_adapters.adapters.unshift(ImgproxyPathAdapter.new) }
+    config.hosts << "web"
+
+    $stdout.puts "Using imgproxy for image transformation"
+  rescue SystemCallError, SocketError, OpenURI::HTTPError, Timeout::Error
+  end
+
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
 

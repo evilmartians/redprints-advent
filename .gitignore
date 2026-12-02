@@ -48,3 +48,6 @@ db/test
 .zed/
 /config/credentials/*.key
 bin/dist
+
+# macOS Finder metadata
+.DS_Store

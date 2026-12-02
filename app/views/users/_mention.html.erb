@@ -1,3 +1,3 @@
 <%# locals: (user:, **) -%>
 
-<a class="mention" href="<%= person_path(user.nickname) %>">@<%= user.name %></a>
+<%= link_to "@#{user.name}", person_path(user.nickname), class: "mention" %>

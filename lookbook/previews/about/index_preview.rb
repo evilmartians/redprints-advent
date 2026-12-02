@@ -6,6 +6,8 @@ module About
     # @!group Locales
     def russian = render_as_viewer(locale: :ru)
 
+    def spanish = render_as_viewer(locale: :es)
+
     def fallback = render_as_viewer(locale: :en)
     # @!endgroup
   end

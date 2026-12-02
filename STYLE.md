@@ -30,6 +30,9 @@ Add a utility class only when a template uses it.
 - Templates use the tokens from `tokens.css`, never the `--theme-*` values.
 - Colors use OKLCH. The theme sets a hue and a chroma for each color. `tokens.css` sets the lightness of each tint, so a new hue gives a full set of light and dark colors. Pick values at https://oklch.com.
 - In components, use the semantic colors (brand, surface, text, border), not the palette tints.
+- `--color-page` is the page background; `--color-surface` is the background of cards, inputs, and popovers on it. Text and icons on a brand background use `--color-on-brand`, not `--color-white`. The theme sets the brand, the text on it, and the page for each mode (`--theme-brand-light`, `--theme-brand-dark`, and so on).
+- Web fonts are self-hosted in `app/assets/fonts/`; `theme.css` declares them (`@font-face`) and sets `--theme-font-sans` and `--theme-font-mono`.
+- Emails, the admin panel (Avo), and `public/icon.png` cannot read the tokens: they keep copies. After a change to the theme, update `email.css` (see `email.css.spec.md`; the `email-css-stylesheet` lint rule checks its values), the Avo accent colors (`config/initializers/avo.rb`), and `icon.png` (render it from `icon.svg`).
 - `--theme-space` sets the density. Spacing and component sizes are multiples of it. Layout widths, hairlines, blur, and shadows do not scale.
 
 ## Values
@@ -92,7 +95,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
 
-**Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a URL, `image_tag url_for(blob.variant(:thumb))`.
+**Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
 

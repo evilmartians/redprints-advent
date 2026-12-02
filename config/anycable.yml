@@ -32,7 +32,9 @@ test:
 
 production:
   <<: *default
-  # Use ANYCABLE_WEBSOCKET_URL and ANYCABLE_SECRET environment variables
-  # or credentials or whatever.
+  # The AnyCable server runs inside Thruster (anycable.production.toml) on port 8080
+  http_broadcast_url: "http://localhost:8080/_broadcast"
+  # Set the ANYCABLE_WEBSOCKET_URL (wss://<your host>/cable) and ANYCABLE_SECRET env variables
+  # (the server reads the same secret)
   websocket_url: ~
   secret: ~
