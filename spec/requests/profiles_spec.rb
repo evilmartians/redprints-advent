@@ -45,6 +45,13 @@ describe "/profile" do
       expect(user.reload.ui_settings.ui_locale).to eq("ru")
     end
 
+    specify "time zone" do
+      form_params[:ui_settings][:time_zone] = "Asia/Tokyo"
+
+      is_expected.to redirect_to("/profile/edit")
+      expect(user.reload.ui_settings.time_zone).to eq("Asia/Tokyo")
+    end
+
     specify "showing translations automatically" do
       form_params[:ui_settings][:auto_translate_content] = "1"
 

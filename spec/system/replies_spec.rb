@@ -45,8 +45,10 @@ describe "Replies" do
   end
 
   specify "user can edit and delete an answer" do
-    reply = create(:reply, question:, user:, body: "<p>Inertia Rails</p>")
+    reply = create(:reply, question:, user:, body: "<p>Inertia Rails</p>", created_at: Time.utc(AppConfig.advent_year, 12, 1, 22, 30))
+    page.driver.browser.page.command("Emulation.setTimezoneOverride", timezoneId: "Asia/Tokyo")
 
+    visit root_path
     visit question_path(question)
 
     expect(page).to have_text "Book of the year"
@@ -54,6 +56,7 @@ describe "Replies" do
 
     within "#reply_#{reply.id}" do
       expect(page).to have_text "Inertia Rails"
+      expect(page).to have_css("time", text: "Dec 2, 7:30 AM")
 
       click_on "Edit"
 

@@ -59,6 +59,15 @@ class Avo::Resources::User < Avo::BaseResource
       options: -> { User::UISettings::WEEK_START_DAYS.index_by { Date::DAYNAMES[it] } },
       format_using: -> { value.week_start },
       update_using: -> { record.ui_settings.tap { it.week_start = value } }
+    field :time_zone, as: :select, for_attribute: :ui_settings, only_on: %i[show edit],
+      options: -> {
+        zones = ActiveSupport::TimeZone.all.uniq { it.tzinfo.name }.to_h { [it.to_s, it.tzinfo.name] }
+        stored = record.ui_settings.time_zone
+        (stored.blank? || zones.value?(stored)) ? zones : zones.merge(ActiveSupport::TimeZone[stored].to_s => stored)
+      },
+      include_blank: "Automatic (the browser zone)",
+      format_using: -> { value.time_zone },
+      update_using: -> { record.ui_settings.tap { it.time_zone = value.presence } }
     field :auto_translate_content, as: :boolean, for_attribute: :ui_settings, only_on: %i[show edit],
       format_using: -> { value.auto_translate_content },
       update_using: -> { record.ui_settings.tap { it.auto_translate_content = value } }

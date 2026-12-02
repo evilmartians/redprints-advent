@@ -47,4 +47,10 @@ describe User::UISettings do
 
     expect(user).not_to be_valid
   end
+
+  it "accepts an IANA time zone or none" do
+    expect(build(:user, ui_settings: {time_zone: "Asia/Tokyo"})).to be_valid
+    expect(build(:user, ui_settings: {time_zone: ""})).to be_valid
+    expect(build(:user, ui_settings: {time_zone: "Mars/Olympus"})).not_to be_valid
+  end
 end

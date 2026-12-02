@@ -128,6 +128,15 @@
           <%= s.label :week_start, t(".week_start") %>
           <%= s.select :week_start, User::UISettings::WEEK_START_DAYS.map { [t("date.day_names")[it], it] } %>
         </div>
+
+        <div class="field">
+          <% time_zones = ActiveSupport::TimeZone.all.group_by { it.tzinfo.name }.map { |name, zones| ["(GMT#{zones.first.formatted_offset}) #{zones.map(&:name).join(", ")}", name] } %>
+          <% stored_time_zone = user.ui_settings.time_zone %>
+          <% time_zones << [ActiveSupport::TimeZone[stored_time_zone].to_s, stored_time_zone] if stored_time_zone.present? && time_zones.none? { it.last == stored_time_zone } %>
+          <%= s.label :time_zone, t(".time_zone") %>
+          <%= s.select :time_zone, time_zones, include_blank: t(".time_zone_auto", zone: detected_time_zone.to_s) %>
+          <p class="hint"><%= t(".time_zone_hint") %></p>
+        </div>
       <% end %>
 
       <%= f.submit t(".save"), class: "button" %>

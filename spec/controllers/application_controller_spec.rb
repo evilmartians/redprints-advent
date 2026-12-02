@@ -117,4 +117,48 @@ describe ApplicationController do
       end
     end
   end
+
+  context "time zone" do
+    controller do
+      skip_authentication
+
+      def index
+        render plain: Time.zone.tzinfo.name
+      end
+    end
+
+    around { |ex| AppConfig.with(time_zone: "Europe/Berlin", &ex) }
+
+    it "uses the app time zone" do
+      get :index
+
+      expect(response.body).to eq("Europe/Berlin")
+    end
+
+    it "uses the browser time zone from the cookie" do
+      cookies[:time_zone] = "Asia/Tokyo"
+
+      get :index
+
+      expect(response.body).to eq("Asia/Tokyo")
+    end
+
+    it "ignores an unknown time zone in the cookie" do
+      cookies[:time_zone] = "Mars/Olympus"
+
+      get :index
+
+      expect(response.body).to eq("Europe/Berlin")
+    end
+
+    it "prefers the time zone of the user settings" do
+      user = create(:user, ui_settings: {time_zone: "America/New_York"})
+      cookies.signed[:session_token] = user.auth_token
+      cookies[:time_zone] = "Asia/Tokyo"
+
+      get :index
+
+      expect(response.body).to eq("America/New_York")
+    end
+  end
 end

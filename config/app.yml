@@ -4,8 +4,9 @@ default: &default
   # The name of the app (the header, the page titles, emails, the admin panel)
   app_name: "My Advent"
 
-  # The time zone of the advent: a question opens at midnight in this zone,
-  # and the app shows times in it. Use a tz database name (Europe/Berlin) or "UTC".
+  # The time zone of the advent: a question opens at midnight in this zone, and the advent
+  # year follows it. The app shows times in it when it does not know the zone of the user
+  # (the profile setting, or the browser zone). Use a tz database name (Europe/Berlin) or "UTC".
   time_zone: "UTC"
 
   # The host and port of the app: links in emails and absolute URLs.

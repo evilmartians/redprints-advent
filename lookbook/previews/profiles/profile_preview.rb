@@ -8,6 +8,8 @@ module Profiles
 
     def no_avatar = render_as_viewer(user: viewer.tap { it.avatar.detach }, followees: [])
 
+    def time_zone = render_as_viewer(user: viewer.tap { it.ui_settings.time_zone = "Asia/Tokyo" }, followees:)
+
     def errors
       viewer.changes_applied
       viewer.nickname = "Eve Smith!"

@@ -7,6 +7,7 @@ start(cable, { delayedUnsubscribe: true, requestSocketIDHeader: true, presence: 
 
 import "morphing"
 import "editor"
+import "time_zone"
 import "controllers"
 import "reactionview"
 import "turbo-herb"

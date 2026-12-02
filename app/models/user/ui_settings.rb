@@ -7,10 +7,12 @@ class User::UISettings
   attribute :week_start, :integer, default: 0
   attribute :ui_locale, :string, default: -> { I18n.default_locale.to_s }
   attribute :auto_translate_content, :boolean, default: false
+  attribute :time_zone, :string
 
   validates :content_locale, inclusion: {in: -> { AppConfig.content_locales }}, allow_blank: true
   validates :week_start, inclusion: {in: WEEK_START_DAYS}, allow_nil: true
   validates :ui_locale, inclusion: {in: -> { I18n.available_locales.map(&:to_s) }}, allow_nil: true
+  validates :time_zone, inclusion: {in: -> { TZInfo::Timezone.all_identifiers }}, allow_blank: true
 
   def ui_locale = I18n.available_locales.map(&:to_s).include?(super) ? super : I18n.default_locale.to_s
 

@@ -69,7 +69,7 @@
   <section class="section">
     <h2 class="heading">How it works</h2>
     <ul class="rules">
-      <li>Every day from December 1 to December <%= AppConfig.advent_days %>, a new question opens at midnight (UTC<%= AppConfig.advent_dates.first.in_time_zone.formatted_offset %>).</li>
+      <li>Every day from December 1 to December <%= AppConfig.advent_days %>, a new question opens at midnight (UTC<%= AppConfig.advent_dates.first.in_time_zone(AppConfig.time_zone).formatted_offset %>).</li>
       <li>Answer the questions you like: one answer to each question, with text and photos.</li>
       <li>Read the answers of others, comment, and react.</li>
       <li>Be kind to each other and have fun.</li>

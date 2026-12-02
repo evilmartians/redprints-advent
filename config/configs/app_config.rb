@@ -38,7 +38,7 @@ class AppConfig < ApplicationConfig
     end
   end
 
-  def advent_year = super || Date.current.year
+  def advent_year = super || Time.find_zone!(time_zone).today.year
 
   def advent_dates = Date.new(advent_year, 12, 1)..Date.new(advent_year, 12, advent_days)
 end
