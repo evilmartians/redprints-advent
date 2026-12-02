@@ -47,13 +47,14 @@
     --color-brand: light-dark(var(--theme-brand-light), var(--theme-brand-dark));
     --color-brand-hover: light-dark(oklch(from var(--theme-brand-light) calc(l + 0.08) c h), oklch(from var(--theme-brand-dark) calc(l + 0.08) c h));
     --color-on-brand: light-dark(var(--theme-on-brand-light), var(--theme-on-brand-dark));
+    --color-brand-text: light-dark(var(--theme-brand-light), oklch(from var(--theme-brand-dark) max(l, 0.86) min(c, 0.08) h));
     --color-page: light-dark(var(--theme-page-light), var(--theme-page-dark));
     --color-surface: light-dark(var(--color-white), var(--color-dark-800));
     --color-surface-muted: light-dark(var(--color-neutral-50), oklch(18% 0.01 var(--theme-dark-hue)));
     --color-surface-overlay: light-dark(oklch(100% 0 0 / 0.5), oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue) / 0.5));
     --color-text: light-dark(var(--color-neutral-900), var(--color-neutral-100));
-    --color-text-secondary: light-dark(var(--color-neutral-600), oklch(65% 0.01 var(--theme-dark-hue)));
-    --color-text-muted: light-dark(var(--color-neutral-500), oklch(58% 0.01 var(--theme-dark-hue)));
+    --color-text-secondary: light-dark(var(--color-neutral-600), oklch(88% 0.01 var(--theme-dark-hue)));
+    --color-text-muted: light-dark(var(--color-neutral-500), oklch(86% 0.01 var(--theme-dark-hue)));
     --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
     --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
     --color-error: oklch(65% 0.18 30);

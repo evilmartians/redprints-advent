@@ -75,7 +75,7 @@ Do:
 2. **Colors:** convert the brand colors to OKLCH ([oklch.com](https://oklch.com)) and set the knobs in `app/assets/stylesheets/theme.css`, and only there:
    - the hues and chromas (`--theme-primary-*`, `--theme-festive-*`, the neutral and dark tints, gold and silver); `tokens.css` derives all the tints from them;
    - the brand for each mode (`--theme-brand-light`, `--theme-brand-dark`): a saturated color usually needs a lighter version on a dark page (`var(--color-primary-bright)`);
-   - the text on the brand (`--theme-on-brand-light`, `--theme-on-brand-dark`): check the contrast (4.5:1) in both modes;
+   - the text on the brand (`--theme-on-brand-light`, `--theme-on-brand-dark`);
    - the page backgrounds (`--theme-page-light`, `--theme-page-dark`).
 3. **Fonts:** `--theme-font-sans` and `--theme-font-mono` in `theme.css`. To self-host a web font, put the file into `app/assets/fonts/` and follow the commented `@font-face` example in `theme.css`. A wide font makes the UI look bigger: scale it down with `size-adjust` (for example, 90%).
 4. **Shapes:** `--theme-radius` in `theme.css` (square corners: `0rem`, with a unit); shadows are tokens in `tokens.css`. The density is `--theme-space`; text sizes and spaces of each role (page titles, card paddings) are in `tokens.css`, listed in `docs/design-system.md`: change a role there, not the templates.
@@ -88,7 +88,7 @@ Do:
 
 Rules: component CSS has no literal values (use tokens); colors are OKLCH; every template keeps its styles scoped. `bin/bun herb-lint` enforces this.
 
-Check: `bin/rails lookbook:spec`, `bin/bun herb-lint`. Then show the result: start the server (`bin/dev`), open the Lookbook previews (`/dev/lookbook`; the "theme" option switches light and dark, "viewport" shows a phone) and the main pages (the calendar, a question page, the profile, the sign-in page). Take screenshots if a browser tool is available, in both themes and at phone width: open a preview directly with `?_display=%7B%22theme%22%3A%22dark%22%7D` (`{"theme":"dark"}`, URL-escaped; add `"viewport":"mobile"`). Iterate with the user until they approve.
+Check: `bin/rails lookbook:spec`, `bin/bun herb-lint`, and the contrast: `bin/rails lookbook:spec:axe` (APCA, light and dark mode). The Git hooks do not run the contrast check, so run it after each change of the colors. For each failure, it gives the colors, the font, and the contrast (Lc) with the minimum. Fix the contrast in `theme.css` (or in the color tokens of `tokens.css`), not in component CSS. Then show the result: start the server (`bin/dev`), open the Lookbook previews (`/dev/lookbook`; the "theme" option switches light and dark, "viewport" shows a phone) and the main pages (the calendar, a question page, the profile, the sign-in page). Take screenshots if a browser tool is available, in both themes and at phone width: open a preview directly with `?_display=%7B%22theme%22%3A%22dark%22%7D` (`{"theme":"dark"}`, URL-escaped; add `"viewport":"mobile"`). Iterate with the user until they approve.
 
 ## Phase 4: LLM
 

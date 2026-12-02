@@ -43,7 +43,7 @@
     <% followees.each do |followee| %>
       <li class="followee">
         <%= link_to person_path(followee.nickname), class: "person" do %>
-          <%= render "users/avatar", user: followee, size: :sm %>
+          <%= render "users/avatar", user: followee, size: :sm, decorative: true %>
           <span><%= followee.name %></span>
         <% end %>
         <%= render "people/follow", user: followee, following: true %>

@@ -153,9 +153,10 @@ colors:
       title: Brand and surfaces
       note: Semantic colors. Use these in components.
       tokens:
-        --color-brand: "The main accent: buttons, links, focus outlines, active states"
+        --color-brand: "The main accent: buttons, focus outlines, active states"
         --color-brand-hover: The brand color under the pointer
         --color-on-brand: Text and icons on the brand color
+        --color-brand-text: "Text and icons in the brand color on the page: links, the logo, active toggles. In the dark mode, a light tint of the brand color, for the contrast"
         --color-page: The background of the page
         --color-surface: The background of cards, inputs, and popovers on the page
         --color-surface-muted: "The background of secondary areas: hovered rows, code, placeholders"

@@ -154,7 +154,7 @@
       <div class="overlay">
         <span class="number text-label"><%= date.day %></span>
         <div>
-          <h3 class="title text-label"><%= question.localized_title(current_ui.content_locale) %></h3>
+          <h2 class="title text-label"><%= question.localized_title(current_ui.content_locale) %></h2>
           <% if question.replies_count.positive? || answered %>
             <div class="meta">
               <% if question.replies_count.positive? %>

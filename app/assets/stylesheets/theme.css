@@ -23,7 +23,8 @@
     --theme-brand-light: var(--color-festive);
     --theme-brand-dark: var(--color-primary);
 
-    /* Text and icons on the brand color: check the contrast (4.5:1) in both modes */
+    /* Text and icons on the brand color. After a change of the colors, check the contrast in both modes:
+       bin/rails lookbook:spec:axe (APCA; the Git hooks do not run it) */
     --theme-on-brand-light: var(--color-white);
     --theme-on-brand-dark: var(--color-white);
 

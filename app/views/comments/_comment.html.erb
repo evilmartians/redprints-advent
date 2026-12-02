@@ -74,7 +74,7 @@
 <div class="comment" id="<%= dom_id(comment) %>" data-editing-comment="<%= editing_comment %>" data-turbo-morph-permanent-attrs="data-editing-comment">
   <div class="author">
     <%= link_to person_path(comment.user.nickname), class: "person" do %>
-      <%= render "users/avatar", user: comment.user, size: :sm %>
+      <%= render "users/avatar", user: comment.user, size: :sm, decorative: true %>
       <span class="name text-label"><%= comment.user.name %></span>
     <% end %>
     <time class="date text-meta" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at, format: :reply) %></time>

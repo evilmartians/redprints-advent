@@ -115,6 +115,7 @@ To check a theory, write a throwaway spec in a `tmp/` folder (`spec/system/tmp/p
 - `bundle exec rspec`: all specs except system specs.
 - `bundle exec rspec spec/system`: system specs (only when you give their path). A suite hook precompiles the assets first.
 - `bin/rails lookbook:spec`: the Lookbook smoke spec renders every preview (and fails when a preview writes to the database).
+- `bin/rails lookbook:spec:axe`: axe checks of a list of previews (`lookbook/spec/axe/previews_spec.rb`), in light and dark mode. Not in the Git hooks and not in CI: run it after a change of the colors. To check a new page or state, add its preview to the list.
 - One example: `bundle exec rspec spec/path/to/file_spec.rb:LINE`.
 
 Run the specs before you report a change as done: the Stop hook runs linters and archspec, not the specs.

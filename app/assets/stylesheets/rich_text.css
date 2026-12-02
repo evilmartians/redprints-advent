@@ -13,7 +13,7 @@
     --lexxy-color-accent-medium: var(--color-brand-hover);
     --lexxy-color-accent-light: var(--color-control-muted-hover);
     --lexxy-color-accent-lightest: var(--color-control-muted);
-    --lexxy-color-link: var(--color-brand);
+    --lexxy-color-link: var(--color-brand-text);
 
     /* Code highlighting: the Lexxy colors (GitHub light) and GitHub dark, for the dark mode */
     --lexxy-color-code-token-att: light-dark(oklch(58.8% 0.193 20.5), oklch(73.4% 0.163 25.8));
@@ -38,7 +38,7 @@
      attributes (Lexxy stores the editor markup as it is, Action Text sanitizes the rendered attachments), so the styles
      are global */
   action-text-attachment[content-type="application/vnd.actiontext.mention"] {
-    --lexxy-attachment-text-color: var(--color-brand);
+    --lexxy-attachment-text-color: var(--color-brand-text);
 
     font-weight: var(--font-weight-medium);
 

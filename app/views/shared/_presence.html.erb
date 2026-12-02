@@ -100,7 +100,7 @@
   <template>
     <%= turbo_stream.append "#{id}_viewers" do %>
       <span class="viewer" id="<%= dom_id(current_user, :presence) %>">
-        <%= render "users/avatar", user: current_user, size: :sm %>
+        <%= render "users/avatar", user: current_user, size: :sm, decorative: true %>
         <span class="name text-meta" role="tooltip"><%= current_user.name %></span>
       </span>
     <% end %>

@@ -89,7 +89,7 @@
 <div class="reply" id="<%= dom_id(reply) %>" data-editing-reply="<%= editing_reply %>">
   <div class="author">
     <%= link_to person_path(reply.user.nickname), class: "person" do %>
-      <%= render "users/avatar", user: reply.user %>
+      <%= render "users/avatar", user: reply.user, decorative: true %>
       <span class="name text-label"><%= reply.user.name %></span>
     <% end %>
     <time class="date text-meta" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>

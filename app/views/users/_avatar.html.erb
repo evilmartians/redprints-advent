@@ -1,4 +1,4 @@
-<%# locals: (user:, size: :md) -%>
+<%# locals: (user:, size: :md, decorative: false) -%>
 
 <%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
@@ -32,7 +32,9 @@
 
 <span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)">
   <% if user.avatar.attached? && user.avatar.blob.persisted? %>
-    <%= image_tag polymorphic_url(user.avatar.variant(:thumb)), class: "image", alt: user.name %>
+    <%= image_tag polymorphic_url(user.avatar.variant(:thumb)), class: "image", alt: decorative ? "" : user.name %>
+  <% elsif decorative %>
+    <span aria-hidden="true"><%= user.name.first.upcase %></span>
   <% else %>
     <span role="img" aria-label="<%= user.name %>"><%= user.name.first.upcase %></span>
   <% end %>

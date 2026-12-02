@@ -12,6 +12,7 @@ Run the commands from the project root. For the Docker setup (dip, and how agent
 - **Run the server**: `bin/rails s` (http://localhost:3000). In development, Solid Queue (jobs and recurring tasks) runs inside Puma in async mode (only if Puma runs in a single mode).
 - **Run tests**: `bundle exec rspec`; one file or example: `bundle exec rspec spec/path/to/file_spec.rb:LINE_NUMBER`
 - **Check previews and the design system**: `bin/rails lookbook:spec` (the specs in `lookbook/spec`: a smoke spec renders every Lookbook preview; a design system spec checks that `config/design_system.yml` describes every token of `tokens.css` and every class of `typography.css`)
+- **Check accessibility**: `bin/rails lookbook:spec:axe` (axe on a list of Lookbook previews in light and dark mode, `lookbook/spec/axe`; text contrast is APCA; `AXE_WCAG=1` adds a WCAG 2 contrast report that does not fail). It is not in the Git hooks and not in CI: run it when you change the colors (`theme.css`, the color tokens) or add a page, and use its report to fix the contrast
 - **Lint Ruby**: `bin/rubocop` (`-A` for autofix)
 - **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
 - **Check architecture**: `bundle exec archspec check`

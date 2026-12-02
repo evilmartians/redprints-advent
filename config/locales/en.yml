@@ -1,4 +1,8 @@
 en:
+  active_storage:
+    blobs:
+      blob:
+        open_image: "Open image"
   activemodel:
     errors:
       models:
@@ -168,6 +172,7 @@ en:
       next: "Next"
   replies:
     form:
+      label: "Your answer"
       submit: "Save"
       cancel: "Cancel"
     new:
@@ -198,6 +203,7 @@ en:
       delete: "Delete"
       confirm_delete: "Delete your comment?"
     form:
+      label: "Your reply"
       placeholder: "Write a reply…"
       submit: "Reply"
       save: "Save"

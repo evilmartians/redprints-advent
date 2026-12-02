@@ -156,6 +156,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 - The mode follows the system setting, or `data-theme="light|dark"` on `<html>` (the theme toggle).
 - To show an element in one mode only, use `display: var(--display-in-dark)` or `display: var(--display-in-light)`.
 - Stop animations when the user asks for reduced motion (`prefers-reduced-motion`).
+- Text contrast follows APCA (simplified Bronze): Lc 75 for text, Lc 60 from 24px (16px bold), Lc 45 from 36px (24px bold). Check both modes with `bin/rails lookbook:spec:axe` when you change a color (the hooks do not run it). Fix contrast in `theme.css` or `tokens.css`, not in component CSS.
 
 ## Templates
 

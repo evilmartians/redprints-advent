@@ -1,4 +1,8 @@
 ru:
+  active_storage:
+    blobs:
+      blob:
+        open_image: "Открыть изображение"
   activemodel:
     errors:
       models:
@@ -168,6 +172,7 @@ ru:
       next: "Следующее"
   replies:
     form:
+      label: "Ваш ответ"
       submit: "Сохранить"
       cancel: "Отмена"
     new:
@@ -198,6 +203,7 @@ ru:
       delete: "Удалить"
       confirm_delete: "Удалить ваш комментарий?"
     form:
+      label: "Ваш ответ"
       placeholder: "Написать ответ…"
       submit: "Ответить"
       save: "Сохранить"

@@ -69,6 +69,12 @@ Check the Lookbook previews:
 bin/rails lookbook:spec
 ```
 
+Check the accessibility of the previews with [axe](https://github.com/dequelabs/axe-core) (text contrast with [APCA](https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell); `AXE_WCAG=1` adds a WCAG 2 contrast report). It is not in the Git hooks and not in CI: run it when you change the color scheme:
+
+```sh
+bin/rails lookbook:spec:axe
+```
+
 ### Logging in
 
 In development, click "Developer Login" and type any email. The seeds (`db/seeds.rb`) have several users; `carol@example.com` is an admin.

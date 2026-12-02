@@ -21,7 +21,7 @@
 
 <% reactions.each do |reaction| %>
   <%= link_to person_path(reaction.user.nickname), class: "user text-body-sm" do %>
-    <%= render "users/avatar", user: reaction.user, size: :sm %>
+    <%= render "users/avatar", user: reaction.user, size: :sm, decorative: true %>
     <span><%= reaction.user.name %></span>
   <% end %>
 <% end %>

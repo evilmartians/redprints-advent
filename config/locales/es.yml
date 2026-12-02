@@ -1,4 +1,8 @@
 es:
+  active_storage:
+    blobs:
+      blob:
+        open_image: "Abrir imagen"
   activemodel:
     errors:
       models:
@@ -168,6 +172,7 @@ es:
       next: "Siguiente"
   replies:
     form:
+      label: "Tu respuesta"
       submit: "Guardar"
       cancel: "Cancelar"
     new:
@@ -198,6 +203,7 @@ es:
       delete: "Eliminar"
       confirm_delete: "¿Eliminar tu comentario?"
     form:
+      label: "Tu respuesta"
       placeholder: "Escribe una respuesta…"
       submit: "Responder"
       save: "Guardar"

@@ -64,7 +64,7 @@
       gap: var(--gap-icon);
       vertical-align: middle;
       font-size: var(--icon-sm);
-      color: var(--color-brand);
+      color: var(--color-brand-text);
     }
 
     .excerpt {
@@ -87,7 +87,7 @@
       color: var(--color-text-muted);
 
       &:hover {
-        color: var(--color-brand);
+        color: var(--color-brand-text);
       }
     }
   }
@@ -103,7 +103,7 @@
 <div class="notification">
   <%= link_to notification_path(newest), class: "open", data: {turbo_frame: "_top"} do %>
     <span class="actor">
-      <%= render "users/avatar", user: actors.first, size: :sm %>
+      <%= render "users/avatar", user: actors.first, size: :sm, decorative: true %>
       <% if actors.size > 1 %>
         <span class="more text-badge"><%= t(".more", count: actors.size - 1) %></span>
       <% end %>

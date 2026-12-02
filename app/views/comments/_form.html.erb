@@ -3,6 +3,7 @@
 <%= form_with model: (comment.persisted? ? comment : [comment.reply, comment]), class: "form", id: (comment.persisted? ? dom_id(comment, :form) : dom_id(comment.reply, :new_comment)) do |f| %>
   <div class="field">
     <%= f.rich_textarea :body,
+      "aria-label": t(".label"),
       "aria-invalid": comment.errors.include?(:body),
       placeholder: t(".placeholder"),
       rows: 3,
