@@ -36,6 +36,7 @@ Rails.application.configure do
   begin
     URI.open(ENV["IMGPROXY_PRIVATE_ENDPOINT"] || Imgproxy.config.endpoint, &:read) # rubocop:disable Security/Open
     config.active_storage.resolve_model_to_route = :imgproxy_active_storage
+    config.active_storage.track_variants = false
     config.after_initialize { Imgproxy.config.url_adapters.adapters.unshift(ImgproxyPathAdapter.new) }
     config.hosts << "web"
 

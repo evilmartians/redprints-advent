@@ -34,6 +34,7 @@ Rails.application.configure do
   # (IMGPROXY_* env variables or `imgproxy` credentials), then switch it on with ACTIVE_STORAGE_IMGPROXY=1.
   if Imgproxy.config.endpoint.present? && ENV["ACTIVE_STORAGE_IMGPROXY"] == "1"
     config.active_storage.resolve_model_to_route = :imgproxy_active_storage
+    config.active_storage.track_variants = false
     # imgproxy fetches the original files from the app: build their URLs with the app host
     Rails.application.routes.default_url_options = {host: config.app.host, port: config.app.port}
   end
