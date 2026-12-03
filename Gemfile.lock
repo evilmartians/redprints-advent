@@ -649,6 +649,13 @@ GEM
     rubydex (0.4.4-x86_64-linux)
     schematist (1.1.0)
     securerandom (0.4.1)
+    sentry-rails (7.3.0)
+      railties (>= 5.2.0)
+      sentry-ruby (~> 7.3.0)
+    sentry-ruby (7.3.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      logger
     simpleidn (0.3.0)
     snaky_hash (2.0.9)
       hashie (>= 0.1.0, < 6)
@@ -714,6 +721,7 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
+    vernier (1.12.0)
     version_gem (1.1.17)
     view_component (4.24.0)
       actionview (>= 7.1.0)
@@ -802,6 +810,8 @@ DEPENDENCIES
   ruby-lsp-rspec
   ruby_llm (~> 2.2)
   ruby_llm-test
+  sentry-rails
+  sentry-ruby
   solid_queue
   sqlite3 (>= 2.1)
   standard (~> 1.28)
@@ -810,6 +820,7 @@ DEPENDENCIES
   store_model
   test-prof
   turbo-rails
+  vernier
   view_component-contrib
   web-console
   with_model
@@ -1058,6 +1069,8 @@ CHECKSUMS
   rubydex (0.4.4-x86_64-linux) sha256=6c9144ac21ec4455850bc3b087f0bdce350af9358429675610c9d61fb8bfccfd
   schematist (1.1.0) sha256=905d8f0286830926e77e0d631bee325ee741c4b99640bc99735593b40ba73e7b
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
+  sentry-rails (7.3.0) sha256=2941ecc5b8f66ede5f7ff9e23d7f714d110675c20490a1be8162f35bf81b98ff
+  sentry-ruby (7.3.0) sha256=b097f082e6609c778ca3ac28fa61ce38af998040e042660ff7196fcdcad9f1a4
   simpleidn (0.3.0) sha256=12ca730bed2f3db04d11e9bfd1bca3e11fb37f55b21eb2e9793fb5814bf54d03
   snaky_hash (2.0.9) sha256=e93e6ec80632f8c8c4a3fe6e25d51eaef253e0e58dc7100f0f8370320feb3128
   sniffer (0.5.0) sha256=cd040cc51929c04749b20baa4dd8f5985174210e13437491f4923b8de27e1359
@@ -1088,6 +1101,7 @@ CHECKSUMS
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   uri (1.1.2) sha256=89292e98eabbef6248b0a0ed5e7e398e152f83f17560023a6d94a7f492b169fb
   useragent (0.16.11) sha256=700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844
+  vernier (1.12.0) sha256=51a018d6ef6fdf8052dcfdcde996d0337a0fd4be6b0c3ed7eb0fa6852ff4f48b
   version_gem (1.1.17) sha256=70420b9675fbb77a7e7e7eb8ed6580dd4dd25be53b1454c1a79cc18f3c5a8dfd
   view_component (4.24.0) sha256=03d47405cd63ea5c7154332b122cc24c50382b55e8f94eb2a269ce8ad73ae98a
   view_component-contrib (0.2.5) sha256=4a6baee5abf2a317ba333a3cdd032bcd13b0f4cbdc57628ca3c8866f159e5f8e

@@ -21,10 +21,9 @@ class TranslatorAgent < ApplicationAgent
   end
 
   def self.translate!(record, to:)
-    fields = record.translatable_fields
-    agent = new(fields:, target_locales: to)
-
-    data = agent.translate.parsed
+    data = RubyLLM.workflow("translate", id: conversation_id(record)) do
+      new(fields: record.translatable_fields, target_locales: to).translate.parsed
+    end
     raise RubyLLM::Error, "Unexpected translation response" unless data.is_a?(Hash) && data["translations"].is_a?(Array)
 
     record.original_locale = data["source_locale"] unless data["source_locale"] == "other"
@@ -50,13 +49,18 @@ class TranslatorAgent < ApplicationAgent
   end
 
   def self.detect!(record)
-    data = new(fields: record.translatable_fields).detect.parsed
+    data = RubyLLM.workflow("detect", id: conversation_id(record)) do
+      new(fields: record.translatable_fields).detect.parsed
+    end
     raise RubyLLM::Error, "Unexpected detection response" unless data.is_a?(Hash) && data["locale"].is_a?(String)
 
     record.update!(original_locale: data["locale"]) unless data["locale"] == "other"
   rescue JSON::ParserError
     raise RubyLLM::Error, "Unexpected detection response"
   end
+
+  def self.conversation_id(record) = "#{record.model_name.param_key}-#{record.id}"
+  private_class_method :conversation_id
 
   def self.locale_names = AppConfig.content_locales.map { "#{it} (#{CLDRLite.language_name(it)})" }
 end

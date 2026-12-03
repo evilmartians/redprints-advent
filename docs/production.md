@@ -136,3 +136,21 @@ By default, Rails resizes the images (with libvips) on the first request of each
 4. Turn it on: `ACTIVE_STORAGE_IMGPROXY=1`. The switch lets you set and check the endpoint before the app uses it.
 
 Templates build image URLs with `polymorphic_url` (see `docs/herb.md`), so the images go to the imgproxy host.
+
+## Optional: Sentry
+
+The app has a ready setup for [Sentry](https://sentry.io) (`config/initializers/sentry.rb`). The `sentry-ruby` and `sentry-rails` gems are in the `production` group. Sentry is off until you set the DSN.
+
+It sends:
+
+- the errors (also the errors that Rails reports with `Rails.error`);
+- the performance traces of requests and jobs, with the SQL queries (the health check `/up` is not traced);
+- the profiles (with [Vernier](https://github.com/jhawthorn/vernier));
+- the LLM calls of the translator: each translation or language detection is a workflow, with the model, the tokens, the prompt, and the response, on the [AI agents](https://docs.sentry.io/product/agents/) page of Sentry.
+
+Sentry also gets the user info, the bodies of the HTTP requests (`data_collection` in the initializer), and the text of the LLM prompts and responses (the questions, answers, and comments that users translate). This is personal data: change the initializer if your privacy policy does not allow it.
+
+- [ ] Create a Ruby (Rails) project in Sentry and copy its DSN.
+- [ ] Set the `SENTRY_DSN` env variable. With Kamal, add `SENTRY_DSN` to `env.secret` in `config/deploy.yml` and to `.kamal/secrets`.
+- [ ] Optionally, set the sample rates (from 0 to 1; the default is 0.5): `SENTRY_TRACE_RATE` for the traces and `SENTRY_PROFILE_RATE` for the profiles (a share of the traced requests).
+- [ ] Check it after the deploy: `bin/rails runner 'Sentry.capture_message("Hello from the advent")'`, and find the message in Sentry.

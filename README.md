@@ -177,6 +177,10 @@ Uploads (avatars, covers, images in answers) go to the local disk (`storage/`) b
 
 Rails resizes the images by default. The app also has a ready setup for [imgproxy](https://imgproxy.net) ([imgproxy-rails](https://github.com/imgproxy/imgproxy-rails)), off until you turn it on: in development, run `bin/imgproxy` (or `dip compose up -d imgproxy`) and restart the app. For production, see [docs/production.md](docs/production.md#optional-imgproxy-for-images).
 
+### Error tracking and monitoring (Sentry)
+
+The app has an optional setup for [Sentry](https://sentry.io) in production: errors, performance traces, profiles ([Vernier](https://github.com/jhawthorn/vernier)), and LLM calls (translations, as [AI agent](https://docs.sentry.io/product/agents/) spans). It is off until you set the `SENTRY_DSN` env variable. See [docs/production.md](docs/production.md#optional-sentry).
+
 ## Content
 
 Admins write the questions in the admin panel: a title, a rich text body, and a cover (upload it, or generate it with the "Generate cover" action). A recurring job opens the questions of each day.

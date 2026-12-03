@@ -98,6 +98,15 @@ gem "aws-sdk-s3", require: false
 
 gem "rails-i18n", ">= 8.1"
 
+# Optional: error tracking and performance monitoring with Sentry (see config/initializers/sentry.rb)
+group :production do
+  gem "sentry-ruby"
+  gem "sentry-rails"
+end
+
+# Needed for Sentry profiling (and could be used in dev/tests)
+gem "vernier", require: false
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", require: "debug/prelude"
