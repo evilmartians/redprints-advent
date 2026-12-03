@@ -32,7 +32,7 @@
 
 <span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)">
   <% if user.avatar.attached? && user.avatar.blob.persisted? %>
-    <%= image_tag polymorphic_url(user.avatar.variant(:thumb)), class: "image", alt: user.name %>
+    <%= image_tag polymorphic_url(user.avatar.variant(:thumb)), class: "image", alt: user.name, loading: "lazy" %>
   <% else %>
     <span role="img" aria-label="<%= user.name %>"><%= user.name.first.upcase %></span>
   <% end %>
