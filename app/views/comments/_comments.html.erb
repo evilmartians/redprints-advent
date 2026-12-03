@@ -56,7 +56,7 @@
       <span class="label" id="<%= dom_id(reply, :comments_label) %>"><%= render "comments/label", count: reply.comments_count %></span>
     </button>
 
-    <%= render "replies/subscription", reply:, subscribed: %>
+    <%= render("replies/subscription", reply:, subscribed:) unless maintenance? %>
   </div>
 
   <turbo-frame class="panel" id="<%= dom_id(reply, :comments) %>" src="<%= reply_comments_path(reply) %>" loading="lazy" refresh="morph">

@@ -69,6 +69,15 @@ describe "/questions" do
       expect { request }.to change(user.question_visits.where(question:), :count).by(1)
     end
 
+    context "in maintenance mode" do
+      before { allow(Rails.env).to receive(:maintenance?).and_return(true) }
+
+      it "shows the question without a visit" do
+        expect { request }.not_to change(Question::UserVisit, :count)
+        is_expected.to have_http_status(:ok)
+      end
+    end
+
     it "shows the question with replies" do
       is_expected.to have_http_status(:ok)
       expect(response.body).to include("First pic")

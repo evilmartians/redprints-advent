@@ -29,6 +29,7 @@
 
   <body>
     <%= render "layouts/decorations" %>
+    <%= render "layouts/maintenance" if maintenance? %>
     <% if true_user != current_user %>
       <%= render "layouts/impersonation", user: current_user %>
     <% end %>

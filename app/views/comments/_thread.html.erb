@@ -71,6 +71,6 @@
   <div class="compose">
     <p class="typing text-meta" aria-live="polite" data-typing="<%= Turbo::StreamsChannel.signed_stream_name([reply, :comments]) %>" data-typing-id="<%= current_user.id %>" data-typing-name="<%= current_user.name %>" data-typing-one="<%= t(".typing_one") %>" data-typing-two="<%= t(".typing_two") %>" data-typing-all="<%= t(".typing_all") %>"></p>
 
-    <div id="<%= dom_id(reply, :composer) %>" data-typing-source><%= render "comments/composer", reply: %></div>
+    <div id="<%= dom_id(reply, :composer) %>" data-typing-source><%= render("comments/composer", reply:) unless maintenance? %></div>
   </div>
 </div>

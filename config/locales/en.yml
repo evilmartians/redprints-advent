@@ -147,7 +147,11 @@ en:
       title: "Welcome to %{app}!"
       body: "You are invited to join the advent calendar. Click the link below to create your account. The link is valid for %{days} days."
       link: "Accept the invitation"
+  maintenance:
+    unavailable: "Not available during maintenance. Try again in a few minutes."
   layouts:
+    maintenance:
+      message: "Maintenance: you can read, but you cannot post or change anything now. Try again in a few minutes."
     impersonation:
       viewing_as: "You are viewing the app as %{name}"
       stop: "Stop"

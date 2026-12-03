@@ -52,9 +52,11 @@
 
   <%= render "auth/oauth_buttons" %>
 
-  <p class="separator text-body-sm"><%= t(".or") %></p>
+  <% unless maintenance? %>
+    <p class="separator text-body-sm"><%= t(".or") %></p>
 
-  <%= render "auth/magic_links/form", form: @magic_link_form %>
+    <%= render "auth/magic_links/form", form: @magic_link_form %>
+  <% end %>
 
   <aside class="intro text-body-sm">
     <h2 class="name"><%= AppConfig.app_name %></h2>

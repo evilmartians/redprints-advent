@@ -103,7 +103,7 @@
       <span class="icon"><%= svg "tabler/outline/sparkles" %></span>
       <span><%= t(".translating") %></span>
     </p>
-  <% elsif !own && (!known || record.original_locale != locale) %>
+  <% elsif !own && !maintenance? && (!known || record.original_locale != locale) %>
     <%= form_with url: polymorphic_path([record, :translation]) do %>
       <button type="submit" class="translate text-meta">
         <span class="icon"><%= svg "tabler/outline/sparkles" %></span>

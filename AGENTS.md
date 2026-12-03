@@ -79,6 +79,8 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 **Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
 
+**Maintenance mode.** `MAINTENANCE_MODE=on` makes the app read-only, for example for database migrations (`docs/production.md`). `Rails.env.maintenance?` (defined in `config/application.rb`, an exception to the "config classes, not `ENV`" rule) tells if it is on; specs stub it: `allow(Rails.env).to receive(:maintenance?).and_return(true)`. The `MaintenanceMode` middleware (`app/lib/middleware`, loaded at boot, not autoloaded) lets only read requests and the OAuth sign-in through, prevents database writes (enqueuing a job is a write too), and sends the user back with an alert. Templates hide the controls that write with the `maintenance?` helper, as a modifier where possible (`<% end unless maintenance? %>`, `<%= render(...) unless maintenance? %>`); a new form, button, or editor needs it too. A GET request must not write: skip the write with `unless Rails.env.maintenance?` (the question visit), or hide the control (the notification bell).
+
 **Admin.** The admin panel is Avo at `/admin`: questions (with translations), replies, and users (invite, impersonate).
 
 ## UI and CSS

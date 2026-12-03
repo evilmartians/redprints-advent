@@ -46,7 +46,7 @@
           <%= render "users/avatar", user: followee, size: :sm %>
           <span><%= followee.name %></span>
         <% end %>
-        <%= render "people/follow", user: followee, following: true %>
+        <%= render "people/follow", user: followee, following: true unless maintenance? %>
       </li>
     <% end %>
   </ul>

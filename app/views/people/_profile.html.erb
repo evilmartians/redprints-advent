@@ -28,7 +28,7 @@
 <section class="person page">
   <div class="top">
     <%= render "people/header", user: user %>
-    <% if followable %>
+    <% if followable && !maintenance? %>
       <%= render "people/follow", user: user, following: following %>
     <% end %>
   </div>

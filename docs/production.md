@@ -103,6 +103,25 @@ User.create!(name: "Your Name", email: "you@example.com", admin: true)
 
 Then sign in with a magic link to this email (or with OAuth, if the account has the same email). Invite the other users from the admin panel (`/admin`).
 
+## Maintenance mode
+
+Use it for database migrations that take time, or that the running version of the app must not see half done. Set `MAINTENANCE_MODE=on`, and restart the app (with Kamal: set it in `env.clear` of `config/deploy.yml` and run `kamal deploy`). Then:
+
+- Users can read. A banner tells them that the app is in maintenance, and the controls that write are hidden. Reactions stay visible, but users cannot change them.
+- Requests that write (POST, PATCH, DELETE) are rejected: the user goes back to the page with an alert. Other requests (JSON, files) get a 503 with `public/maintenance.html`.
+- The app does not write to the database: a write in a request raises `ActiveRecord::ReadOnlyError`, the user goes back with an alert, and the error goes to the error reporter (Sentry, if it is on). New jobs are not enqueued.
+- Images show in the sizes that the app made before. A new size is a write (without imgproxy): such an image does not show.
+- Users who have an account can sign in with OAuth and with the magic links that they received before. New magic links and new accounts are not available.
+- Solid Queue runs the jobs that are already in the queue, but it does not start the recurring tasks (`SOLID_QUEUE_SKIP_RECURRING`). The tasks that it skipped do not run later. The next run of `Question::PublishJob` opens all the questions of the past days; a digest that it skipped is not sent. Do the maintenance outside 00:00 and 09:00 of the app time zone (see `config/recurring.yml`).
+
+Steps:
+
+1. Set `MAINTENANCE_MODE=on` and deploy (or restart).
+2. Deploy the version with the migrations (with Kamal, the new container runs `db:prepare` when it starts), or run them: `bin/rails db:migrate`.
+3. Remove `MAINTENANCE_MODE` and deploy (or restart).
+
+The old version of the app serves the reads during the migration. A migration that removes or renames a column can break it: change the schema in two deploys (add the new column first, remove the old one in a later deploy).
+
 ## Platforms with a Procfile
 
 Platforms that build the app from the repository and run a `Procfile` (Laravel Cloud, Heroku and similar) need no Dockerfile. The `Procfile` of the app:

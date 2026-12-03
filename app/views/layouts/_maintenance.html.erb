@@ -1,0 +1,14 @@
+<%# locals: () -%>
+
+<style scoped>
+  @layer components {
+    .maintenance {
+      padding: var(--padding-banner-block) var(--padding-banner-inline);
+      border-bottom: var(--border-thin) dashed var(--color-border);
+      background-color: var(--color-surface-muted);
+      text-align: center;
+    }
+  }
+</style>
+
+<div class="maintenance text-body-sm" role="status"><%= t(".message") %></div>

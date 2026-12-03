@@ -34,5 +34,5 @@
       <% end %>
     </div>
     <%= f.submit t(".submit"), class: "button" %>
-  <% end %>
+  <% end unless maintenance? %>
 </section>

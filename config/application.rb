@@ -22,6 +22,10 @@ Bundler.require(*Rails.groups)
 # See https://github.com/palkan/anyway_config/issues/81
 require_relative "initializers/inflections"
 
+# Maintenance mode (MAINTENANCE_MODE=on, see docs/production.md): read-only requests, no recurring jobs.
+Rails.env.define_singleton_method(:maintenance?) { ENV["MAINTENANCE_MODE"] == "on" }
+ENV["SOLID_QUEUE_SKIP_RECURRING"] = "true" if Rails.env.maintenance?
+
 module RedprintsAdvent
   class Application < Rails::Application
     # Configuration classes (config/configs) are available before initialization
@@ -34,6 +38,11 @@ module RedprintsAdvent
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
+
+    # Rack middleware is loaded at boot, not autoloaded
+    Rails.autoloaders.main.ignore(root.join("app/lib/middleware"))
+    require_relative "../app/lib/middleware/maintenance_mode"
+    config.middleware.insert_after ActionDispatch::Flash, MaintenanceMode
 
     # Configuration for the application, engines, and railties goes here.
     #

@@ -21,6 +21,6 @@ class QuestionsController < ApplicationController
 
     @reply = @question.replies.find_by(user: current_user)
 
-    @question.visit!(current_user)
+    @question.visit!(current_user) unless Rails.env.maintenance?
   end
 end

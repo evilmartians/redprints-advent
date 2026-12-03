@@ -86,7 +86,7 @@
   <section class="replies">
     <h2 class="answers text-section-title"><%= t(".answers", count: question.replies_count) %></h2>
 
-    <% unless reply %>
+    <% unless reply || maintenance? %>
       <%= render "replies/new", reply: question.replies.new %>
     <% end %>
 

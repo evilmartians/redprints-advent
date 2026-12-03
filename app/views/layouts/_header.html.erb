@@ -92,7 +92,7 @@
       </button>
 
       <% if current_user %>
-        <%= render "notifications/bell", count: current_user.notification_feed.count %>
+        <%= render "notifications/bell", count: current_user.notification_feed.count unless maintenance? %>
 
         <%= link_to edit_profile_path, class: "profile" do %>
           <%= render "users/avatar", user: current_user, size: :sm %>

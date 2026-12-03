@@ -96,7 +96,7 @@
     <% if reply.edited_at %>
       <span class="date text-meta"><%= t(".edited") %><span class="sr-only"> <%= l(reply.edited_at, format: :reply) %></span></span>
     <% end %>
-    <% if editable %>
+    <% if editable && !maintenance? %>
       <div class="actions">
         <button type="button" class="action" data-herb-toggle="editing_reply"><%= svg "tabler/outline/pencil" %><span class="sr-only"><%= t(".edit") %></span></button>
         <%= link_to reply_path(reply), class: "action", data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete")} do %>

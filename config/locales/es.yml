@@ -147,7 +147,11 @@ es:
       title: "¡Te damos la bienvenida a %{app}!"
       body: "Te invitaron a unirte al calendario de adviento. Haz clic en el enlace de abajo para crear tu cuenta. El enlace es válido durante %{days} días."
       link: "Aceptar la invitación"
+  maintenance:
+    unavailable: "No disponible durante el mantenimiento. Vuelve a intentarlo en unos minutos."
   layouts:
+    maintenance:
+      message: "Mantenimiento: puedes leer, pero ahora no puedes publicar ni cambiar nada. Vuelve a intentarlo en unos minutos."
     impersonation:
       viewing_as: "Estás viendo la app como %{name}"
       stop: "Salir"
