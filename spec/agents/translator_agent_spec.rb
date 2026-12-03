@@ -14,7 +14,7 @@ describe TranslatorAgent do
 
       reply.reload
       expect(reply.original_locale).to eq("ru")
-      expect(reply.localized_rich_body("en").to_html).to eq("<p>Blood type on the sleeve</p>")
+      expect(reply.localized_rich_body("en").body.to_html).to eq("<p>Blood type on the sleeve</p>")
 
       request = RubyLLM::Test.last_request
       expect(request.model.id).to eq(LLMConfig.translation_model)
@@ -31,7 +31,7 @@ describe TranslatorAgent do
       described_class.translate!(reply, to: %w[es])
 
       expect(reply.reload.translations.map(&:locale)).to contain_exactly("de", "es")
-      expect(reply.localized_rich_body("de").to_html).to eq("<p>Alt</p>")
+      expect(reply.localized_rich_body("de").body.to_html).to eq("<p>Alt</p>")
     end
 
     specify "keeps the original locale when the language is not supported" do

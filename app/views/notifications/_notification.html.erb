@@ -128,7 +128,7 @@
         <% end %>
       </span>
       <% if records.first.is_a?(Comment) || newest.is_a?(MentionNotifier::Notification) %>
-        <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).to_text_excerpt(length: 140) %></span>
+        <span class="excerpt"><%= target.localized_rich_body(current_ui.content_locale).body.to_text_excerpt(length: 140) %></span>
       <% end %>
       <span class="where"><%= t(".in", title: newest.question.localized_title(current_ui.content_locale)) %></span>
       <time class="time text-meta" datetime="<%= newest.created_at.iso8601 %>"><%= t(".ago", time: time_ago_in_words(newest.created_at)) %></time>

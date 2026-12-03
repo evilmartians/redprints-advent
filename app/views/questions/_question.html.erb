@@ -81,7 +81,7 @@
     </div>
   </div>
 
-  <div class="body text-lead"><%= question.localized_rich_body(current_ui.content_locale) %></div>
+  <div class="body text-lead"><%= render "shared/rich_text", rich_text: question.localized_rich_body(current_ui.content_locale) %></div>
 
   <section class="replies">
     <h2 class="answers text-section-title"><%= t(".answers", count: question.replies_count) %></h2>

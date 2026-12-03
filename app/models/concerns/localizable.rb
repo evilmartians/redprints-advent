@@ -54,11 +54,11 @@ module Localizable
   end
 
   def localized_rich_text(name, locale)
-    original = public_send(name)&.body
+    original = public_send(name)
     return original if original_locale == locale.to_s
 
     translated = translation_for(locale)&.fields&.dig(name.to_s).presence
-    translated ? ActionText::Content.new(translated) : original
+    translated ? ActionText::RichText.new(body: translated) : original
   end
 
   private

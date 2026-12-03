@@ -12,7 +12,7 @@ describe TranslationJob do
 
       expect { perform }.to have_broadcasted_turbo_stream_to(reply, user, action: :update, target: "content_reply_#{reply.id}")
       expect(reply.reload).to have_attributes(original_locale: "en")
-      expect(reply.localized_rich_body("es").to_html).to eq("<p>¡Conocí a 14 marcianos este año!</p>")
+      expect(reply.localized_rich_body("es").body.to_html).to eq("<p>¡Conocí a 14 marcianos este año!</p>")
     end
 
     specify "corrects the original locale" do

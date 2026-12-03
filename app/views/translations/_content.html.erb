@@ -85,7 +85,7 @@
 <% known = record.original_locale.present? %>
 
 <% if !own && translated && known && record.original_locale != locale && record.translated_into?(locale) %>
-  <%= record.localized_rich_body(locale) %>
+  <%= render "shared/rich_text", rich_text: record.localized_rich_body(locale) %>
 
   <details class="original">
     <summary class="summary text-meta">
@@ -93,10 +93,10 @@
       <span><%= t(".translated", language: CLDRLite.language_name(record.original_locale).upcase_first) %></span>
       <span class="show"><%= t(".show_original") %></span>
     </summary>
-    <div class="source" lang="<%= record.original_locale %>"><%= record.body %></div>
+    <div class="source" lang="<%= record.original_locale %>"><%= render "shared/rich_text", rich_text: record.body %></div>
   </details>
 <% else %>
-  <%= record.body %>
+  <%= render "shared/rich_text", rich_text: record.body %>
 
   <% if translating %>
     <p class="translate text-meta pending">

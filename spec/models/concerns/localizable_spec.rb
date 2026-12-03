@@ -74,17 +74,17 @@ describe Localizable do
       end
 
       describe "#localized_rich_text" do
-        it "returns the translation as rich text content" do
-          expect(rich_record.localized_rich_text(:body, :ru)).to be_a(ActionText::Content)
-          expect(rich_record.localized_rich_text(:body, :ru).to_html).to eq("<p>Это <strong>тест</strong></p>")
+        it "returns the translation as rich text" do
+          expect(rich_record.localized_rich_text(:body, :ru)).to be_a(ActionText::RichText)
+          expect(rich_record.localized_rich_text(:body, :ru).body.to_html).to eq("<p>Это <strong>тест</strong></p>")
         end
 
         it "returns the original rich text if no translation" do
-          expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body.body)
+          expect(rich_record.localized_rich_text(:body, :es)).to eq(rich_record.body)
         end
 
         it "defines only the rich text reader for a rich text attribute" do
-          expect(rich_record.localized_rich_body(:ru).to_html).to eq("<p>Это <strong>тест</strong></p>")
+          expect(rich_record.localized_rich_body(:ru).body.to_html).to eq("<p>Это <strong>тест</strong></p>")
           expect(rich_record).not_to respond_to(:localized_body)
         end
       end

@@ -55,7 +55,7 @@
     <%= reply.question.localized_title(current_ui.content_locale) %>
   <% end %>
   <div class="content">
-    <%= reply.localized_rich_body(current_ui.content_locale) %>
+    <%= render "shared/rich_text", rich_text: reply.localized_rich_body(current_ui.content_locale) %>
   </div>
   <time class="date text-meta" datetime="<%= reply.created_at.iso8601 %>"><%= l(reply.created_at, format: :reply) %></time>
 </div>
