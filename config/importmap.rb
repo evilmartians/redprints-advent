@@ -17,3 +17,4 @@ pin "@anycable/web", to: "@anycable--web.js" # @1.1.2
 pin "@hotwired/turbo", to: "@hotwired--turbo.js" # @8.0.23
 pin "@anycable/core", to: "@anycable--core.js" # @1.1.8
 pin "nanoevents" # @9.1.0
+pin "avo/application", preload: false
