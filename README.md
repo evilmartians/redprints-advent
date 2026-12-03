@@ -4,6 +4,9 @@ This is a _redprint_ ("a blueprint from Mars") of an advent calendar app built w
 
 Each day of December opens a question. People answer it, read the answers of others, comment, and react. Use it for a team, a community, or a group of friends.
 
+> [!TIP]
+> 📖 Read the Redprints Advent introduction post at [Evil Martians Chronicles](https://evilmartians.com/chronicles/redprints-advent-an-open-source-advent-calendar-app-built-with-rails-herb-and-anycable)
+
 <br/>
 
 <img src="https://cdn.evilmartians.com/badges/logo-no-label.svg" alt="Evil Martians logo" width="22" height="16" /> <b>Redprints Advent</b> is built by <b><a href="https://evilmartians.com/">Evil Martians</a></b>, an American design and engineering consultancy for <b>developer tools, AI, and cybersecurity startups</b>.
