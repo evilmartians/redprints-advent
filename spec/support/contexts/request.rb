@@ -2,7 +2,7 @@
 #   - an authenticated user (unless noauth: true specified)
 #   - default subject (request; response)
 RSpec.shared_context "shared:request" do
-  let(:user) { create(:user) }
+  let_it_be(:user) { create(:user) }
 
   let(:request) { raise NotImplementedError, "Please, define `let(:request) { ... }` in your spec" }
 

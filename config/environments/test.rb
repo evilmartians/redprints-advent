@@ -18,8 +18,8 @@ Rails.application.configure do
   # Configure public file server for tests with cache-control for performance.
   config.public_file_server.headers = {"cache-control" => "public, max-age=3600"}
 
-  # Show full error reports.
-  config.consider_all_requests_local = true
+  # Don't generate full report pages in tests
+  config.consider_all_requests_local = false
   config.cache_store = :null_store
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.
@@ -35,6 +35,9 @@ Rails.application.configure do
   # The :test delivery method accumulates sent emails in the
   # ActionMailer::Base.deliveries array.
   config.action_mailer.delivery_method = :test
+
+  # Do not format and write every query and render to log/test.log
+  config.log_level = :fatal
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
