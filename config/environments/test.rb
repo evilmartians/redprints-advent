@@ -51,6 +51,10 @@ Rails.application.configure do
   # Precompiled assets for system specs go to public/assets-test, not to public/assets of development
   config.assets.prefix = "/assets-test"
 
+  # Relative asset URLs on pages: importmap caches the resolved URLs, and system specs serve the pages from another host.
+  # Emails keep the absolute asset host.
+  config.action_controller.asset_host = nil
+
   config.action_cable.mount_path = nil
 
   config.after_initialize do

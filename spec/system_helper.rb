@@ -26,11 +26,6 @@ Capybara.server = :thruster, {
 AnyCable.config.http_broadcast_url = "http://localhost:8090/_broadcast"
 AnyCable::Rails.extend_adapter!(ActionCable.server.pubsub)
 
-# Make sure host and port are set correctly in the app
-Rails.application.default_url_options[:host] = ActionMailer::Base.default_url_options[:host] = Capybara.server_host
-Rails.application.default_url_options[:port] = ActionMailer::Base.default_url_options[:port] = Capybara.server_port
-ActionController::Base.asset_host = ActionMailer::Base.asset_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
-
 RSpec.configure do |config|
   config.include AuthTestHelper::System, type: :system
   config.include ActiveJob::TestHelper, type: :system
@@ -50,6 +45,27 @@ RSpec.configure do |config|
 
   config.append_after(:each, type: :system) do
     OmniAuth.config.test_mode = true
+  end
+
+  # # Make sure host and port are set correctly in the app for system specs only
+  config.around(:each, type: :system) do |example|
+    url_options = Rails.application.default_url_options
+    mailer_url_options = ActionMailer::Base.default_url_options
+    controller_url_options = ActionController::Base.default_url_options
+    mailer_asset_host = ActionMailer::Base.asset_host
+
+    server_options = {host: Capybara.server_host, port: Capybara.server_port}
+    Rails.application.default_url_options = url_options.merge(server_options)
+    ActionMailer::Base.default_url_options = mailer_url_options.merge(server_options)
+    ActionController::Base.default_url_options = controller_url_options.merge(server_options)
+    ActionMailer::Base.asset_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
+
+    example.run
+  ensure
+    Rails.application.default_url_options = url_options
+    ActionMailer::Base.default_url_options = mailer_url_options
+    ActionController::Base.default_url_options = controller_url_options
+    ActionMailer::Base.asset_host = mailer_asset_host
   end
 
   config.after(:suite) do

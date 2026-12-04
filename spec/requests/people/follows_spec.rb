@@ -45,7 +45,7 @@ describe "/people/@:nickname/follow" do
     specify "back to the profile settings" do
       user.follows.create!(followee: person)
 
-      delete person_follow_path("bob"), headers: {"HTTP_REFERER" => "http://example.org/profile/edit"}
+      delete person_follow_path("bob"), headers: {"HTTP_REFERER" => "http://#{host}/profile/edit"}
 
       expect(response).to redirect_to("/profile/edit")
     end
