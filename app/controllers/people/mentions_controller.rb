@@ -3,7 +3,8 @@ module People
     def index
       @users = User.with_attached_avatar.order(:name)
 
-      render layout: false
+      expires_in 5.minutes
+      render layout: false if stale?(@users)
     end
   end
 end
