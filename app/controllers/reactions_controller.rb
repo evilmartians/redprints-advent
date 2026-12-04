@@ -8,9 +8,9 @@ class ReactionsController < ApplicationController
   end
 
   def destroy
-    @reaction = current_user.reactions.find(params[:id])
-    @reaction.destroy!
+    @reaction = current_user.reactions.includes(reactable: {reactions: {user: {avatar_attachment: :blob}}}).find(params[:id])
     @reactable = @reaction.reactable
+    @reactable.reactions.destroy(@reaction)
   end
 
   private
@@ -23,8 +23,8 @@ class ReactionsController < ApplicationController
 
   def set_reactable
     reactable_model = params[:reactable].classify.constantize
-    scope = reactable_model.all
-    scope = reactable_model.joins(:question).merge(Question.active) unless current_user.admin?
+    scope = reactable_model.includes(reactions: {user: {avatar_attachment: :blob}})
+    scope = scope.joins(:question).merge(Question.active) unless current_user.admin?
 
     @reactable = scope.find(params[reactable_model.model_name.singular_route_key + "_id"])
   end

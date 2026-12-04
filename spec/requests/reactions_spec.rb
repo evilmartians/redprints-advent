@@ -48,6 +48,18 @@ describe "/reactions" do
       end
     end
 
+    context "N+1", :n_plus_one do
+      populate do |n|
+        Reaction.kinds.keys.cycle.take(n).each do |kind|
+          create(:reaction, reactable: reply, kind:, user: create(:user, :with_avatar))
+        end
+      end
+
+      specify do
+        expect { post reply_reactions_path(reply), params:, headers: {"Accept" => Mime[:turbo_stream].to_s} }.to perform_constant_number_of_queries
+      end
+    end
+
     specify "with user-provided context" do
       params[:reactable] = "String"
 
@@ -81,6 +93,18 @@ describe "/reactions" do
         .and have_broadcasted_to("#{question.to_gid_param}:live").with(a_string_including(%(values="{&quot;reaction_count&quot;:0}")))
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq(Mime[:turbo_stream])
+    end
+
+    context "N+1", :n_plus_one do
+      populate do |n|
+        Reaction.kinds.keys.cycle.take(n).each do |kind|
+          create(:reaction, reactable: reply, kind:, user: create(:user, :with_avatar))
+        end
+      end
+
+      specify do
+        expect { delete reaction_path(reaction), headers: {"Accept" => Mime[:turbo_stream].to_s} }.to perform_constant_number_of_queries
+      end
     end
 
     context "when someone else's reaction" do
