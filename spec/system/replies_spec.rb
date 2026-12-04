@@ -44,6 +44,19 @@ describe "Replies" do
     expect(page).to have_css("a[data-answered='true']", text: "Book of the year")
   end
 
+  specify "user attaches a file of an unsupported type" do
+    visit question_path(question)
+
+    click_on "Leave your answer"
+
+    with_editor(".new-reply") do |editor|
+      page.attach_file(Rails.root.join("spec/fixtures/images/photo.heic")) { editor.toggle_command("uploadImage") }
+    end
+
+    expect(page).to have_css("[role='alert']", text: "Unsupported file type")
+    expect(page).to have_no_css(".new-reply figure.attachment")
+  end
+
   specify "user can edit and delete an answer" do
     reply = create(:reply, question:, user:, body: "<p>Inertia Rails</p>", created_at: Time.utc(AppConfig.advent_year, 12, 1, 22, 30))
     page.driver.browser.page.command("Emulation.setTimezoneOverride", timezoneId: "Asia/Tokyo")

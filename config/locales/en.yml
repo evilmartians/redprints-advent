@@ -158,6 +158,7 @@ en:
       log_out: "Log out"
     flash:
       close: "Close"
+      unsupported_file: "Unsupported file type"
   shared:
     presence:
       label: "Here now"

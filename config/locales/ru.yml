@@ -158,6 +158,7 @@ ru:
       log_out: "Выйти"
     flash:
       close: "Закрыть"
+      unsupported_file: "Неподдерживаемый тип файла"
   shared:
     presence:
       label: "Сейчас здесь"

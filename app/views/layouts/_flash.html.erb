@@ -65,3 +65,12 @@
     <% end %>
   </div>
 <% end %>
+
+<template data-toast-template="unsupported_file">
+  <div class="flash" popover="manual" data-toast data-turbo-temporary>
+    <div class="message text-body-sm alert" role="alert" data-toast-message data-dismiss-after="5000">
+      <span><%= t(".unsupported_file") %></span>
+      <button type="button" class="close" data-toast-close><%= svg "tabler/outline/x" %><span class="sr-only"><%= t(".close") %></span></button>
+    </div>
+  </div>
+</template>
