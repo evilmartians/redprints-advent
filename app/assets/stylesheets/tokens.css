@@ -57,7 +57,7 @@
     --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
     --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
     --color-error: oklch(65% 0.18 30);
-    --color-error-surface: oklch(from var(--color-error) l c h / 0.1);
+    --color-error-surface: color-mix(in oklch, var(--color-error) 10%, var(--color-surface));
     --color-gradient-one: light-dark(oklch(95% 0.05 240), oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-gradient-two: light-dark(oklch(95% 0.05 300), oklch(52% var(--theme-festive-chroma) var(--theme-festive-hue)));
     --color-gradient-three: light-dark(oklch(90% 0.08 85), oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue)));
