@@ -63,7 +63,7 @@ describe "Comments" do
           click_on "Edit"
 
           with_editor do |editor|
-            editor.send_keys([:control, :end], " (and loved it)")
+            editor.append(" (and loved it)")
           end
 
           click_on "Save"

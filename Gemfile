@@ -162,6 +162,7 @@ group :test do
   gem "capybara"
   gem "capybara-email"
   gem "cuprite"
+  gem "capybara-lightpanda", require: false
 end
 
 group :development do

@@ -15,6 +15,12 @@ module EditorHelpers
       content_element.send_keys(*keys)
     end
 
+    def append(text)
+      content_element.click
+      page.execute_script("const selection = getSelection(); selection.selectAllChildren(arguments[0]); selection.collapseToEnd()", content_element)
+      content_element.send_keys(text)
+    end
+
     def toggle_command(command)
       page.find("lexxy-toolbar [data-command=\"#{command}\"]").click
     end

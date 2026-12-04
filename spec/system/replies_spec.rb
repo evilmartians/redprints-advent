@@ -8,7 +8,7 @@ describe "Replies" do
     sign_in_as(user)
   end
 
-  specify "user can post a reply with an image" do
+  specify "user can post a reply with an image", :chrome do
     create_list(:reply, 3, question:, body: "<p>#{"My favorite book this year is a long story about a cat. " * 20}</p>")
 
     visit question_path(question)
@@ -74,7 +74,7 @@ describe "Replies" do
       click_on "Edit"
 
       with_editor do |editor|
-        editor.send_keys([:control, :end], " (just released!)")
+        editor.append(" (just released!)")
       end
 
       click_on "Save"
