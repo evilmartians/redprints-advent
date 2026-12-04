@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Reactions", :chrome do
+describe "Reactions" do
   let_it_be(:user) { create(:user, name: "Kraken") }
   let_it_be(:question) { create(:question, title: "Book of the year") }
   let_it_be(:reply) { create(:reply, question:, body: "<p>War and Peace</p>") }

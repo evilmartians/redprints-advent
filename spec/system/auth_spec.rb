@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Authentication" do
+describe "Authentication", :lightpanda do
   let_it_be(:user) { create(:user, name: "Vova", email: "admin@evilmartians.com") }
 
   describe "login" do

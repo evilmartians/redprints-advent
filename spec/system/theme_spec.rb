@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Theme", :chrome do
+describe "Theme" do
   let(:user) { create(:user) }
 
   before { sign_in_as(user) }

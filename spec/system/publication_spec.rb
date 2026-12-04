@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Publication" do
+describe "Publication", :lightpanda do
   let_it_be(:user) { create(:user) }
   let_it_be(:question) do
     create(:question, :with_cover, title: "Book of the year", publish_date: Date.new(AppConfig.advent_year, 12, 2), active: false,

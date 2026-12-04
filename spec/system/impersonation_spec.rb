@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Impersonation" do
+describe "Impersonation", :lightpanda do
   let_it_be(:admin) { create(:user, admin: true, name: "Carol") }
   let_it_be(:alien) { create(:user, name: "Alien") }
 

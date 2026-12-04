@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Invitations" do
+describe "Invitations", :lightpanda do
   specify "join via an invitation, connect an account, and sign in with it" do
     Avo::Resources::User::InviteAction.new.handle(query: [], fields: {email: "invited@example.com"})
 

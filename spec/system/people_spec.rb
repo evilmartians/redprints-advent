@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "People" do
+describe "People", :lightpanda do
   let_it_be(:user) { create(:user, name: "Kraken") }
   let_it_be(:question) { create(:question, title: "Show us your workplace", publish_day: 4) }
   let_it_be(:bob) { create(:user, name: "Bob Cat", nickname: "bob") }

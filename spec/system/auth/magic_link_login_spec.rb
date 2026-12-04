@@ -1,6 +1,6 @@
 require "system_helper"
 
-describe "Authentication via magic link" do
+describe "Authentication via magic link", :lightpanda do
   let_it_be(:user) { create(:user, name: "Kraken", email: "kraken@example.com") }
 
   specify "request magic link and login via link in the email" do

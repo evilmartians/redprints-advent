@@ -10,18 +10,6 @@ Capybara::Lightpanda.configure do |config|
   config.browser_path = ENV["LIGHTPANDA_PATH"]
 end
 
-Capybara::Lightpanda::Browser.prepend(Module.new do
-  shims = Rails.root.glob("spec/support/system/lightpanda/*.js").map(&:read)
-
-  private define_method(:register_auto_scripts) {
-    super()
-    shims.each do |source|
-      page_command("Page.addScriptToEvaluateOnNewDocument", source:)
-      page_command("Runtime.evaluate", expression: source)
-    end
-  }
-end)
-
 # Don't wait too long in `have_xyz` matchers
 Capybara.default_max_wait_time = 2
 # Specify the port to use (for easier debugging)
@@ -51,7 +39,7 @@ RSpec.configure do |config|
   config.prepend_before(:each, type: :system) do |example|
     OmniAuth.config.test_mode = false
 
-    next driven_by(:lightpanda) if ENV["BROWSER"] == "lightpanda" && !example.metadata[:chrome]
+    next driven_by(:lightpanda) if ENV.fetch("BROWSER") { "lightpanda" if example.metadata[:lightpanda] } == "lightpanda"
 
     driven_by :cuprite,
       screen_size: [1400, 1400],
