@@ -25,6 +25,11 @@
     padding-block: var(--padding-page-block);
   }
 
+  /* A stream source (`turbo_stream_from`) shows nothing: keep it out of grid and flex layouts, where it adds a gap */
+  turbo-cable-stream-source {
+    display: none;
+  }
+
   code,
   kbd,
   pre,

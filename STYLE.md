@@ -83,6 +83,7 @@ Space has roles: the token says what the space is for, not how big it is. Pick t
 - A value that two roles share today can change for one role later. Do not use a role for another purpose because its value fits.
 - Make a derived space from roles and sizes: the footer of a reply lines up with the text after the avatar, `calc(var(--avatar-sm) + var(--gap-inline))`.
 - A new role needs a token in `tokens.css` (from a `--space-N`) and its purpose in `config/design_system.yml`. The same goes for any new token (a color, a size): `lookbook/spec/design_system_spec.rb` checks that the YAML lists every token of `tokens.css`. Lookbook (Design System) shows the roles with their purpose and the templates that use them.
+- A grid or a flex container adds a gap around every item, also an empty one. An element that shows nothing (a marker, a wrapper of a fixed element) gets `display: none` or `display: contents`; `base.css` hides the stream sources (`turbo_stream_from`).
 - Global layout classes: `.page` (the root of a page: a column of sections, centered, with the page padding; the page sets its `max-width`) and `.form-actions` (the buttons at the end of a form). Use them instead of copies in scoped CSS.
 
 ## Scoped styles

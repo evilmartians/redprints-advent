@@ -61,6 +61,11 @@
 
     .replies {
       display: grid;
+      gap: var(--gap-section);
+    }
+
+    .feed {
+      display: grid;
       gap: var(--gap-feed);
     }
   }
@@ -93,10 +98,12 @@
     <%= turbo_stream_from question, :live %>
     <%= render "questions/new_replies", question: %>
 
-    <%= render partial: "replies/reply", collection: replies %>
+    <div class="feed">
+      <%= render partial: "replies/reply", collection: replies %>
 
-    <% if replies.empty? %>
-      <p class="no-answers"><%= t(".no_answers") %></p>
-    <% end %>
+      <% if replies.empty? %>
+        <p class="no-answers"><%= t(".no_answers") %></p>
+      <% end %>
+    </div>
   </section>
 </article>
