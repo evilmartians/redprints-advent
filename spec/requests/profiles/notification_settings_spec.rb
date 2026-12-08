@@ -14,6 +14,14 @@ describe "/profile/notification_settings" do
       expect(user.notification_settings).not_to be_no_reactions
     end
 
+    specify "turns on comment emails" do
+      form_params[:comment_emails] = "1"
+
+      request
+
+      expect(user.reload.notification_settings).to be_comment_emails
+    end
+
     specify "turns everything back on" do
       user.update!(notification_bits: User::NotificationSettings::NO_QUESTIONS | User::NotificationSettings::NO_REACTIONS)
       form_params[:no_questions] = "0"

@@ -108,6 +108,7 @@ es:
       questions: "Envíame un correo cuando se abra una pregunta"
       reactions: "Avísame cuando alguien reaccione a mis publicaciones"
       digest: "Envíame un resumen de las nuevas preguntas y de las respuestas de las personas que sigo"
+      comment_emails: "Envíame un correo sobre los nuevos comentarios en las respuestas que sigo"
       save: "Guardar"
       update:
         updated: "Ajustes de notificaciones actualizados"
@@ -135,6 +136,14 @@ es:
       day: "Día %{day}: %{title}"
       link: "Abrir el calendario"
       settings: "Recibes este correo cada dos días. Desactívalo en los ajustes de tu perfil."
+    comments:
+      subject:
+        one: "%{app}: un comentario nuevo"
+        other: "%{app}: %{count} comentarios nuevos"
+      title: "Nuevos comentarios"
+      reply: "Respuesta de %{author} al día %{day}: %{title}"
+      your_reply: "Tu respuesta al día %{day}: %{title}"
+      settings: "Recibes este correo cuando alguien comenta una respuesta que sigues. Desactívalo en los ajustes de tu perfil."
   user_mailer:
     magic_link:
       subject: "Tu enlace de acceso a %{app}"

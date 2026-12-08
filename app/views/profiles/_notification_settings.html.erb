@@ -23,6 +23,10 @@
       <%= f.check_box :no_digest, {checked: !user.notification_settings.no_digest?}, "0", "1" %>
       <%= t(".digest") %>
     </label>
+    <label class="checkbox">
+      <%= f.check_box :comment_emails, {checked: user.notification_settings.comment_emails?}, "1", "0" %>
+      <%= t(".comment_emails") %>
+    </label>
   </div>
 
   <%= f.submit t(".save"), class: "button" %>

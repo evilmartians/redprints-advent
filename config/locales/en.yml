@@ -108,6 +108,7 @@ en:
       questions: "Email me when a question opens"
       reactions: "Notify me when someone reacts to my posts"
       digest: "Email me a digest of new questions and answers from people I follow"
+      comment_emails: "Email me about new comments on answers I follow"
       save: "Save"
       update:
         updated: "Notification settings updated"
@@ -135,6 +136,14 @@ en:
       day: "Day %{day}: %{title}"
       link: "Open the calendar"
       settings: "You get this email every two days. Turn it off in your profile settings."
+    comments:
+      subject:
+        one: "%{app}: a new comment"
+        other: "%{app}: %{count} new comments"
+      title: "New comments"
+      reply: "%{author}’s answer to day %{day}: %{title}"
+      your_reply: "Your answer to day %{day}: %{title}"
+      settings: "You get this email when someone comments on an answer you follow. Turn it off in your profile settings."
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"

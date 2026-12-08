@@ -7,5 +7,12 @@ module Mailers
 
       render_email(DigestMailer.with(user: build_user(name:)).missed(reply_ids, question_ids))
     end
+
+    # @param name "User's name"
+    def comments(name: "Alice")
+      comment_ids = Comment.order("RANDOM()").limit(4).ids
+
+      render_email(DigestMailer.with(user: build_user(name:)).comments(comment_ids))
+    end
   end
 end

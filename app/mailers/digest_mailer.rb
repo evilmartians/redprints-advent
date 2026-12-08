@@ -8,4 +8,13 @@ class DigestMailer < ApplicationMailer
 
     mail(to: user.email, subject: t(".subject", app: AppConfig.app_name))
   end
+
+  def comments(comment_ids)
+    @replies = Comment.where(id: comment_ids).includes(:user, :rich_text_body, reply: [:user, :question]).order(:created_at).group_by(&:reply)
+    return if @replies.empty?
+
+    @locale = user.ui_settings.content_locale
+
+    mail(to: user.email, subject: t(".subject", app: AppConfig.app_name, count: @replies.sum { it.last.size }))
+  end
 end

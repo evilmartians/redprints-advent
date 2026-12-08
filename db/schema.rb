@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_01_170334) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_08_084129) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -69,6 +69,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_01_170334) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "notifications_count"
+    t.index ["created_at"], name: "index_noticed_events_on_created_at"
     t.index ["record_type", "record_id"], name: "index_noticed_events_on_record"
   end
 
