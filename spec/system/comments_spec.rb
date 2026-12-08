@@ -7,7 +7,7 @@ describe "Comments" do
   before { sign_in_as(user) }
 
   specify "user comments on an answer and mentions someone" do
-    reply = create(:reply, question:, body: "<p>War and Peace</p>")
+    reply = create(:reply, question:, user: create(:user, name: "Ann Lee"), body: "<p>War and Peace</p>")
     bob = create(:user, name: "Bob Cat")
 
     visit question_path(question)
@@ -16,11 +16,15 @@ describe "Comments" do
       click_on "Reply"
 
       with_editor(".composer") do |editor|
-        editor.send_keys("Too long for a December read, @Bo")
+        editor.send_keys("Too long for a December read, @")
+        # We need to wait for the mentions prompt to initialize before continuing typing
+        expect(page).to have_css(".lexxy-prompt-menu--visible .lexxy-prompt-menu__item", count: 3)
+        editor.type("Bo")
+        expect(page).to have_css(".lexxy-prompt-menu--visible .lexxy-prompt-menu__item", count: 1)
+        expect(page).to have_css(".lexxy-prompt-menu--visible .lexxy-prompt-menu__item", text: "Bob Cat")
+        editor.type(:Enter)
       end
     end
-
-    find(".lexxy-prompt-menu__item", text: "Bob Cat").click
 
     within "#reply_#{reply.id}" do
       within(".composer") do

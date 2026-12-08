@@ -15,6 +15,10 @@ module EditorHelpers
       content_element.send_keys(*keys)
     end
 
+    def type(*keys)
+      page.driver.browser.keyboard.type(*keys)
+    end
+
     def toggle_command(command)
       page.find("lexxy-toolbar [data-command=\"#{command}\"]").click
     end
