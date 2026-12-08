@@ -37,6 +37,7 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   def build_reply(user: build_user, body: "My desk is a kitchen table, and the view is great.", reactions: [], comments: [], edited_at: nil)
     Reply.new(user:, body:, reactions:, comments:, comments_count: comments.size, question: build_question, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 16, 5), edited_at:).tap do |reply|
       reply.id = 900_001
+      reply.association(:commenters).target = comments.map(&:user)
       reply.define_singleton_method(:persisted?) { true }
     end
   end

@@ -48,6 +48,35 @@ describe Reply do
     end
   end
 
+  describe "#latest_commenters" do
+    let_it_be(:reply) { create(:reply, question:) }
+    let_it_be(:alice) { create(:user) }
+    let_it_be(:bob) { create(:user) }
+    let_it_be(:carol) { create(:user) }
+    let_it_be(:dave) { create(:user) }
+
+    before_all do
+      [alice, bob, alice, carol, dave].each.with_index do |user, minutes|
+        create(:comment, reply:, user:, created_at: Time.zone.local(AppConfig.advent_year, 12, 1, 12, minutes))
+      end
+    end
+
+    it "returns the authors of the last comments, each one once, the most recent last" do
+      expect(reply.latest_commenters).to eq([alice, carol, dave])
+      expect(reply.latest_commenters(2)).to eq([carol, dave])
+    end
+
+    it "returns the same commenters when they are preloaded" do
+      preloaded = Reply.includes(:commenters).find(reply.id)
+
+      expect(preloaded.latest_commenters).to eq([alice, carol, dave])
+    end
+
+    it "is empty without comments" do
+      expect(create(:reply, question:).latest_commenters).to be_empty
+    end
+  end
+
   describe "#subscribe" do
     let_it_be(:reply) { create(:reply) }
     let_it_be(:user) { create(:user) }

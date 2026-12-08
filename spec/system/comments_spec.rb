@@ -32,6 +32,7 @@ describe "Comments" do
       end
 
       expect(page).to have_button "Comments (1)"
+      expect(find_button("Comments (1)")).to have_css("[aria-label='Kraken']")
       expect(page).to have_css(".comment", text: "Kraken")
       expect(page).to have_css(".comment .content", text: "Too long for a December read")
       expect(page).to have_link "@Bob Cat", href: "/people/@#{bob.nickname}"

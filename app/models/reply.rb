@@ -7,7 +7,8 @@ class Reply < ApplicationRecord
   belongs_to :user
 
   has_many :reactions, as: :reactable, dependent: :destroy
-  has_many :comments, -> { order(created_at: :asc) }, dependent: :destroy
+  has_many :comments, -> { order(created_at: :asc, id: :asc) }, dependent: :destroy
+  has_many :commenters, through: :comments, source: :user
   has_many :subscriptions, dependent: :delete_all
   has_many :noticed_events, as: :record, dependent: :destroy, class_name: "Noticed::Event"
   has_many :notifications, through: :noticed_events, class_name: "Noticed::Notification"
@@ -32,6 +33,8 @@ class Reply < ApplicationRecord
       subscriptions.insert_all(rows, unique_by: %i[reply_id user_id])
     end
   end
+
+  def latest_commenters(limit = 3) = commenters.to_a.reverse.uniq.first(limit).reverse
 
   def unsubscribe(user) = subscriptions.upsert({user_id: user.id, active: false}, unique_by: %i[reply_id user_id])
   validates :user_id, uniqueness: {scope: :question_id}

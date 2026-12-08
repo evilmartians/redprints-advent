@@ -52,22 +52,22 @@
       padding-inline: var(--padding-chip-inline);
       border-radius: var(--radius-full);
       background-color: var(--color-control-muted);
-      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
+      box-shadow: 0 0 0 var(--border-thick) var(--reaction-color);
       color: var(--color-text-secondary);
       font-size: calc(var(--reaction-size) * 0.5);
     }
 
     .toggle:is([data-reacted="true"]) {
-      box-shadow: 0 0 0 var(--border-thick) var(--color-brand);
+      box-shadow: 0 0 0 var(--border-thick) var(--reaction-color);
     }
 
     .toggle:is([aria-pressed="true"]) {
       box-shadow: none;
-      background-color: var(--color-brand);
+      background-color: var(--reaction-color);
       color: var(--color-on-brand);
 
       &:hover:not(:disabled) {
-        background-color: var(--color-brand-hover);
+        background-color: color-mix(in oklch, var(--reaction-color), var(--color-on-brand) 15%);
       }
     }
 
@@ -81,14 +81,14 @@
       width: var(--badge-sm);
       height: var(--badge-sm);
       border-radius: var(--radius-full);
-      background-color: var(--color-brand);
+      background-color: var(--reaction-color);
       color: var(--color-on-brand);
       pointer-events: none;
     }
 
     .item:has([aria-pressed="true"]) .count {
       background-color: var(--color-on-brand);
-      color: var(--color-brand);
+      color: var(--reaction-color);
     }
 
     /* Who reacted: on hover or keyboard focus */
@@ -132,7 +132,7 @@
   }
 </style>
 
-<div class="item" id="<%= dom_id(reactable, "reaction_#{kind}") %>" data-reaction-count="<%= reaction_count %>" data-turbo-morph-permanent-attrs="data-who-hidden">
+<div class="item" style="--reaction-color: var(--color-reaction-<%= kind %>)" id="<%= dom_id(reactable, "reaction_#{kind}") %>" data-reaction-count="<%= reaction_count %>" data-turbo-morph-permanent-attrs="data-who-hidden">
   <% if readonly %>
     <span class="chip" tabindex="0">
       <%= render "reactions/icon", kind: %><span class="sr-only"><%= t("reactions.reactions.kinds.#{kind}") %></span>

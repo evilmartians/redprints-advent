@@ -53,7 +53,7 @@ class CommentsController < ApplicationController
     AnyCable::Rails.broadcasting_to_others do
       AnyCable.broadcast_adapter.batching do
         Turbo::StreamsChannel.broadcast_action_to(reply, :comments, action: :refresh_frame, target: helpers.dom_id(reply, :comments))
-        Turbo::StreamsChannel.broadcast_update_to(reply.question, :live, target: helpers.dom_id(reply, :comments_label), partial: "comments/label", locals: {count: reply.comments_count})
+        Turbo::StreamsChannel.broadcast_update_to(reply.question, :live, target: helpers.dom_id(reply, :comments_label), partial: "comments/label", locals: {count: reply.comments_count, commenters: reply.latest_commenters})
       end
     end
   end

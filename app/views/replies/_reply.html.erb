@@ -80,8 +80,14 @@
     }
 
     .footer {
-      display: grid;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: var(--gap-row);
+    }
+
+    .reacts:not(:has(> div > :not([data-reaction-count="0"]))) {
+      display: none;
     }
   }
 </style>
@@ -121,7 +127,7 @@
   <% end %>
 
   <div class="footer">
-    <div id="<%= dom_id(reply, :reactions) %>"><%= render "reactions/reactions", reactable: reply %></div>
+    <div class="reacts" id="<%= dom_id(reply, :reactions) %>"><%= render "reactions/reactions", reactable: reply %></div>
     <%= render "comments/comments", reply:, subscribed: %>
   </div>
 </div>

@@ -190,6 +190,19 @@ colors:
         --color-control-muted-hover: A quiet control under the pointer
         --color-control-ghost-hover: A control without a background (an icon button of the header) under the pointer
         --color-link-hover: A text link under the pointer (the back link of a question)
+        --color-conversation: "The highlight of the conversation controls of an answer: the comments button with comments, an active subscription"
+        --color-conversation-surface: The background of the call to comment (the "Reply" button of an answer without comments)
+        --color-conversation-surface-hover: The call to comment under the pointer
+    reactions:
+      title: Reactions
+      note: "One color for each kind of reaction: the ring of a picked kind, the fill of your own reaction, the counter, the icon in the picker. Text and icons on them use --color-on-brand."
+      tokens:
+        --color-reaction-like: The "Like" reaction
+        --color-reaction-heart: The "Heart" reaction
+        --color-reaction-laugh: The "Laugh" reaction
+        --color-reaction-bulb: The "Idea" reaction
+        --color-reaction-confetti: The "Confetti" reaction
+        --color-reaction-robot: The "Robot" reaction
     media:
       title: On images
       note: Colors for elements over a cover or a photo. They do not change with the mode.

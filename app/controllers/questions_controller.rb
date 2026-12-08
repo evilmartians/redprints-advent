@@ -17,7 +17,7 @@ class QuestionsController < ApplicationController
     author = {user: {avatar_attachment: :blob}}
     @replies = @question.replies
       .order(created_at: :desc, id: :desc)
-      .includes(:rich_text_body, :subscriptions, author, reactions: author)
+      .includes(:rich_text_body, :subscriptions, author, reactions: author, commenters: {avatar_attachment: :blob})
 
     @reply = @question.replies.find_by(user: current_user)
 
