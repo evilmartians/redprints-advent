@@ -93,6 +93,8 @@
   </div>
 
   <turbo-frame class="panel" id="<%= dom_id(reply, :comments) %>" src="<%= reply_comments_path(reply) %>" loading="lazy" refresh="morph">
-    <p class="loading text-body-sm"><%= t(".loading") %></p>
+    <% if reply.comments_count.positive? %>
+      <p class="loading text-body-sm"><%= t(".loading") %></p>
+    <% end %>
   </turbo-frame>
 </div>
