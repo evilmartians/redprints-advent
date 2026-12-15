@@ -6,6 +6,5 @@ class PeopleController < ApplicationController
       .with_rich_text_body_and_embeds
       .includes(:question)
       .order(created_at: :desc)
-      .limit(5)
   end
 end
