@@ -168,7 +168,15 @@ es:
     flash:
       close: "Cerrar"
       unsupported_file: "Tipo de archivo no compatible"
+  feeds:
+    show:
+      title: "Actividad"
+      empty: "Aún no hay respuestas"
+    list:
+      earlier: "Cargar respuestas anteriores"
   shared:
+    reply:
+      day: "Día %{day} ·"
     presence:
       label: "Aquí ahora"
     lightbox:
@@ -226,8 +234,6 @@ es:
     follow:
       follow: "Seguir"
       following: "Siguiendo"
-    reply:
-      day: "Día %{day} ·"
   notifications:
     bell:
       title: "Notificaciones"

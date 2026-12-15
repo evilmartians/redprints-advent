@@ -59,6 +59,7 @@ module RedprintsAdvent
     # General application configuration
     config.app = AppConfig
     config.time_zone = config.app.time_zone
+    config.active_support.time_precision = 6
     # Mailers configuration
     config.mailer = MailerConfig
     # SMTP-specific configuration

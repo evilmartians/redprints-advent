@@ -168,7 +168,15 @@ en:
     flash:
       close: "Close"
       unsupported_file: "Unsupported file type"
+  feeds:
+    show:
+      title: "Feed"
+      empty: "No replies yet"
+    list:
+      earlier: "Load earlier replies"
   shared:
+    reply:
+      day: "Day %{day} ·"
     presence:
       label: "Here now"
     lightbox:
@@ -226,8 +234,6 @@ en:
     follow:
       follow: "Follow"
       following: "Following"
-    reply:
-      day: "Day %{day} ·"
   notifications:
     bell:
       title: "Notifications"

@@ -20,6 +20,7 @@ gem "anycable-rails-core", "~> 1.6.3", require: ["anycable-rails"]
 gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
+gem "geared_pagination"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
 # Reactive HTML+ERB templates on top of Herb [https://reactionview.dev]

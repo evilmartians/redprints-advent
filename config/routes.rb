@@ -28,6 +28,8 @@ Rails.application.routes.draw do
 
   get "about", to: "about#index"
 
+  resource :feed, only: [:show]
+
   resource :profile, only: [:edit, :update] do
     resources :oauth_providers, only: [:destroy], module: :profiles
     resource :notification_settings, only: [:update], module: :profiles

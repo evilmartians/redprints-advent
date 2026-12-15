@@ -170,7 +170,15 @@ ru:
     flash:
       close: "Закрыть"
       unsupported_file: "Неподдерживаемый тип файла"
+  feeds:
+    show:
+      title: "Лента"
+      empty: "Пока нет ответов"
+    list:
+      earlier: "Загрузить предыдущие ответы"
   shared:
+    reply:
+      day: "День %{day} ·"
     presence:
       label: "Сейчас здесь"
     lightbox:
@@ -228,8 +236,6 @@ ru:
     follow:
       follow: "Подписаться"
       following: "Вы подписаны"
-    reply:
-      day: "День %{day} ·"
   notifications:
     bell:
       title: "Уведомления"
