@@ -23,7 +23,7 @@ Each day of December opens a question. People answer it, read the answers of oth
 - An admin panel (Avo): questions, answers, users, invitations, impersonation.
 - A UI in several languages (English, Russian, Spanish by default).
 - **A design system**: one theme file for the brand, design tokens with roles (text, spacing, colors), and a Design System section in Lookbook that shows each token with its purpose, value, and usage ([docs/design-system.md](docs/design-system.md)). Linters and specs to keep the templates on the tokens.
-- **Ready for AI agents**: `AGENTS.md` with the architecture and the rules, and skills for the stack installed with [rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive).
+- **Ready for Claude Code and Codex**: `AGENTS.md` with the architecture and the rules, shared skills installed with [rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive), and optional Docker commands for both CLIs.
 
 ## Requirements
 
@@ -91,9 +91,11 @@ We use [Lookbook](https://lookbook.build) for UI previews. The previews are in t
 
 ### AI agents
 
-The project is ready for AI coding agents (Claude Code and others). `AGENTS.md` has the architecture, the commands, and the rules; `STYLE.md` has the UI rules.
+`AGENTS.md` has the architecture, commands, and development rules for Claude Code and Codex. `STYLE.md` has the UI rules.
 
-[rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive) installs skills for the gems of the app into `.claude/`. The gems ship the skills themselves, so the skills match the versions in the bundle:
+To run the agents in Docker, run `dip provision` and then `dip install:agents`. Start an agent with `dip claude` or `dip codex`. See [the Docker development guide](.dockerdev/README.md#coding-agents) for individual installers and sign-in.
+
+[rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive) installs skills for the app's gems into `.claude/`. That directory is the source of truth. The `.agents` symlink points to `.claude` so Codex can load the same skills. The gems ship their skills, so the skills match the versions in the bundle.
 
 | Source gem | What it installs |
 |---|---|

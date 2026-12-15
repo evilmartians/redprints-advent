@@ -85,8 +85,31 @@ interaction:
     service: rails
     command: claude --dangerously-skip-permissions
 
+  codex:
+    description: Run OpenAI Codex CLI
+    service: rails
+    command: codex
+
+  'install:claude':
+    description: Install or update Claude Code CLI
+    service: rails
+    command: bash -o pipefail -c 'curl -fsSL https://claude.ai/install.sh | bash'
+    compose_run_options: [ no-deps ]
+
+  'install:codex':
+    description: Install or update OpenAI Codex CLI
+    service: rails
+    command: bash -o pipefail -c 'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
+    compose_run_options: [ no-deps ]
+
+  'install:agents':
+    description: Install or update both agent CLIs
+    service: rails
+    command: bash -o pipefail -c 'curl -fsSL https://claude.ai/install.sh | bash && curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
+    compose_run_options: [ no-deps ]
+
   'claude:update':
-    description: Update Claude Code CLI (persisted in the claude_cli volume)
+    description: Update Claude Code CLI (persisted in the agent_cli volume)
     service: rails
     command: claude update
     compose_run_options: [ no-deps ]

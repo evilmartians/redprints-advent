@@ -3,7 +3,7 @@ x-app: &app
     context: .
     args:
       RUBY_VERSION: '4.0.10'
-  image: redprints-advent-dev:1.0.1
+  image: redprints-advent-dev:1.0.2
   working_dir: ${PWD}
   tmpfs:
     - /tmp:exec # exec is needed for some CLIs (e.g., tailwindcss)
@@ -22,17 +22,13 @@ x-backend: &backend
     # SQLite databases (see config/database.yml)
     - db_dev:/${PWD}/db/development
     - db_test:/${PWD}/db/test
-    # Claude state (sessions, settings.json, todos, project data) — named volume.
+    - agent_cli:/root/.local
+    - agent_cache:/root/.cache
+    - xdg_data:/usr/local/xdg
     - claude:/root/.claude
-    # Claude CLI binaries (~/.local/bin/claude -> ~/.local/share/claude/versions/X).
-    # Seeded from the image on first run; `dip claude:update` writes here, so
-    # updates survive container restarts without rebuilding the image.
-    # NOTE: once created, the volume wins over the image; rebuilding the image doesn't update the CLI.
-    - claude_cli:/root/.local
+    - codex:/root/.codex
     # Claude main config (auth tokens, project list)
     - ./.claude.json:/root/.claude.json
-    # XDG data (Claude CLI versions, Chromium's NSS db, etc.) — shared by all checkouts
-    - xdg_data:/usr/local/xdg
     - ./.bashrc:/root/.bashrc:ro
     - ./lefthook-local.stub.yml:/${PWD}/lefthook-local.yml:ro
   environment: &backend_environment
@@ -44,6 +40,7 @@ x-backend: &backend
     BROWSER_PATH: /usr/bin/chromium
     DOCKER: "true"
     XDG_DATA_HOME: /usr/local/xdg
+    CODEX_HOME: /root/.codex
     HISTFILE: /usr/local/hist/.bash_history
     IRB_HISTFILE: /usr/local/hist/.irb_history
     EDITOR: vi
@@ -105,5 +102,7 @@ volumes:
   assets:
   db_dev:
   db_test:
+  agent_cli:
+  agent_cache:
   claude:
-  claude_cli:
+  codex:

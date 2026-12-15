@@ -31,29 +31,27 @@ dip rails s
 ```
 
 ## Developing with Dip
-### Using Claude
 
-You run Claude within Docker as follows:
+### Coding agents
 
-```sh
-dip claude
-```
+After `dip provision`, run `dip install:agents` to install or update both CLIs. You can also install and update them individually.
 
-You will need to authenticate it on the first launch.
+| Agent | Install or update | Run |
+| --- | --- | --- |
+| Claude Code | `dip install:claude` | `dip claude` |
+| OpenAI Codex | `dip install:codex` | `dip codex` |
 
-Note that it runs with `--dangerously-skip-permissions` by default. The sessions, plugins, skills, etc persist between runs (stored in a volume).
+Sign in on first use. For Codex, enable device code login in your ChatGPT settings, then run `dip codex login --device-auth` and open the link in your browser. See [Codex authentication](https://learn.chatgpt.com/docs/auth#login-on-headless-devices).
 
-To update the Claude CLI, run:
+If Codex reports that `bwrap` cannot create a namespace, run `dip codex --sandbox danger-full-access` to use Docker for isolation. See [Codex sandboxing in Docker](https://learn.chatgpt.com/docs/agent-approvals-security#run-codex-in-dev-containers).
 
-```sh
-dip claude:update
-```
+`dip claude` skips Claude's permission prompts. You can also update Claude Code with `dip claude:update`.
 
-The CLI binaries live in the `claude_cli` volume, so the update persists between runs without rebuilding the image. Note that rebuilding the image doesn't update the CLI once the volume exists; use `dip claude:update` instead (or remove the volume).
+Docker volumes keep both CLIs and their state across container runs and image rebuilds. If you used the previous Docker setup, run `dip install:claude` to install Claude Code into the new `agent_cli` volume. Your Claude state and sign-in are stored separately.
 
 ### Guidance for agents
 
-An agent that you start with `dip claude` runs inside the `rails` container. The container has the `DOCKER=true` environment variable.
+An agent that you start with `dip claude` or `dip codex` runs inside the `rails` container. The container has the `DOCKER=true` environment variable.
 
 In the container:
 

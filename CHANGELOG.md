@@ -1,5 +1,9 @@
 # Change log
 
+## master
+
+- Add Codex support (w/ Dockerdev integration)
+
 ## 2026-12-08
 
 - Make reactions colorful.
