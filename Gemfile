@@ -4,6 +4,7 @@ plugin "bundler-hyperdrive"
 
 # Herb (ReActionView state) needs Prism 2; ruby-lsp still declares prism < 2.0
 override "prism", version: :ignore_upper
+gem "prism", "2.1.0"
 
 # Use Rails 8.2 (Herb, Action Text w/ Lexxy, Action Cable next)
 gem "rails", github: "rails/rails"
