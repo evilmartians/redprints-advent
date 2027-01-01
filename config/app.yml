@@ -1,7 +1,7 @@
 # Global app settings (see config/configs/app_config.rb).
 # You can override them with env vars: APP_CONTENT_LOCALES=en,es
-default: &default
-  # The name of the app (the header, the page titles, emails, the admin panel)
+default:
+  &default # The name of the app (the header, the page titles, emails, the admin panel)
   app_name: "My Advent"
 
   # The time zone of the advent: a question opens at midnight in this zone, and the advent
@@ -59,6 +59,7 @@ test:
   host: "localhost"
   port: 3000
   advent_days: 31
+  advent_year: ~
   content_locales: [en, es, de, it, fr, ru, ja, pt, zh]
   oauth_registration: open
   oauth_registration_domains: []
