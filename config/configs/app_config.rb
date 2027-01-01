@@ -2,7 +2,8 @@ class AppConfig < ApplicationConfig
   ADVENT_DAYS = [24, 31].freeze
   OAUTH_REGISTRATIONS = %w[open domains closed].freeze
 
-  attr_config :host, :port, :asset_host, :advent_year,
+  attr_config :host, :port, :asset_host,
+    advent_year: 2026,
     app_name: "My Advent",
     time_zone: "UTC",
     advent_days: 31,
